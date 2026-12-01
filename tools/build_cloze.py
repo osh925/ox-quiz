@@ -7,6 +7,8 @@
 cloze_source.jsonl 한 줄 = 정지문 1개:
   {"item_id": "...", "hash": "<정지문 hash>", "blanks": [{"answer": "소장", "accept": ["..."]}], "note": "..."}
   또는 {"item_id": "...", "hash": "...", "skip": "사유"}
+  clozes[] 안의 한 문항만 빼려면 {"blanks":[...], "skip": "사유"} 를 둔다.
+  건너뛴 문항도 번호를 차지해서, 남은 단답형의 id(-c1, -c2, …)가 바뀌지 않는다.
   - answer 는 정지문에 그대로 들어 있는 부분 문자열이어야 함. 문장 안의 모든 등장 위치가 빈칸이 됨(정답 노출 방지).
   - accept 는 추가로 인정할 답(동의어 등). 띄어쓰기 변형은 적을 필요 없음: 저장·채점 모두 공백을 전부 제거해 비교.
   - hash 가 현재 정지문 hash 와 다르면 'stale' 로 표시하고 그 항목은 출력에서 빼므로, 문장을 확인하고 hash 를 갱신하세요.
@@ -63,6 +65,45 @@ def occurrences(text, sub):
         out.append((i, i + len(sub))); i = text.find(sub, i + len(sub))
     return out
 
+# 판례 출처: (대법원 75다634 전원합의체), 대법원 93마524 전원합의체 결정, 97다39216 전원합의체 판결
+CASE_NO = re.compile(r"\d{2,4}[가-힣]{1,3}\d+")
+COURT = (
+    r"(?:대법원|헌법재판소|서울고등법원|고등법원|특허법원|가정법원|행정법원|회생법원|"
+    r"(?:서울|부산|대구|인천|광주|대전|울산|수원|춘천|청주|전주|창원|제주)?(?:중앙)?지방법원|"
+    r"서울고법|부산고법|대구고법|광주고법|대전고법)"
+)
+
+def citation_spans(text):
+    """정지문에서 판례 출처(사건번호·법원명·전원합의체·판결/결정 표지)가 차지하는 구간."""
+    spans = []
+    for m in re.finditer(r"\([^()]{0,200}\)", text):
+        g = m.group(0)
+        if CASE_NO.search(g) and (re.search(COURT, g) or re.search(r"전원합의체|판결|결정", g)):
+            spans.append(m.span())
+    for m in re.finditer(rf"{COURT}\s+{CASE_NO.pattern}(?:\s+전원합의체)?(?:\s*(?:판결|결정))?", text):
+        spans.append(m.span())
+    for m in re.finditer(rf"(?<![가-힣0-9]){CASE_NO.pattern}\s+전원합의체(?:\s*(?:판결|결정))?", text):
+        spans.append(m.span())
+    spans.sort()
+    out = []
+    for s, e in spans:
+        if out and s <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out
+
+def blank_in_citation(text, answer, spans=None):
+    """빈칸 답이 판례 출처 구간에 걸쳐 있으면 True. 본문의 '전원합의체'(대법원의 심판형태)는 해당 없음."""
+    if not answer:
+        return False
+    if spans is None:
+        spans = citation_spans(text)
+    for s, e in occurrences(text, answer):
+        if any(s < ce and e > cs for cs, ce in spans):
+            return True
+    return False
+
 def load_sources():
     rows = []
     for path in (SRC, SRC_FINAL):
@@ -75,20 +116,24 @@ def load_sources():
 
 def expand_entries(r):
     """한 줄에서 단답형 문항 목록을 꺼낸다. blanks(호환) 또는 clozes[{blanks}]."""
-    if 'skip' in r:
-        return [r]
     if r.get('clozes'):
         out = []
         for c in r['clozes']:
-            e = {'item_id': r['item_id'], 'hash': r.get('hash'), 'blanks': c['blanks']}
+            e = {'item_id': r['item_id'], 'hash': r.get('hash'), 'blanks': c.get('blanks') or []}
             if c.get('note') or r.get('note'):
                 e['note'] = c.get('note') or r.get('note')
             if 'is_precedent' in c:
                 e['is_precedent'] = c['is_precedent']
             elif 'is_precedent' in r:
                 e['is_precedent'] = r['is_precedent']
+            if c.get('skip'):
+                e['skip'] = c['skip']
+            elif r.get('skip'):
+                e['skip'] = r['skip']
             out.append(e)
         return out
+    if 'skip' in r:
+        return [r]
     return [r]
 
 def build():
@@ -109,14 +154,24 @@ def build():
         if r.get('hash') != it['hash']:
             stale.append(f'{iid}: 정지문이 바뀜 (source hash {r.get("hash")} ≠ 현재 {it["hash"]}) — 문장을 확인하고 hash 를 갱신하세요'); continue
         if 'skip' in r:
-            skipped.append((iid, r['skip'])); continue
+            # 문항 단위 skip 은 번호를 쓰지 않음. 개별 단답형 skip 은 번호를 남겨 뒤 id 를 지킨다.
+            if r.get('blanks'):
+                qn = seq.get(iid, 0) + 1
+                seq[iid] = qn
+                skipped.append((f"{iid}-c{qn}", r['skip']))
+            else:
+                skipped.append((iid, r['skip']))
+            continue
         text = it['answer']
+        cites = citation_spans(text)
         spans, answers = [], []
         for bi, b in enumerate(r['blanks']):
             a = b['answer']
             if not a or a != a.strip(): errors.append(f'{iid}: 빈 답/앞뒤 공백 "{a}"'); continue
             occ = occurrences(text, a)
             if not occ: errors.append(f'{iid}: 답 "{a}" 이(가) 정지문의 부분 문자열이 아님'); continue
+            if blank_in_citation(text, a, cites):
+                errors.append(f'{iid}: 판례 출처 안에 빈칸 "{a}" 을(를) 둘 수 없음'); continue
             if re.search(r'\d', a) and norm(a) not in DIGIT_CONCEPTS:
                 if DEADLINE.match(norm(a)): deadline.append(f'{iid}: {a}')
                 else: errors.append(f'{iid}: 숫자 답 "{a}" (기한·기간 외 숫자는 금지)')
@@ -188,4 +243,9 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--import-tsv':
         import_tsv(sys.argv[2:])
     else:
+        # 출처 검출 자기 점검
+        sample = "상소기간이 진행되지 않는다(대법원 75다634 전원합의체)."
+        assert blank_in_citation(sample, "전원합의체")
+        assert blank_in_citation(sample, "75다634")
+        assert not blank_in_citation("판례 변경은 원칙적으로 전원합의체에서 하여야 한다.", "전원합의체")
         sys.exit(build())
