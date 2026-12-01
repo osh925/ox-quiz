@@ -6,7 +6,7 @@ import {
   buildPool, listSections, pickQuestion, grade, newRound, recordAnswer,
   isRoundOver, roundSummary, clampRoundSize, highlightOriginal,
   gradeTimeout, feedbackText, TIMER_OPTIONS, DEFAULT_TIMER_ID, getTimerOption,
-  activeWrongNotes, buildWrongNotePool, wrongNoteRoundSize, findVariant, WRONG_NOTE_CLEAR_STREAK,
+  activeWrongNotes, buildWrongNotePool, wrongNoteRoundSize, findVariant, isClozeId, WRONG_NOTE_CLEAR_STREAK,
   missedVariantsForNote, attachCloze, hasVisibleCloze, poolCountForTypes, timerOptionsFor,
   QUESTION_TYPE_OPTIONS, DEFAULT_QUESTION_TYPES, BLANK_DISPLAY_OPTIONS, DEFAULT_BLANK_DISPLAY,
   clozeSegments, blankMask, clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult,
@@ -292,7 +292,9 @@ function renderNotes() {
         ? `<p class="small muted">틀렸던 오지문 (바뀐 부분 강조)</p><p>${highlightOriginal(item.answer, v.text)
           .map((s) => (s.changed ? `<mark>${escapeHtml(s.text)}</mark>` : escapeHtml(s.text))).join('')}</p>`
           + (v.point ? `<p class="small muted">〔${escapeHtml(v.point.type)}〕 ${escapeHtml(v.point.change)}</p>` : '')
-        : '<p class="small muted">정지문(옳은 지문)을 X로 답했거나 시간 초과로 틀렸어요.</p>';
+        : isClozeId(n.last_variant_id)
+          ? '<p class="small muted">틀렸던 단답형은 현재 출제에서 빠져 있어요. 정지문은 그대로입니다.</p>'
+          : '<p class="small muted">정지문(옳은 지문)을 X로 답했거나 시간 초과로 틀렸어요.</p>';
     const typeTag = v && v.kind === 'cloze' ? '<span class="tag tag-cloze">단답형</span> ' : '';
     const rangeTag = item.examRange || examRangeOfSubject({ id: item.subjectId || item.id });
     const rangeHtml = rangeTag ? `<span class="tag">${escapeHtml(examRangeLabel(rangeTag).replace(' 범위', ''))}</span> ` : '';

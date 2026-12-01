@@ -272,3 +272,52 @@ test('단답형 여러 개: 단답형만은 빈칸 문항 수 기준 균등, 숨
   const item = pool[0];
   assert.equal(findVariant(item, 'civpro1-final-0683-c2').kind, 'cloze');
 });
+
+
+test('판례 출처(사건번호·전원합의체 등) 안에는 빈칸이 없고, 본문의 전원합의체는 유지된다', () => {
+  const CASE_NO = /\d{2,4}[가-힣]{1,3}\d+/;
+  const COURT = /(?:대법원|헌법재판소|서울고등법원|고등법원|특허법원|가정법원|행정법원|회생법원|(?:서울|부산|대구|인천|광주|대전|울산|수원|춘천|청주|전주|창원|제주)?(?:중앙)?지방법원|서울고법|부산고법|대구고법|광주고법|대전고법)/;
+  const citationSpans = (text) => {
+    const spans = [];
+    for (const m of text.matchAll(/\([^()]{0,200}\)/g)) {
+      const g = m[0];
+      if (CASE_NO.test(g) && (COURT.test(g) || /전원합의체|판결|결정/.test(g))) spans.push([m.index, m.index + g.length]);
+    }
+    const extra = [
+      new RegExp(COURT.source + String.raw`\s+` + CASE_NO.source + String.raw`(?:\s+전원합의체)?(?:\s*(?:판결|결정))?`, 'g'),
+      new RegExp(String.raw`(?<![가-힣0-9])` + CASE_NO.source + String.raw`\s+전원합의체(?:\s*(?:판결|결정))?`, 'g'),
+    ];
+    for (const re of extra) {
+      for (const m of text.matchAll(re)) spans.push([m.index, m.index + m[0].length]);
+    }
+    return spans;
+  };
+  const overlaps = (s, e, spans) => spans.some(([cs, ce]) => s < ce && e > cs);
+  const qs = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url)));
+  const items = new Map(qs.subjects.flatMap((s) => s.items).map((i) => [i.id, i]));
+  const cloze = JSON.parse(readFileSync(new URL('../data/cloze.json', import.meta.url)));
+  for (const c of cloze.items) {
+    const text = items.get(c.item_id).answer;
+    const spans = citationSpans(text);
+    for (const a of c.answers) {
+      let i = 0;
+      while (true) {
+        const j = text.indexOf(a.canonical, i);
+        if (j < 0) break;
+        assert.equal(overlaps(j, j + a.canonical.length, spans), false, `${c.id} "${a.canonical}"`);
+        i = j + a.canonical.length;
+      }
+    }
+  }
+  const keep = cloze.items.filter((c) => ['civpro1-mid-0354-c1', 'civpro1-mid-0358-c1', 'civpro1-mid-0360-c1'].includes(c.id));
+  assert.equal(keep.length, 3);
+  assert.ok(keep.every((c) => c.answers[0].canonical === '전원합의체'));
+  assert.equal(cloze.items.some((c) => c.id === 'civpro1-final-1006-c1'), false);
+  const r1006 = cloze.items.find((c) => c.id === 'civpro1-final-1006-c2');
+  assert.ok(r1006 && r1006.answers[0].canonical === '상소기간');
+  const ds = { subjects: qs.subjects };
+  attachCloze(ds, cloze);
+  const it = ds.subjects[1].items.find((i) => i.id === 'civpro1-final-1006');
+  assert.equal(findVariant(it, 'civpro1-final-1006-c1'), null);
+  assert.equal(findVariant(it, 'civpro1-final-1006-c2').kind, 'cloze');
+});
