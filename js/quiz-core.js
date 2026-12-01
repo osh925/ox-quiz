@@ -263,6 +263,59 @@ export function normalizeAnswer(s) {
   return String(s ?? '').normalize('NFC').replace(/\s+/g, '').replace(/[ㆍ‧・∙,，/.]/g, '·');
 }
 
+/**
+ * 단답형 전역 동의어. 각 묶음의 표현은 채점 때 같은 말로 본다.
+ * 정규화된 형태(공백 없음)로 두고, 정답의 일부로 들어 있어도 그 부분만 바꿔 인정한다.
+ * 예: '비법인사단의 대표자' ↔ '법인 아닌 사단의 대표자' ↔ '권리능력 없는 사단의 대표자'.
+ */
+export const CLOZE_SYNONYM_GROUPS = Object.freeze([
+  Object.freeze(['비법인사단', '법인아닌사단', '권리능력없는사단']),
+]);
+
+/** 정규화된 문자열에서 동의어를 치환한 가능한 형태 모두. */
+export function synonymVariants(normalized) {
+  const s0 = String(normalized ?? '');
+  const seen = new Set(s0 ? [s0] : []);
+  const queue = s0 ? [s0] : [];
+  while (queue.length) {
+    const cur = queue.pop();
+    for (const group of CLOZE_SYNONYM_GROUPS) {
+      for (const term of group) {
+        let i = 0;
+        while (true) {
+          const j = cur.indexOf(term, i);
+          if (j < 0) break;
+          for (const alt of group) {
+            if (alt === term) continue;
+            const next = cur.slice(0, j) + alt + cur.slice(j + term.length);
+            if (!seen.has(next)) { seen.add(next); queue.push(next); }
+          }
+          i = j + term.length;
+        }
+      }
+    }
+  }
+  return [...seen];
+}
+
+/** accept 목록을 정규화하고 동의어 변형을 더한다. */
+export function expandAcceptList(accepts) {
+  const out = [];
+  for (const x of accepts || []) {
+    const n = normalizeAnswer(x);
+    if (!n) continue;
+    for (const v of synonymVariants(n)) {
+      if (!out.includes(v)) out.push(v);
+    }
+  }
+  return out;
+}
+
+function acceptListOf(answer) {
+  const raw = (answer.accept && answer.accept.length) ? answer.accept : [answer.canonical];
+  return expandAcceptList(raw);
+}
+
 /** 템플릿 '…법원에 {{0}}을 …' → [{ text }, { blank: 0 }, { text }] */
 export function clozeSegments(template) {
   const out = [];
@@ -301,8 +354,8 @@ export function clozeAnswerSegments(question) {
 export const CLOZE_INPUT_SLACK = 12;
 
 export function clozeAcceptMaxLen(answer) {
-  const xs = (answer.accept && answer.accept.length) ? answer.accept : [answer.canonical];
-  return Math.max(...xs.map((x) => normalizeAnswer(x).length));
+  const xs = acceptListOf(answer);
+  return xs.length ? Math.max(...xs.map((x) => x.length)) : 0;
 }
 
 export function clozeNormalizedLimit(question) {
@@ -333,7 +386,7 @@ function clozeUserText(inputs) {
  * 더 긴 인정답부터 시도한다.
  */
 function takeAccept(remaining, answer) {
-  const acc = [...(answer.accept || [])].filter(Boolean).sort((a, b) => b.length - a.length);
+  const acc = acceptListOf(answer).sort((a, b) => b.length - a.length);
   for (const x of acc) {
     const j = remaining.indexOf(x);
     if (j >= 0) return remaining.slice(0, j) + remaining.slice(j + x.length);
@@ -356,7 +409,7 @@ export function gradeCloze(question, inputs) {
     const input = typeof inputs === 'string' ? inputs : String((inputs || [])[0] ?? '');
     const n = normalizeAnswer(input);
     const a = answers[0];
-    const ok = !!a && n.length > 0 && a.accept.includes(n);
+    const ok = !!a && n.length > 0 && acceptListOf(a).includes(n);
     return {
       correct: ok, feedback: ok ? 'correct' : 'wrong-cloze', showOriginal: !ok, choice: null,
       blanks: a ? [{ input, correct: ok }] : [], userText: input.trim(),

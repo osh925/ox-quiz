@@ -47,6 +47,41 @@ def has_forbidden_digit(a):
     rest = DIGIT_CONCEPT_TOKEN.sub('', a)
     return bool(re.search(r'\d', rest))
 
+# 채점과 같은 전역 동의어 (js/quiz-core.js CLOZE_SYNONYM_GROUPS 와 맞춤)
+SYNONYM_GROUPS = [
+    ('비법인사단', '법인아닌사단', '권리능력없는사단'),
+]
+
+def synonym_variants(s):
+    seen = {s} if s else set()
+    queue = [s] if s else []
+    while queue:
+        cur = queue.pop()
+        for group in SYNONYM_GROUPS:
+            for term in group:
+                start = 0
+                while True:
+                    j = cur.find(term, start)
+                    if j < 0:
+                        break
+                    for alt in group:
+                        if alt == term:
+                            continue
+                        nxt = cur[:j] + alt + cur[j + len(term):]
+                        if nxt not in seen:
+                            seen.add(nxt)
+                            queue.append(nxt)
+                    start = j + len(term)
+    return seen
+
+def expand_accept(acc):
+    out = list(acc)
+    for n in list(acc):
+        for v in synonym_variants(n):
+            if v not in out:
+                out.append(v)
+    return out
+
 def items():
     d = json.loads(QJ.read_text('utf-8'))
     return {i['id']: i for s in d['subjects'] for i in s['items']}
@@ -252,6 +287,7 @@ def build():
             for x in [a] + b.get('accept', []):
                 n = norm(x)
                 if n and n not in acc: acc.append(n)
+            acc = expand_accept(acc)
             answers.append({'canonical': a, 'accept': acc, 'len': len(re.sub(r'\s+', '', a))})
         if len(answers) != len(r['blanks']): continue
         spans.sort()

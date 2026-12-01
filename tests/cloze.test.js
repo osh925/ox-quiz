@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   mulberry32, buildPool, pickQuestion, normalizeAnswer, clozeSegments, blankMask, renderCloze,
-  clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult, clozeNormalizedLimit, clozeInputMaxLength, timerOptionsFor, getTimerOption,
+  clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult, clozeNormalizedLimit, clozeInputMaxLength, synonymVariants, expandAcceptList, timerOptionsFor, getTimerOption,
   HIDDEN_BLANK, hasVisibleCloze, poolCountForTypes, isClozeId, findVariant, applyWrongNote,
   missedVariantsForNote, newRound, recordAnswer, roundSummary, attachCloze, activeWrongNotes,
 } from '../js/quiz-core.js';
@@ -98,6 +98,41 @@ test('채점: 빈칸이 둘이면 한 입력에 답이 모두 들어 있으면 �
   assert.equal(long.correct, false);
   assert.equal(long.tooLong, true);
   assert.ok(clozeInputMaxLength(q) > clozeNormalizedLimit(q));
+});
+
+test('채점: 비법인사단·법인 아닌 사단·권리능력 없는 사단은 서로 동의어', () => {
+  const q = { answers: [{ canonical: '비법인사단', accept: ['비법인사단'], len: 5 }] };
+  for (const s of [
+    '비법인사단', '법인 아닌 사단', '법인아닌사단', '법인 아닌사단',
+    '권리능력 없는 사단', '권리능력없는사단', ' 권리 능력 없는 사단 ',
+  ]) {
+    assert.equal(gradeCloze(q, s).correct, true, s);
+  }
+  assert.equal(gradeCloze(q, '사단').correct, false, '사단만');
+  assert.equal(gradeCloze(q, '법인').correct, false, '법인만');
+  assert.equal(gradeCloze(q, '비법인').correct, false);
+  assert.equal(gradeCloze(q, '권리능력').correct, false);
+  const long = { answers: [{ canonical: '비법인사단의 대표자', accept: ['비법인사단의대표자'], len: 8 }] };
+  for (const s of ['비법인사단의 대표자', '법인 아닌 사단의 대표자', '권리능력 없는 사단의 대표자']) {
+    assert.equal(gradeCloze(long, s).correct, true, s);
+  }
+  assert.equal(gradeCloze(long, '비법인사단').correct, false, '대표자 없이');
+  assert.equal(gradeCloze(long, '법인의 대표자').correct, false);
+  const other = { answers: [{ canonical: '소송요건', accept: ['소송요건'], len: 4 }] };
+  assert.equal(gradeCloze(other, '비법인사단').correct, false);
+  assert.equal(gradeCloze(other, '법인 아닌 사단').correct, false);
+  const multi = { answers: [
+    { canonical: '비법인사단', accept: ['비법인사단'], len: 5 },
+    { canonical: '당사자능력', accept: ['당사자능력'], len: 5 },
+  ] };
+  assert.equal(gradeCloze(multi, '법인아닌사단 당사자능력').correct, true);
+  assert.equal(gradeCloze(multi, '당사자능력 권리능력 없는 사단').correct, true);
+  assert.equal(gradeCloze(multi, '권리능력없는사단').correct, false);
+  const vars = synonymVariants('비법인사단의대표자');
+  assert.ok(vars.includes('법인아닌사단의대표자'));
+  assert.ok(vars.includes('권리능력없는사단의대표자'));
+  assert.equal(expandAcceptList(['법인 아닌 사단']).sort().join(','),
+    ['권리능력없는사단', '법인아닌사단', '비법인사단'].sort().join(','));
 });
 
 test('빈칸 표시: 글자 수 표시(공백은 그대로)·글자 수 숨기기(고정 폭)', () => {
@@ -378,4 +413,27 @@ test('판례 출처(사건번호·전원합의체 등) 안에는 빈칸이 없�
   const it = ds.subjects[1].items.find((i) => i.id === 'civpro1-final-1006');
   assert.equal(findVariant(it, 'civpro1-final-1006-c1'), null);
   assert.equal(findVariant(it, 'civpro1-final-1006-c2').kind, 'cloze');
+});
+
+test('실제 데이터: 비법인사단 동의어가 해당 단답형 모두에서 인정된다', () => {
+  const cz = JSON.parse(readFileSync(new URL('../data/cloze.json', import.meta.url)));
+  const forms = ['비법인사단', '법인아닌사단', '권리능력없는사단'];
+  const has = (s) => forms.some((f) => normalizeAnswer(s).includes(f));
+  let n = 0;
+  for (const c of cz.items) {
+    for (let i = 0; i < c.answers.length; i++) {
+      const a = c.answers[i];
+      if (!has(a.canonical) && !(a.accept || []).some(has)) continue;
+      n += 1;
+      const term = forms.find((f) => normalizeAnswer(a.canonical).includes(f));
+      assert.ok(term, c.id);
+      for (const f of forms) {
+        const inputs = c.answers.map((ans, j) => (
+          j === i ? normalizeAnswer(ans.canonical).replace(term, f) : ans.canonical
+        )).join(' ');
+        assert.equal(gradeCloze(c, inputs).correct, true, `${c.id} ← ${f}`);
+      }
+    }
+  }
+  assert.ok(n >= 20, `동의어 문항 ${n}`);
 });
