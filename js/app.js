@@ -9,7 +9,7 @@ import {
   activeWrongNotes, buildWrongNotePool, wrongNoteRoundSize, findVariant, isClozeId, WRONG_NOTE_CLEAR_STREAK,
   missedVariantsForNote, attachCloze, hasVisibleCloze, poolCountForTypes, timerOptionsFor,
   QUESTION_TYPE_OPTIONS, DEFAULT_QUESTION_TYPES, BLANK_DISPLAY_OPTIONS, DEFAULT_BLANK_DISPLAY,
-  clozeSegments, blankMask, clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult,
+  clozeSegments, blankMask, clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult, clozeInputMaxLength,
   EXAM_RANGE_OPTIONS, DEFAULT_EXAM_RANGE, resolveExamRange, subjectIdsForExamRange,
   examRangeOfSubject, examRangeLabel, listCourses, courseIdOfSubject, subjectIdForCourseAndRange,
 } from './quiz-core.js';
@@ -471,17 +471,13 @@ function startRound(mode = state.mode) {
   nextQuestion();
 }
 
-function nextQuestion() {
-  commitPending();
-  if (isRoundOver(state.round)) { finishRound(); return; }
-  state.question = pickQuestion(state.roundPool, Math.random, state.roundHidden, state.round.questionTypes,
-    { precedentOnly: activePrecedentOnly(state.round.questionTypes, state.settings.precedentOnly) });
-  state.answered = false;
+function paintQuestion() {
   const q = state.question;
-  const n = state.round.answered.length + 1;
-  $('progress-text').textContent = `${n} / ${state.round.size}`;
-  $('progress-bar').style.width = `${((n - 1) / state.round.size) * 100}%`;
-  $('q-section').textContent = q.section.join(' › ');
+  const n = (state.round?.answered.length || 0) + 1;
+  const size = state.round?.size || 1;
+  $('progress-text').textContent = `${n} / ${size}`;
+  $('progress-bar').style.width = `${((n - 1) / size) * 100}%`;
+  $('q-section').textContent = (q.section || []).join(' › ');
   $('feedback').hidden = true;
   $('next-btn').hidden = true;
   $('override-btn').hidden = true;
@@ -496,8 +492,26 @@ function nextQuestion() {
     $('q-text').textContent = q.text;
     for (const b of document.querySelectorAll('.btn.ox')) { b.disabled = false; b.classList.remove('chosen'); }
   }
-  startQuestionTimer(); // 문제가 화면에 표시된 뒤에 시작
+  startQuestionTimer();
   if (cloze) $('cloze-inputs').querySelector('input').focus({ preventScroll: true });
+}
+
+function nextQuestion() {
+  commitPending();
+  if (isRoundOver(state.round)) { finishRound(); return; }
+  state.question = pickQuestion(state.roundPool, Math.random, state.roundHidden, state.round.questionTypes,
+    { precedentOnly: activePrecedentOnly(state.round.questionTypes, state.settings.precedentOnly) });
+  state.answered = false;
+  paintQuestion();
+}
+
+/** 테스트에서 특정 단답형을 화면에 띄울 때 사용. 일반 풀이 경로에서는 호출하지 않음. */
+function showQuestionForTest(q) {
+  if (state.timer) { state.timer.stop(); state.timer = null; }
+  state.pending = null;
+  state.answered = false;
+  state.question = q;
+  paintQuestion();
 }
 
 /** 단답형 문제 문장(빈칸 표시)과 입력칸 그리기 */
@@ -507,10 +521,14 @@ function renderClozeQuestion(q) {
   $('q-text').innerHTML = clozeSegments(q.text).map((s) => ('blank' in s
     ? `<span class="blank${display === 'hidden' ? ' hidden-len' : ''}" aria-label="빈칸${multi ? ` ${s.blank + 1}` : ''}">${multi ? `<sup>${s.blank + 1}</sup>` : ''}${escapeHtml(blankMask(q.answers[s.blank], display))}</span>`
     : escapeHtml(s.text))).join('');
-  $('cloze-inputs').innerHTML = q.answers.map((a, i) => `
-    <label class="cloze-field"><span class="small muted">${multi ? `빈칸 ${i + 1}` : '정답'}</span>
-      <input type="text" class="cloze-input" data-i="${i}" autocomplete="off" autocapitalize="off" autocorrect="off"
-             spellcheck="false" enterkeyhint="${i === q.answers.length - 1 ? 'done' : 'next'}" maxlength="60" /></label>`).join('');
+  const limit = clozeInputMaxLength(q);
+  const hint = multi
+    ? '모든 빈칸의 답을 한 칸에 입력하세요. 순서와 쉼표·공백 등 구분은 상관없습니다.'
+    : '정답';
+  $('cloze-inputs').innerHTML = `
+    <label class="cloze-field"><span class="small muted">${hint}</span>
+      <input type="text" class="cloze-input" data-i="0" autocomplete="off" autocapitalize="off" autocorrect="off"
+             spellcheck="false" enterkeyhint="done" maxlength="${limit}" /></label>`;
   for (const b of $('cloze-form').querySelectorAll('button')) b.disabled = false;
 }
 
@@ -601,7 +619,7 @@ function renderClozeFeedback(q, res) {
   const mine = res.userText ? escapeHtml(res.userText) : '<span class="muted">(입력 없음)</span>';
   $('fb-cloze').hidden = false;
   $('fb-cloze').innerHTML = `<p><span class="small muted">내 답</span> ${mine}</p>`
-    + `<p><span class="small muted">정답</span> <b>${q.answers.map((a) => escapeHtml(a.canonical)).join(' / ')}</b></p>`;
+    + `<p><span class="small muted">정답</span> <b>${q.answers.map((a) => escapeHtml(a.canonical)).join(', ')}</b></p>`;
   const orig = $('fb-original');
   orig.hidden = false; // 단답형은 맞아도 원문을 보여 줌 (정답 부분 강조)
   $('fb-original-label').textContent = '원래 정지문 (정답 강조)';
@@ -805,7 +823,7 @@ async function init() {
   $('data-version').textContent = `v${APP_VERSION} · 데이터 ${state.data.version} · ${state.data.generatedAt.slice(0, 10)}`;
   bind();
   // 디버그/테스트용 훅 (UI 동작에는 영향 없음)
-  window.__oxquiz = { state, answer, nextQuestion, startRound, submitCloze, overrideLast };
+  window.__oxquiz = { state, answer, nextQuestion, startRound, submitCloze, overrideLast, showQuestionForTest };
 
   const loggedIn = await serverInit;
   if (!serverReady) {
