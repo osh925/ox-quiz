@@ -407,7 +407,8 @@ test('판례 출처(사건번호·전원합의체 등) 안에는 빈칸이 없�
   assert.ok(keep.every((c) => c.answers[0].canonical === '전원합의체'));
   assert.equal(cloze.items.some((c) => c.id === 'civpro1-final-1006-c1'), false);
   const r1006 = cloze.items.find((c) => c.id === 'civpro1-final-1006-c2');
-  assert.ok(r1006 && r1006.answers[0].canonical === '상소기간');
+  assert.ok(r1006);
+  assert.deepEqual(r1006.answers.map((a) => a.canonical), ['허위의 주소', '상소기간']);
   const ds = { subjects: qs.subjects };
   attachCloze(ds, cloze);
   const it = ds.subjects[1].items.find((i) => i.id === 'civpro1-final-1006');
@@ -460,4 +461,51 @@ test('1281: 분쟁의 전제·유효·적절한 수단·확인의 이익이 각�
   assert.equal(q99.answers[0].canonical, '정당한 상속인');
   assert.equal(gradeCloze({ answers: q99.answers }, '정당한 상속인').correct, true);
   assert.equal(gradeCloze({ answers: q99.answers }, '상속인').correct, false);
+});
+
+test('v2.2.4: 복수정답·제외·같은 문항 복수 빈칸', () => {
+  const cz = JSON.parse(readFileSync(new URL('../data/cloze.json', import.meta.url)));
+  const byId = (id) => cz.items.find((x) => x.id === id);
+
+  const t1475 = byId('civpro1-final-1475-c1');
+  assert.deepEqual(t1475.answers.map((a) => a.canonical), ['항소를 취하', '자백']);
+  for (const s of ['항소를 취하 자백', '항소취하 자백', '자백 항소취하', '항소를취하,자백']) {
+    assert.equal(gradeCloze(t1475, s).correct, true, s);
+  }
+  assert.equal(gradeCloze(t1475, '항소취하').correct, false, '자백 없이');
+  assert.equal(gradeCloze(t1475, '항소 자백').correct, false, '취하 없이');
+
+  const t0993 = byId('civpro1-final-0993-c1');
+  assert.deepEqual(t0993.answers.map((a) => a.canonical), ['일부만', '대리할 권한']);
+  for (const s of ['일부만 대리할 권한', '일부만 대리권', '대리권 일부만']) {
+    assert.equal(gradeCloze(t0993, s).correct, true, s);
+  }
+  assert.equal(gradeCloze(t0993, '대리권').correct, false, '일부만 없이');
+
+  assert.equal(byId('civpro1-final-1101-c1'), undefined);
+  const t1101 = byId('civpro1-final-1101-c2');
+  assert.equal(t1101.answers[0].canonical, '제한적 기판력설');
+
+  const t1217 = byId('civpro1-final-1217-c2');
+  assert.deepEqual(t1217.answers.map((a) => a.canonical), ['협의']);
+  assert.equal((t1217.text.match(/\{\{0\}\}/g) || []).length, 2);
+  assert.equal(gradeCloze(t1217, '협의').correct, true);
+
+  const t0715 = byId('civpro1-final-0715-c1');
+  assert.deepEqual(t0715.answers.map((a) => a.canonical), ['개인 명의', '당사자표시를 정정']);
+  assert.equal(gradeCloze(t0715, '개인 명의 당사자표시를 정정').correct, true);
+  assert.equal(gradeCloze(t0715, '개인명의 당사자표시정정').correct, true);
+  assert.equal(gradeCloze(t0715, '개인 명의 정정').correct, false);
+
+  const t1241 = byId('civpro1-final-1241-c2');
+  assert.deepEqual(t1241.answers.map((a) => a.canonical), ['시효중단', '재판상의 청구', '새로운 방식의 확인소송']);
+  assert.equal(gradeCloze(t1241, '시효중단 재판상의 청구 새로운 방식의 확인소송').correct, true);
+  assert.equal(gradeCloze(t1241, '소멸시효중단 재판상의청구 새로운방식의확인소송').correct, true);
+  assert.equal(gradeCloze(t1241, '시효중단').correct, false);
+
+  const t0945 = byId('civpro1-final-0945-c1');
+  assert.equal(t0945.answers[0].canonical, '상속인들 전원');
+  assert.equal((t0945.text.match(/\{\{0\}\}/g) || []).length, 2);
+  assert.equal(gradeCloze(t0945, '상속인들 전원').correct, true);
+  assert.equal(gradeCloze(t0945, '전원').correct, false);
 });

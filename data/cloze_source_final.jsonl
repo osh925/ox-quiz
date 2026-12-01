@@ -3,15 +3,15 @@
 {"item_id": "civpro1-final-0685", "hash": "1c6e2c59", "is_precedent": false, "blanks": [{"answer": "당사자적격", "accept": []}]}
 {"item_id": "civpro1-final-0687", "hash": "04c408c1", "is_precedent": true, "clozes": [{"blanks": [{"answer": "형식적 당사자개념", "accept": []}]}]}
 {"item_id": "civpro1-final-0690", "hash": "29a00641", "is_precedent": true, "clozes": [{"blanks": [{"answer": "실질적 표시설", "accept": []}]}]}
-{"item_id": "civpro1-final-0691", "hash": "f3b3ebdc", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}, {"blanks": [{"answer": "동일성", "accept": []}, {"answer": "범위", "accept": []}]}]}
+{"item_id": "civpro1-final-0691", "hash": "f3b3ebdc", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}, {"blanks": [{"answer": "동일성", "accept": []}]}]}
 {"item_id": "civpro1-final-0692", "hash": "2d855774", "is_precedent": true, "clozes": [{"blanks": [{"answer": "허무인", "accept": []}]}]}
 {"item_id": "civpro1-final-0695", "hash": "9aa4c34b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자적격", "accept": []}]}, {"blanks": [{"answer": "당사자능력", "accept": []}]}]}
 {"item_id": "civpro1-final-0699", "hash": "9978b3ee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "실질적 표시설", "accept": []}]}, {"blanks": [{"answer": "당사자표시정정", "accept": []}]}]}
-{"item_id": "civpro1-final-0701", "hash": "c4d67e32", "is_precedent": true, "clozes": [{"blanks": [{"answer": "동일성", "accept": []}, {"answer": "범위", "accept": []}]}]}
+{"item_id": "civpro1-final-0701", "hash": "c4d67e32", "is_precedent": true, "clozes": [{"blanks": [{"answer": "동일성", "accept": []}]}]}
 {"item_id": "civpro1-final-0702", "hash": "fc8c8a8a", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0704", "hash": "ebc8fa7f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}]}
 {"item_id": "civpro1-final-0705", "hash": "757df4f7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}, {"blanks": [{"answer": "제1심 판결 선고 전", "accept": []}]}]}
-{"item_id": "civpro1-final-0706", "hash": "a206dcee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "무효", "accept": []}]}]}
+{"item_id": "civpro1-final-0706", "hash": "a206dcee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "무효", "accept": []}, {"answer": "상소의 대상", "accept": []}]}]}
 {"item_id": "civpro1-final-0707", "hash": "321a7343", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}]}
 {"item_id": "civpro1-final-0708", "hash": "313d795e", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}]}
 {"item_id": "civpro1-final-0709", "hash": "09cd1cde", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}]}
@@ -20,7 +20,7 @@
 {"item_id": "civpro1-final-0712", "hash": "d571e723", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}, {"blanks": [{"answer": "관리인", "accept": []}]}]}
 {"item_id": "civpro1-final-0713", "hash": "e4ead60d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자적격", "accept": []}]}, {"blanks": [{"answer": "당사자능력", "accept": []}]}]}
 {"item_id": "civpro1-final-0714", "hash": "d912e98e", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}, {"blanks": [{"answer": "동일성", "accept": []}]}]}
-{"item_id": "civpro1-final-0715", "hash": "fe2a6d9b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "개인 명의", "accept": []}, {"answer": "당사자표시", "accept": []}, {"answer": "정정", "accept": []}]}]}
+{"item_id": "civpro1-final-0715", "hash": "fe2a6d9b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "개인 명의", "accept": []}, {"answer": "당사자표시를 정정", "accept": ["당사자표시정정"]}]}]}
 {"item_id": "civpro1-final-0716", "hash": "855876f4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시정정", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0717", "hash": "00443ace", "is_precedent": true, "clozes": [{"blanks": [{"answer": "종중 유사단체", "accept": []}]}, {"blanks": [{"answer": "고유한 의미의 종중", "accept": []}]}]}
 {"item_id": "civpro1-final-0718", "hash": "ca58e2ae", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자표시의 정정", "accept": []}]}]}
@@ -50,10 +50,10 @@
 {"item_id": "civpro1-final-0767", "hash": "cce44e44", "is_precedent": true, "clozes": [{"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0768", "hash": "1c33c033", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0769", "hash": "b23a3d73", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인격", "accept": []}, {"answer": "유추적용", "accept": []}]}, {"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}]}
-{"item_id": "civpro1-final-0770", "hash": "ce7a5ca7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "필수적 공동소송", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
+{"item_id": "civpro1-final-0770", "hash": "ce7a5ca7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "필수적 공동소송", "accept": []}, {"answer": "단독으로", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0771", "hash": "b6649ab5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0772", "hash": "7e4538eb", "is_precedent": true, "clozes": [{"blanks": [{"answer": "고유한 의미의 종중", "accept": []}]}, {"blanks": [{"answer": "당사자능력", "accept": []}]}]}
-{"item_id": "civpro1-final-0773", "hash": "0eac866d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "종중의 구성원", "accept": []}]}]}
+{"item_id": "civpro1-final-0773", "hash": "0eac866d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "성별의 구별 없이", "accept": []}, {"answer": "종중의 구성원", "accept": []}]}]}
 {"item_id": "civpro1-final-0774", "hash": "2e4be5c0", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "종중의 본질", "accept": []}]}]}
 {"item_id": "civpro1-final-0775", "hash": "a48a3543", "is_precedent": true, "clozes": [{"blanks": [{"answer": "종중 유사단체", "accept": []}]}, {"blanks": [{"answer": "고유한 의미의 종중", "accept": []}]}]}
 {"item_id": "civpro1-final-0776", "hash": "1d159e02", "is_precedent": true, "clozes": [{"blanks": [{"answer": "종중 유사단체", "accept": []}]}]}
@@ -72,8 +72,8 @@
 {"item_id": "civpro1-final-0795", "hash": "c231be29", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}]}
 {"item_id": "civpro1-final-0796", "hash": "38a606f5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0808", "hash": "283e5333", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송능력", "accept": []}]}]}
-{"item_id": "civpro1-final-0827", "hash": "cc378086", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
-{"item_id": "civpro1-final-0828", "hash": "0b02388f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
+{"item_id": "civpro1-final-0827", "hash": "cc378086", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}, {"answer": "유추적용", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
+{"item_id": "civpro1-final-0828", "hash": "0b02388f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}, {"answer": "유추적용", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
 {"item_id": "civpro1-final-0829", "hash": "1bb3b8d5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "특별대리인", "accept": []}]}]}
 {"item_id": "civpro1-final-0834", "hash": "d76d66e5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "특별대리인", "accept": []}]}]}
 {"item_id": "civpro1-final-0835", "hash": "a5090bf7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "특별대리인", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
@@ -81,7 +81,7 @@
 {"item_id": "civpro1-final-0837", "hash": "f979b724", "is_precedent": true, "clozes": [{"blanks": [{"answer": "특별대리인", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0838", "hash": "44ca82e8", "is_precedent": true, "clozes": [{"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0839", "hash": "b0b4814b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "특별대리인", "accept": []}]}]}
-{"item_id": "civpro1-final-0844", "hash": "f35ea38f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "소취하", "accept": []}]}]}
+{"item_id": "civpro1-final-0844", "hash": "f35ea38f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "소취하", "accept": []}, {"answer": "알고 있었더라도", "accept": []}]}]}
 {"item_id": "civpro1-final-0850", "hash": "d74a890c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "직권조사사항", "accept": ["직권조사"]}]}, {"blanks": [{"answer": "소송요건", "accept": []}]}]}
 {"item_id": "civpro1-final-0853", "hash": "ee2b2f3b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송요건", "accept": []}]}, {"blanks": [{"answer": "비법인사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0854", "hash": "74248125", "is_precedent": true, "clozes": [{"blanks": [{"answer": "총유물의 보존", "accept": []}]}]}
@@ -100,14 +100,14 @@
 {"item_id": "civpro1-final-0915", "hash": "89e6b296", "is_precedent": true, "clozes": [{"blanks": [{"answer": "변호사선임명령", "accept": []}]}, {"blanks": [{"answer": "변론능력", "accept": []}]}]}
 {"item_id": "civpro1-final-0932", "hash": "83a67d88", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-0944", "hash": "caa6c424", "is_precedent": true, "clozes": [{"blanks": [{"answer": "심급대리의 원칙", "accept": []}]}, {"blanks": [{"answer": "판결정본", "accept": []}, {"answer": "송달", "accept": []}]}]}
-{"item_id": "civpro1-final-0945", "hash": "52bc25ee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원", "accept": []}]}]}
+{"item_id": "civpro1-final-0945", "hash": "52bc25ee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "상속인들 전원", "accept": []}]}]}
 {"item_id": "civpro1-final-0946", "hash": "8ac6cff9", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}, {"blanks": [{"answer": "소송계속", "accept": []}]}]}
 {"item_id": "civpro1-final-0947", "hash": "d0a14bca", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0956", "hash": "fdf4616a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송수계", "accept": []}]}, {"blanks": [{"answer": "직권조사사항", "accept": ["직권조사"]}]}]}
-{"item_id": "civpro1-final-0964", "hash": "fcbd7ee2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송계속", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
+{"item_id": "civpro1-final-0964", "hash": "fcbd7ee2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송계속", "accept": []}, {"answer": "상소", "accept": []}, {"answer": "재심", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
 {"item_id": "civpro1-final-0965", "hash": "c197e03f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "당연무효", "accept": []}]}]}
 {"item_id": "civpro1-final-0966", "hash": "c875add6", "is_precedent": true, "clozes": [{"blanks": [{"answer": "사망한 당사자", "accept": []}]}]}
-{"item_id": "civpro1-final-0967", "hash": "7bdd21ee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송수계신청", "accept": []}]}, {"blanks": [{"answer": "실재하지 않는", "accept": []}, {"answer": "사망자", "accept": []}]}]}
+{"item_id": "civpro1-final-0967", "hash": "7bdd21ee", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송수계신청", "accept": []}]}, {"blanks": [{"answer": "사망자", "accept": []}]}]}
 {"item_id": "civpro1-final-0968", "hash": "154dddf0", "is_precedent": true, "clozes": [{"blanks": [{"answer": "시효중단", "accept": ["소멸시효중단"]}]}]}
 {"item_id": "civpro1-final-0969", "hash": "f5fc2f61", "is_precedent": true, "clozes": [{"blanks": [{"answer": "유추적용", "accept": []}, {"answer": "수계", "accept": []}]}]}
 {"item_id": "civpro1-final-0970", "hash": "e932ff5b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}, {"blanks": [{"answer": "소송요건", "accept": []}]}]}
@@ -125,17 +125,17 @@
 {"item_id": "civpro1-final-0988", "hash": "a4a211cf", "is_precedent": true, "clozes": [{"blanks": [{"answer": "중단되지 않고", "accept": []}]}, {"blanks": [{"answer": "특별수권", "accept": []}]}, {"blanks": [{"answer": "항소기간", "accept": []}, {"answer": "진행", "accept": []}]}]}
 {"item_id": "civpro1-final-0989", "hash": "4c8ac9a7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
 {"item_id": "civpro1-final-0990", "hash": "9eb7ab79", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송계속", "accept": []}]}]}
-{"item_id": "civpro1-final-0991", "hash": "9d6b1248", "is_precedent": true, "clozes": [{"blanks": [{"answer": "수권", "accept": []}]}, {"blanks": [{"answer": "법률상 당연히 상속인의 소송대리인으로 취급되어", "accept": []}], "skip": "구절형 빈칸이라 출제에서 제외"}]}
+{"item_id": "civpro1-final-0991", "hash": "9d6b1248", "is_precedent": true, "clozes": [{"blanks": [{"answer": "새로이 수권", "accept": []}]}, {"blanks": [{"answer": "법률상 당연히 상속인의 소송대리인으로 취급되어", "accept": []}], "skip": "구절형 빈칸이라 출제에서 제외"}]}
 {"item_id": "civpro1-final-0992", "hash": "15df3505", "is_precedent": true, "clozes": [{"blanks": [{"answer": "정당한 상속인", "accept": []}]}, {"blanks": [{"answer": "상소가 제기된 것으로 보아야 한다", "accept": []}], "skip": "결론·가부 빈칸이고 형제 단답형이 같은 판례의 핵심 개념을 이미 다루므로 출제에서 제외"}]}
-{"item_id": "civpro1-final-0993", "hash": "c9dfc112", "is_precedent": true, "clozes": [{"blanks": [{"answer": "일부만", "accept": []}, {"answer": "대리할 권한", "accept": []}]}]}
+{"item_id": "civpro1-final-0993", "hash": "c9dfc112", "is_precedent": true, "clozes": [{"blanks": [{"answer": "일부만", "accept": []}, {"answer": "대리할 권한", "accept": ["대리권"]}]}]}
 {"item_id": "civpro1-final-0996", "hash": "b60e0c9d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송수계", "accept": []}]}]}
 {"item_id": "civpro1-final-0997", "hash": "caacc794", "is_precedent": true, "clozes": [{"blanks": [{"answer": "변론종결 후", "accept": []}]}]}
 {"item_id": "civpro1-final-1005", "hash": "638f1eda", "is_precedent": true, "clozes": [{"blanks": [{"answer": "판결편취", "accept": []}, {"answer": "재심설", "accept": []}]}]}
-{"item_id": "civpro1-final-1006", "hash": "11623ca2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "상소기간", "accept": []}]}]}
+{"item_id": "civpro1-final-1006", "hash": "11623ca2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "허위의 주소", "accept": []}, {"answer": "상소기간", "accept": []}]}]}
 {"item_id": "civpro1-final-1007", "hash": "5a098047", "is_precedent": true, "clozes": [{"blanks": [{"answer": "항소설", "accept": []}]}]}
 {"item_id": "civpro1-final-1008", "hash": "90b6f318", "is_precedent": true, "clozes": [{"blanks": [{"answer": "적법한 상소", "accept": []}]}, {"blanks": [{"answer": "추후보완상소", "accept": []}]}]}
 {"item_id": "civpro1-final-1009", "hash": "1b6218b9", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
-{"item_id": "civpro1-final-1010", "hash": "0fa954b4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "지명한", "accept": []}]}, {"blanks": [{"answer": "관계없는", "accept": []}]}]}
+{"item_id": "civpro1-final-1010", "hash": "0fa954b4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "지명한", "accept": []}]}, {"blanks": [{"answer": "소송에 관계없는", "accept": []}]}]}
 {"item_id": "civpro1-final-1011", "hash": "c029f2b8", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
 {"item_id": "civpro1-final-1012", "hash": "660b579d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "무권대리인", "accept": []}, {"answer": "추후보완항소", "accept": []}]}]}
 {"item_id": "civpro1-final-1013", "hash": "efa6b42c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
@@ -191,8 +191,8 @@
 {"item_id": "civpro1-final-1094", "hash": "2c8846ab", "is_precedent": true, "clozes": [{"blanks": [{"answer": "다른 채권자", "accept": []}, {"answer": "중복소제기", "accept": []}]}]}
 {"item_id": "civpro1-final-1095", "hash": "da7cfef4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "동일한 소송", "accept": []}, {"answer": "중복소제기", "accept": []}]}]}
 {"item_id": "civpro1-final-1097", "hash": "c989220d", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
-{"item_id": "civpro1-final-1100", "hash": "751715a4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "알았을 경우에 한하여", "accept": []}]}]}
-{"item_id": "civpro1-final-1101", "hash": "8d91bf4c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "안 경우에 한하여", "accept": []}]}, {"blanks": [{"answer": "제한적 기판력설", "accept": ["제한적기판력설"]}]}]}
+{"item_id": "civpro1-final-1100", "hash": "751715a4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "알았을 경우", "accept": []}]}]}
+{"item_id": "civpro1-final-1101", "hash": "8d91bf4c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "안 경우에 한하여", "accept": []}], "skip": "1100번과 같은 빈칸이라 출제에서 제외. 학설 이름(제한적 기판력설) 문항만 남김"}, {"blanks": [{"answer": "제한적 기판력설", "accept": ["제한적기판력설"]}]}]}
 {"item_id": "civpro1-final-1103", "hash": "06a1442b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1104", "hash": "1cc1b393", "is_precedent": true, "clozes": [{"blanks": [{"answer": "기판력", "accept": []}]}]}
 {"item_id": "civpro1-final-1123", "hash": "94c4540a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}, {"blanks": [{"answer": "당사자적격", "accept": []}]}]}
@@ -244,15 +244,15 @@
 {"item_id": "civpro1-final-1197", "hash": "7333ac26", "is_precedent": false, "blanks": [{"answer": "형성소권", "accept": []}]}
 {"item_id": "civpro1-final-1206", "hash": "61168fac", "is_precedent": true, "clozes": [{"blanks": [{"answer": "대세적 효력", "accept": []}]}, {"blanks": [{"answer": "주주총회결의", "accept": []}]}]}
 {"item_id": "civpro1-final-1215", "hash": "7b9d6d86", "is_precedent": false, "blanks": [{"answer": "처분권주의", "accept": []}]}
-{"item_id": "civpro1-final-1217", "hash": "02afc344", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "협의가 성립하지 아니한 때", "accept": []}]}]}
-{"item_id": "civpro1-final-1220", "hash": "bcbf13c8", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "공유물분할판결", "accept": []}]}]}
+{"item_id": "civpro1-final-1217", "hash": "02afc344", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "협의", "accept": []}]}]}
+{"item_id": "civpro1-final-1220", "hash": "bcbf13c8", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "공유물분할판결", "accept": []}, {"answer": "물권변동", "accept": []}]}]}
 {"item_id": "civpro1-final-1221", "hash": "b4deab0e", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}]}
 {"item_id": "civpro1-final-1222", "hash": "2a02ad93", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}]}
 {"item_id": "civpro1-final-1223", "hash": "3f4162c1", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-1225", "hash": "ade1b345", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}, {"blanks": [{"answer": "집행권원", "accept": []}]}]}
-{"item_id": "civpro1-final-1226", "hash": "e4712f96", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
+{"item_id": "civpro1-final-1226", "hash": "e4712f96", "is_precedent": true, "clozes": [{"blanks": [{"answer": "추심", "accept": []}, {"answer": "이행의 소", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
 {"item_id": "civpro1-final-1227", "hash": "294e3a2a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "가압류", "accept": []}]}]}
-{"item_id": "civpro1-final-1228", "hash": "78627fe4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "가압류", "accept": []}]}]}
+{"item_id": "civpro1-final-1228", "hash": "78627fe4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "가압류", "accept": []}, {"answer": "해제", "accept": []}]}]}
 {"item_id": "civpro1-final-1229", "hash": "6c5880db", "is_precedent": true, "clozes": [{"blanks": [{"answer": "권리보호이익", "accept": ["권리보호의이익"]}]}]}
 {"item_id": "civpro1-final-1230", "hash": "304411c4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "권리보호이익", "accept": ["권리보호의이익"]}]}, {"blanks": [{"answer": "구분소유자", "accept": []}]}]}
 {"item_id": "civpro1-final-1231", "hash": "69ddf204", "is_precedent": true, "clozes": [{"blanks": [{"answer": "구분소유자", "accept": []}]}]}
@@ -263,7 +263,7 @@
 {"item_id": "civpro1-final-1238", "hash": "a6577740", "is_precedent": true, "clozes": [{"blanks": [{"answer": "집행문", "accept": []}, {"answer": "특정", "accept": []}]}, {"blanks": [{"answer": "시효중단", "accept": ["소멸시효중단"]}]}]}
 {"item_id": "civpro1-final-1239", "hash": "bd101beb", "is_precedent": true, "clozes": [{"blanks": [{"answer": "항변", "accept": []}, {"answer": "본안판단", "accept": []}]}, {"blanks": [{"answer": "소멸시효", "accept": []}]}]}
 {"item_id": "civpro1-final-1240", "hash": "6df1adc3", "is_precedent": true, "clozes": [{"blanks": [{"answer": "변론종결 후", "accept": []}]}, {"blanks": [{"answer": "시효중단", "accept": ["소멸시효중단"]}]}]}
-{"item_id": "civpro1-final-1241", "hash": "f88198c3", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "시효중단", "accept": ["소멸시효중단"]}]}]}
+{"item_id": "civpro1-final-1241", "hash": "f88198c3", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "시효중단", "accept": ["소멸시효중단"]}, {"answer": "재판상의 청구", "accept": []}, {"answer": "새로운 방식의 확인소송", "accept": []}]}]}
 {"item_id": "civpro1-final-1242", "hash": "ba34737b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "시효중단", "accept": ["소멸시효중단"]}]}]}
 {"item_id": "civpro1-final-1244", "hash": "8e9699ac", "is_precedent": true, "clozes": [{"blanks": [{"answer": "순위보전", "accept": []}, {"answer": "본등기청구", "accept": []}]}]}
 {"item_id": "civpro1-final-1245", "hash": "2fa9c9c8", "is_precedent": true, "clozes": [{"blanks": [{"answer": "경락(낙찰)", "accept": ["경락", "낙찰"]}]}]}
@@ -281,7 +281,7 @@
 {"item_id": "civpro1-final-1258", "hash": "6a51f8d2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "잔존채무", "accept": []}, {"answer": "변제", "accept": []}]}]}
 {"item_id": "civpro1-final-1259", "hash": "a1ff29c9", "is_precedent": false, "blanks": [{"answer": "장래이행의 소", "accept": ["장래이행의소"]}]}
 {"item_id": "civpro1-final-1260", "hash": "ff0ee205", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
-{"item_id": "civpro1-final-1264", "hash": "f0082ebb", "is_precedent": true, "clozes": [{"blanks": [{"answer": "만족을 얻은 후", "accept": []}]}, {"blanks": [{"answer": "집행권원", "accept": []}]}]}
+{"item_id": "civpro1-final-1264", "hash": "f0082ebb", "is_precedent": true, "clozes": [{"blanks": [{"answer": "만족", "accept": []}]}, {"blanks": [{"answer": "집행권원", "accept": []}]}]}
 {"item_id": "civpro1-final-1265", "hash": "117d5b05", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송계속", "accept": []}]}, {"blanks": [{"answer": "소의 이익", "accept": ["소의이익"]}]}]}
 {"item_id": "civpro1-final-1266", "hash": "5702fa99", "is_precedent": true, "clozes": [{"blanks": [{"answer": "후임임원", "accept": []}, {"answer": "선임등기", "accept": []}]}]}
 {"item_id": "civpro1-final-1270", "hash": "595eff70", "is_precedent": true, "clozes": [{"blanks": [{"answer": "확인의 이익", "accept": []}]}]}
@@ -370,7 +370,7 @@
 {"item_id": "civpro1-final-1356", "hash": "166740e2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}, {"blanks": [{"answer": "공격방어방법", "accept": []}]}]}
 {"item_id": "civpro1-final-1357", "hash": "daa72c60", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-1358", "hash": "41cc85d2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "진정명의회복", "accept": []}]}, {"blanks": [{"answer": "소송물", "accept": []}]}]}
-{"item_id": "civpro1-final-1359", "hash": "2c0d54fc", "is_precedent": true, "clozes": [{"blanks": [{"answer": "진정명의회복", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
+{"item_id": "civpro1-final-1359", "hash": "2c0d54fc", "is_precedent": true, "clozes": [{"blanks": [{"answer": "기판력", "accept": []}, {"answer": "진정명의회복", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
 {"item_id": "civpro1-final-1360", "hash": "bc2d06eb", "is_precedent": true, "clozes": [{"blanks": [{"answer": "선택적 병합", "accept": []}]}, {"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1361", "hash": "83f69e80", "is_precedent": true, "clozes": [{"blanks": [{"answer": "청구변경", "accept": []}]}, {"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1362", "hash": "4189301f", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
@@ -424,7 +424,7 @@
 {"item_id": "civpro1-final-1434", "hash": "70658291", "is_precedent": true, "clozes": [{"blanks": [{"answer": "연대하여", "accept": []}]}]}
 {"item_id": "civpro1-final-1435", "hash": "6badf4c6", "is_precedent": true, "clozes": [{"blanks": [{"answer": "퇴거", "accept": []}, {"answer": "인도", "accept": []}]}]}
 {"item_id": "civpro1-final-1442", "hash": "26768add", "is_precedent": false, "blanks": [{"answer": "처분권주의", "accept": []}]}
-{"item_id": "civpro1-final-1443", "hash": "cbd7857a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "사해행위", "accept": []}]}, {"blanks": [{"answer": "변경", "accept": []}]}]}
+{"item_id": "civpro1-final-1443", "hash": "cbd7857a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "사해행위", "accept": []}]}, {"blanks": [{"answer": "청구취지의 변경", "accept": []}]}]}
 {"item_id": "civpro1-final-1447", "hash": "267c10c2", "is_precedent": false, "blanks": [{"answer": "불이익변경금지", "accept": []}]}
 {"item_id": "civpro1-final-1454", "hash": "8abc33c7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "가압류", "accept": []}]}]}
 {"item_id": "civpro1-final-1455", "hash": "a5fc5d5d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}, {"blanks": [{"answer": "미리 청구할 필요", "accept": ["미리청구할필요"]}]}]}
@@ -437,7 +437,7 @@
 {"item_id": "civpro1-final-1466", "hash": "a947de89", "is_precedent": true, "clozes": [{"blanks": [{"answer": "조건", "accept": []}]}]}
 {"item_id": "civpro1-final-1468", "hash": "3ca1346c", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-1474", "hash": "6ba8d5de", "is_precedent": true, "clozes": [{"blanks": [{"answer": "형사책임", "accept": []}]}]}
-{"item_id": "civpro1-final-1475", "hash": "36ee9c2a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "항소를 취하", "accept": []}, {"answer": "자백", "accept": []}]}]}
+{"item_id": "civpro1-final-1475", "hash": "36ee9c2a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "항소를 취하", "accept": ["항소취하"]}, {"answer": "자백", "accept": []}]}]}
 {"item_id": "civpro1-final-1478", "hash": "e6ddf70f", "is_precedent": false, "blanks": [{"answer": "취효적 소송행위", "accept": []}]}
 {"item_id": "civpro1-final-1479", "hash": "18fc38e2", "is_precedent": false, "blanks": [{"answer": "취효적 소송행위", "accept": []}]}
 {"item_id": "civpro1-final-1480", "hash": "8506fb50", "is_precedent": false, "blanks": [{"answer": "취효적 소송행위", "accept": []}]}
@@ -450,7 +450,7 @@
 {"item_id": "civpro1-final-1491", "hash": "d4105986", "is_precedent": true, "clozes": [{"blanks": [{"answer": "청구의 변경", "accept": []}]}, {"blanks": [{"answer": "청구변경", "accept": []}]}]}
 {"item_id": "civpro1-final-1492", "hash": "595e187e", "is_precedent": true, "clozes": [{"blanks": [{"answer": "증인으로 신문", "accept": []}]}, {"blanks": [{"answer": "책문권", "accept": []}]}]}
 {"item_id": "civpro1-final-1493", "hash": "78cdd492", "is_precedent": true, "clozes": [{"blanks": [{"answer": "임의출석", "accept": []}]}, {"blanks": [{"answer": "책문권", "accept": []}]}]}
-{"item_id": "civpro1-final-1503", "hash": "b89ba049", "is_precedent": true, "clozes": [{"blanks": [{"answer": "취하하기로 합의", "accept": []}, {"answer": "권리보호의 이익", "accept": []}]}]}
+{"item_id": "civpro1-final-1503", "hash": "b89ba049", "is_precedent": true, "clozes": [{"blanks": [{"answer": "취하", "accept": []}, {"answer": "권리보호의 이익", "accept": []}]}]}
 {"item_id": "civpro1-final-1504", "hash": "6ac7c323", "is_precedent": true, "clozes": [{"blanks": [{"answer": "신의성실의 원칙", "accept": []}]}]}
 {"item_id": "civpro1-final-1505", "hash": "569fa491", "is_precedent": true, "clozes": [{"blanks": [{"answer": "직권조사사항", "accept": ["직권조사"]}]}, {"blanks": [{"answer": "불항소합의", "accept": []}]}]}
 {"item_id": "civpro1-final-1506", "hash": "4da50c34", "is_precedent": true, "clozes": [{"blanks": [{"answer": "조건", "accept": []}]}, {"blanks": [{"answer": "소취하합의", "accept": []}]}]}
