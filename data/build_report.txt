@@ -1,5 +1,5 @@
-OX 퀴즈 데이터 빌드 리포트  (2026-12-01T12:23:58+09:00)
-출력: data/questions.json  version=467d77db
+OX 퀴즈 데이터 빌드 리포트  (2026-12-01T12:36:44+09:00)
+출력: data/questions.json  version=9bc387b4
 
 == 민사소송법1 중간고사 범위 (civpro1-mid) ==
 정지문 파일: data/src/jeongjimun.docx (문단 762개)

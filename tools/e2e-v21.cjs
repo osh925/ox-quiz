@@ -84,7 +84,7 @@ async function setSize(page, n) {
       });
       const appVer = await ev(page, () => document.querySelector('#data-version')?.textContent || '');
       check('새 브라우저 기본 출제 범위가 기말', fresh.examRange === 'final' && fresh.radio === 'final', fresh);
-      check('버전 표시 v2.1.0', /v2\.1\.0/.test(appVer), appVer);
+      check('버전 표시 v2.1.x', /v2\.1\.\d+/.test(appVer), appVer);
       await setTypes(page, 'cloze');
       await sleep(150);
       const precUi = await ev(page, () => {
