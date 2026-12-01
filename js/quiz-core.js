@@ -38,6 +38,44 @@ export function examRangeLabel(range) {
   return (EXAM_RANGE_OPTIONS.find((o) => o.id === range) || {}).label || range || '';
 }
 
+/**
+ * 화면의 '과목' 묶음 id.
+ * 데이터는 중간/기말 범위를 별 subject 로 두지만(기록·오답노트용 안정 id),
+ * 드롭다운에는 한 과목으로 보여 준다. DB 행은 바꾸지 않는다.
+ */
+export function courseIdOfSubject(s) {
+  if (s?.courseId) return s.courseId;
+  const id = String(s?.id || '');
+  return id.replace(/-(mid|final|fin)$/i, '') || id;
+}
+
+export function courseNameOfSubject(s) {
+  if (s?.courseName) return s.courseName;
+  const name = String(s?.name || '').replace(/\s*(중간고사|기말고사|중간|기말)\s*범위\s*$/u, '').trim();
+  return name.replace(/\d+$/, '') || name || '민사소송법';
+}
+
+/** 데이터셋의 과목을 화면용 한 과목으로 묶은 목록. [{id, name, subjectIds}] */
+export function listCourses(dataset) {
+  const map = new Map();
+  for (const s of dataset?.subjects || []) {
+    const id = courseIdOfSubject(s);
+    if (!map.has(id)) map.set(id, { id, name: courseNameOfSubject(s), subjectIds: [] });
+    const row = map.get(id);
+    row.subjectIds.push(s.id);
+    if (s.courseName) row.name = s.courseName;
+  }
+  return [...map.values()];
+}
+
+/** 선택한 과목(묶음)과 출제 범위에 맞는 내부 subject id */
+export function subjectIdForCourseAndRange(dataset, courseId, examRange) {
+  const inRange = new Set(subjectIdsForExamRange(dataset, examRange));
+  const course = listCourses(dataset).find((c) => c.id === courseId);
+  const ids = (course?.subjectIds || []).filter((id) => inRange.has(id));
+  return ids[0] || course?.subjectIds[0] || (dataset?.subjects || [])[0]?.id || null;
+}
+
 /** 해당 출제 범위에 속하는 과목 id 목록. 'all' 또는 빈 값은 전 과목. */
 export function subjectIdsForExamRange(dataset, examRange) {
   const all = (dataset?.subjects || []).map((s) => s.id);

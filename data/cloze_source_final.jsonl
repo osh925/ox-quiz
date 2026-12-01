@@ -31,7 +31,7 @@
 {"item_id": "civpro1-final-0738", "hash": "147f5a03", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0739", "hash": "48a56c2b", "is_precedent": false, "blanks": [{"answer": "직권조사사항", "accept": ["직권조사"]}]}
 {"item_id": "civpro1-final-0740", "hash": "c2ff45e5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}]}
-{"item_id": "civpro1-final-0741", "hash": "c7cda5df", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
+{"item_id": "civpro1-final-0741", "hash": "670caff7", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0743", "hash": "27823f0a", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}, {"blanks": [{"answer": "관리인", "accept": []}]}]}
 {"item_id": "civpro1-final-0748", "hash": "5c050c47", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0749", "hash": "4c642ef8", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
@@ -40,7 +40,7 @@
 {"item_id": "civpro1-final-0755", "hash": "c41f5229", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자능력", "accept": []}]}]}
 {"item_id": "civpro1-final-0756", "hash": "d9fbb6be", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0757", "hash": "55427207", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
-{"item_id": "civpro1-final-0759", "hash": "2e054b98", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
+{"item_id": "civpro1-final-0759", "hash": "6b81821f", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0761", "hash": "c91d0f9e", "is_precedent": false, "blanks": [{"answer": "당사자능력", "accept": []}]}
 {"item_id": "civpro1-final-0762", "hash": "285c3704", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}]}
 {"item_id": "civpro1-final-0763", "hash": "9259217b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법인 아닌 사단", "accept": []}]}]}
@@ -143,7 +143,7 @@
 {"item_id": "civpro1-final-1016", "hash": "2361d116", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
 {"item_id": "civpro1-final-1017", "hash": "674a5b50", "is_precedent": true, "clozes": [{"blanks": [{"answer": "독립된 별개의 제도이므로", "accept": []}]}]}
 {"item_id": "civpro1-final-1018", "hash": "9b95dd62", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송의 진행 및 결과를 알게 된 때부터 진행한다", "accept": []}]}]}
-{"item_id": "civpro1-final-1019", "hash": "33a16cf5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
+{"item_id": "civpro1-final-1019", "hash": "893a4523", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재심", "accept": []}]}]}
 {"item_id": "civpro1-final-1020", "hash": "0fc1ba0f", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-1021", "hash": "052069c1", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-1023", "hash": "155f12e4", "is_precedent": false, "blanks": [{"answer": "당사자적격", "accept": []}]}
@@ -190,7 +190,7 @@
 {"item_id": "civpro1-final-1093", "hash": "dd85df96", "is_precedent": true, "clozes": [{"blanks": [{"answer": "후소는 중복소제기에 해당한다", "accept": []}]}]}
 {"item_id": "civpro1-final-1094", "hash": "2c8846ab", "is_precedent": true, "clozes": [{"blanks": [{"answer": "후소는 중복소제기에 해당한다", "accept": []}]}]}
 {"item_id": "civpro1-final-1095", "hash": "da7cfef4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "실질적으로 동일한 소송이면 후소를 중복소제기로 본다", "accept": []}]}]}
-{"item_id": "civpro1-final-1097", "hash": "c0118e42", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
+{"item_id": "civpro1-final-1097", "hash": "c989220d", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-1100", "hash": "751715a4", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}]}]}
 {"item_id": "civpro1-final-1101", "hash": "8d91bf4c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "기판력이 미친다", "accept": []}]}, {"blanks": [{"answer": "제한적 기판력설", "accept": ["제한적기판력설"]}]}]}
 {"item_id": "civpro1-final-1103", "hash": "06a1442b", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
@@ -324,7 +324,7 @@
 {"item_id": "civpro1-final-1307", "hash": "2eb70455", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1308", "hash": "d0e16647", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1309", "hash": "b5ad0569", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
-{"item_id": "civpro1-final-1310", "hash": "162e7f92", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
+{"item_id": "civpro1-final-1310", "hash": "87a03221", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1311", "hash": "f656d6ec", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1312", "hash": "1761732d", "is_precedent": false, "blanks": [{"answer": "처분권주의", "accept": []}]}
 {"item_id": "civpro1-final-1313", "hash": "eedc1808", "is_precedent": false, "blanks": [{"answer": "신소송물이론", "accept": []}]}
@@ -332,10 +332,10 @@
 {"item_id": "civpro1-final-1315", "hash": "7d60f5a1", "is_precedent": false, "blanks": [{"answer": "이원설", "accept": []}]}
 {"item_id": "civpro1-final-1316", "hash": "5aa76e95", "is_precedent": false, "blanks": [{"answer": "이원설", "accept": []}]}
 {"item_id": "civpro1-final-1317", "hash": "300a82af", "is_precedent": false, "blanks": [{"answer": "이원설", "accept": []}]}
-{"item_id": "civpro1-final-1318", "hash": "cf3fbeed", "is_precedent": false, "blanks": [{"answer": "일원설", "accept": []}]}
-{"item_id": "civpro1-final-1319", "hash": "67cd3118", "is_precedent": false, "blanks": [{"answer": "일원설", "accept": []}]}
+{"item_id": "civpro1-final-1318", "hash": "16d17ef2", "is_precedent": false, "blanks": [{"answer": "일원설", "accept": []}]}
+{"item_id": "civpro1-final-1319", "hash": "4cee8032", "is_precedent": false, "blanks": [{"answer": "일원설", "accept": []}]}
 {"item_id": "civpro1-final-1320", "hash": "636a4e2a", "is_precedent": false, "blanks": [{"answer": "일원설", "accept": []}]}
-{"item_id": "civpro1-final-1321", "hash": "81116407", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
+{"item_id": "civpro1-final-1321", "hash": "2cbefd2f", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1322", "hash": "d49c53c8", "is_precedent": false, "blanks": [{"answer": "신소송물이론", "accept": []}]}
 {"item_id": "civpro1-final-1323", "hash": "eeca9e96", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1324", "hash": "539e497c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "두 개의 손해배상청구권이 경합하여 발생하고", "accept": []}]}, {"blanks": [{"answer": "선택하여 행사할 수 있다", "accept": []}]}]}
@@ -343,7 +343,7 @@
 {"item_id": "civpro1-final-1326", "hash": "47b7259f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "당사자가 신청하지 아니한 사항을 판결한 것으로서 위법하다", "accept": []}]}]}
 {"item_id": "civpro1-final-1327", "hash": "e54543b0", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1328", "hash": "85eea1a6", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
-{"item_id": "civpro1-final-1329", "hash": "e92afa97", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
+{"item_id": "civpro1-final-1329", "hash": "c8a12d3b", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1330", "hash": "d601ed7c", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1331", "hash": "e510a197", "is_precedent": false, "blanks": [{"answer": "신소송물이론", "accept": []}]}
 {"item_id": "civpro1-final-1332", "hash": "fab8062b", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
@@ -360,7 +360,7 @@
 {"item_id": "civpro1-final-1346", "hash": "c073f1b1", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소극적 재산상 손해", "accept": []}]}]}
 {"item_id": "civpro1-final-1347", "hash": "d08e648f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
 {"item_id": "civpro1-final-1348", "hash": "0648f4f0", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소송물", "accept": []}]}]}
-{"item_id": "civpro1-final-1349", "hash": "641aaed9", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
+{"item_id": "civpro1-final-1349", "hash": "51e20b83", "is_precedent": false, "blanks": [{"answer": "구실체법설", "accept": []}]}
 {"item_id": "civpro1-final-1350", "hash": "0ec18e2f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "석명할 의무", "accept": []}]}]}
 {"item_id": "civpro1-final-1351", "hash": "db8650d0", "is_precedent": false, "blanks": [{"answer": "소송물", "accept": []}]}
 {"item_id": "civpro1-final-1352", "hash": "bb44acf3", "is_precedent": true, "clozes": [{"blanks": [{"answer": "법률판단에 구애됨이 없이", "accept": []}]}, {"blanks": [{"answer": "원인표시를 고칠 수 있다", "accept": []}]}]}
@@ -483,7 +483,7 @@
 {"item_id": "civpro1-final-1606", "hash": "9dc444d1", "is_precedent": true, "clozes": [{"blanks": [{"answer": "선고기일 소환장을 송달하지 않았더라도", "accept": []}]}]}
 {"item_id": "civpro1-final-1613", "hash": "d823b0b2", "is_precedent": true, "clozes": [{"blanks": [{"answer": "변론준비기일에서의 양쪽 당사자 불출석의 효과는 변론기일에 승계되지 않는다", "accept": []}]}]}
 {"item_id": "civpro1-final-1628", "hash": "74973f38", "is_precedent": true, "clozes": [{"blanks": [{"answer": "재신문을 하지 않을 수 있다", "accept": []}]}]}
-{"item_id": "civpro1-final-1632", "hash": "8cc03d78", "is_precedent": false, "blanks": [{"answer": "적시제출주의", "accept": []}]}
+{"item_id": "civpro1-final-1632", "hash": "e505d5ed", "is_precedent": false, "blanks": [{"answer": "적시제출주의", "accept": []}]}
 {"item_id": "civpro1-final-1634", "hash": "3eaca50d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "통틀어 시기에 늦었는지를 판단해야 한다", "accept": []}]}]}
 {"item_id": "civpro1-final-1635", "hash": "63efcaec", "is_precedent": true, "clozes": [{"blanks": [{"answer": "고의 또는 중대한 과실", "accept": []}]}]}
 {"item_id": "civpro1-final-1636", "hash": "7a4eea66", "is_precedent": true, "clozes": [{"blanks": [{"answer": "공격방어방법", "accept": []}]}]}

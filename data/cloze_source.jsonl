@@ -12,7 +12,7 @@
 {"item_id": "civpro1-mid-0012", "hash": "a1a5321d", "blanks": [{"answer": "기명날인", "accept": []}]}
 {"item_id": "civpro1-mid-0013", "hash": "9f4841c7", "blanks": [{"answer": "필수적 기재사항", "accept": []}]}
 {"item_id": "civpro1-mid-0014", "hash": "b0add43a", "blanks": [{"answer": "법정대리인", "accept": []}]}
-{"item_id": "civpro1-mid-0015", "hash": "27a9dc8f", "blanks": [{"answer": "송달불능", "accept": []}]}
+{"item_id": "civpro1-mid-0015", "hash": "fd9c262b", "blanks": [{"answer": "송달불능", "accept": []}]}
 {"item_id": "civpro1-mid-0016", "hash": "5a726628", "blanks": [{"answer": "준비서면", "accept": []}]}
 {"item_id": "civpro1-mid-0017", "hash": "e7df8b8c", "blanks": [{"answer": "공격방어방법", "accept": []}]}
 {"item_id": "civpro1-mid-0018", "hash": "cdd4cf5f", "blanks": [{"answer": "준비서면", "accept": []}]}
@@ -59,7 +59,7 @@
 {"item_id": "civpro1-mid-0059", "hash": "4aef959a", "blanks": [{"answer": "명령", "accept": []}]}
 {"item_id": "civpro1-mid-0060", "hash": "f2b3ecea", "blanks": [{"answer": "즉시항고", "accept": []}]}
 {"item_id": "civpro1-mid-0061", "hash": "a128fbe8", "blanks": [{"answer": "증거방법", "accept": []}]}
-{"item_id": "civpro1-mid-0062", "hash": "9a96b766", "blanks": [{"answer": "변론 집중", "accept": []}]}
+{"item_id": "civpro1-mid-0062", "hash": "e797db51", "blanks": [{"answer": "변론 집중", "accept": []}]}
 {"item_id": "civpro1-mid-0063", "hash": "9c5f0a2d", "blanks": [{"answer": "필수적 기재사항", "accept": []}]}
 {"item_id": "civpro1-mid-0064", "hash": "437e1796", "blanks": [{"answer": "석명권", "accept": []}]}
 {"item_id": "civpro1-mid-0065", "hash": "bbc180fd", "blanks": [{"answer": "기각", "accept": []}]}
@@ -103,7 +103,7 @@
 {"item_id": "civpro1-mid-0103", "hash": "9992531c", "blanks": [{"answer": "소권", "accept": []}]}
 {"item_id": "civpro1-mid-0104", "hash": "ca34aff8", "skip": "수험 중요도에 관한 메타 문장"}
 {"item_id": "civpro1-mid-0105", "hash": "609655e2", "blanks": [{"answer": "시효", "accept": []}]}
-{"item_id": "civpro1-mid-0106", "hash": "5a966f48", "blanks": [{"answer": "송달", "accept": []}]}
+{"item_id": "civpro1-mid-0106", "hash": "d5a3b9f8", "blanks": [{"answer": "송달", "accept": []}]}
 {"item_id": "civpro1-mid-0107", "hash": "36eecebc", "blanks": [{"answer": "제척기간", "accept": []}]}
 {"item_id": "civpro1-mid-0108", "hash": "4866ce58", "blanks": [{"answer": "취득시효", "accept": []}]}
 {"item_id": "civpro1-mid-0109", "hash": "edaff098", "blanks": [{"answer": "시효중단", "accept": []}]}
@@ -129,7 +129,7 @@
 {"item_id": "civpro1-mid-0129", "hash": "49156305", "skip": "학설 평가(비판론 존재)에 관한 문장: 빈칸으로 묻기에 적합한 개념어 없음"}
 {"item_id": "civpro1-mid-0130", "hash": "10d1599e", "blanks": [{"answer": "출소기간", "accept": []}]}
 {"item_id": "civpro1-mid-0131", "hash": "cf5e24cf", "blanks": [{"answer": "출소기간", "accept": []}]}
-{"item_id": "civpro1-mid-0132", "hash": "7204015f", "blanks": [{"answer": "출소기간", "accept": []}]}
+{"item_id": "civpro1-mid-0132", "hash": "2d25254b", "blanks": [{"answer": "출소기간", "accept": []}]}
 {"item_id": "civpro1-mid-0133", "hash": "2f7caff1", "blanks": [{"answer": "출소기간", "accept": []}]}
 {"item_id": "civpro1-mid-0134", "hash": "6fa8385a", "blanks": [{"answer": "출소기간", "accept": []}]}
 {"item_id": "civpro1-mid-0135", "hash": "7bd51d0c", "blanks": [{"answer": "각하", "accept": []}]}
@@ -228,7 +228,7 @@
 {"item_id": "civpro1-mid-0228", "hash": "d2b350b0", "blanks": [{"answer": "유치송달", "accept": []}]}
 {"item_id": "civpro1-mid-0229", "hash": "55367884", "blanks": [{"answer": "유치송달", "accept": []}]}
 {"item_id": "civpro1-mid-0230", "hash": "13e0b624", "blanks": [{"answer": "유치송달", "accept": []}]}
-{"item_id": "civpro1-mid-0231", "hash": "f5a11100", "blanks": [{"answer": "유치송달", "accept": []}]}
+{"item_id": "civpro1-mid-0231", "hash": "2114c5af", "blanks": [{"answer": "유치송달", "accept": []}]}
 {"item_id": "civpro1-mid-0232", "hash": "9f9929c9", "blanks": [{"answer": "유치송달", "accept": []}]}
 {"item_id": "civpro1-mid-0233", "hash": "159e45ef", "blanks": [{"answer": "보충송달", "accept": []}]}
 {"item_id": "civpro1-mid-0234", "hash": "d00c748d", "blanks": [{"answer": "쌍방대리금지의 원칙", "accept": ["쌍방대리금지원칙", "쌍방대리금지"]}]}
@@ -240,10 +240,10 @@
 {"item_id": "civpro1-mid-0240", "hash": "62c99b18", "blanks": [{"answer": "폐문부재", "accept": []}]}
 {"item_id": "civpro1-mid-0241", "hash": "e04da6aa", "blanks": [{"answer": "수취인부재", "accept": []}]}
 {"item_id": "civpro1-mid-0242", "hash": "32963da6", "blanks": [{"answer": "이사불명", "accept": []}]}
-{"item_id": "civpro1-mid-0243", "hash": "f6d93f64", "blanks": [{"answer": "등기우편", "accept": []}]}
+{"item_id": "civpro1-mid-0243", "hash": "1f34ffb6", "blanks": [{"answer": "등기우편", "accept": []}]}
 {"item_id": "civpro1-mid-0244", "hash": "146b4bbf", "blanks": [{"answer": "변경신고", "accept": []}]}
-{"item_id": "civpro1-mid-0245", "hash": "2357b037", "blanks": [{"answer": "발송", "accept": []}]}
-{"item_id": "civpro1-mid-0246", "hash": "4fd8e445", "blanks": [{"answer": "등기우편", "accept": []}]}
+{"item_id": "civpro1-mid-0245", "hash": "80ca4ef1", "blanks": [{"answer": "발송", "accept": []}]}
+{"item_id": "civpro1-mid-0246", "hash": "18b2d750", "blanks": [{"answer": "등기우편", "accept": []}]}
 {"item_id": "civpro1-mid-0247", "hash": "9ce95096", "blanks": [{"answer": "우편송달", "accept": []}]}
 {"item_id": "civpro1-mid-0248", "hash": "c529eb70", "blanks": [{"answer": "생활근거지", "accept": []}]}
 {"item_id": "civpro1-mid-0249", "hash": "6aabb9c0", "blanks": [{"answer": "발송송달", "accept": []}]}
@@ -267,7 +267,7 @@
 {"item_id": "civpro1-mid-0267", "hash": "b446407b", "blanks": [{"answer": "법원사무관등", "accept": []}]}
 {"item_id": "civpro1-mid-0268", "hash": "2825c73b", "blanks": [{"answer": "폐문부재", "accept": []}]}
 {"item_id": "civpro1-mid-0269", "hash": "9295b35c", "blanks": [{"answer": "공시송달", "accept": []}]}
-{"item_id": "civpro1-mid-0270", "hash": "735e413f", "blanks": [{"answer": "폐문부재", "accept": []}]}
+{"item_id": "civpro1-mid-0270", "hash": "e400f592", "blanks": [{"answer": "폐문부재", "accept": []}]}
 {"item_id": "civpro1-mid-0271", "hash": "ad446154", "blanks": [{"answer": "2주", "accept": ["2주일", "14일"]}]}
 {"item_id": "civpro1-mid-0272", "hash": "a50a6127", "blanks": [{"answer": "2월", "accept": ["2개월"]}]}
 {"item_id": "civpro1-mid-0273", "hash": "8dadfc59", "blanks": [{"answer": "효력발생기간", "accept": []}]}
@@ -310,7 +310,7 @@
 {"item_id": "civpro1-mid-0310", "hash": "eaa797ff", "blanks": [{"answer": "재심", "accept": []}]}
 {"item_id": "civpro1-mid-0311", "hash": "61c58fb5", "blanks": [{"answer": "추완상소", "accept": ["추후보완상소"]}]}
 {"item_id": "civpro1-mid-0312", "hash": "e9b6bc9c", "blanks": [{"answer": "불변기간", "accept": []}]}
-{"item_id": "civpro1-mid-0313", "hash": "fa153b13", "blanks": [{"answer": "악의", "accept": []}]}
+{"item_id": "civpro1-mid-0313", "hash": "59859d59", "blanks": [{"answer": "악의", "accept": []}]}
 {"item_id": "civpro1-mid-0314", "hash": "7b7edaf3", "blanks": [{"answer": "재심", "accept": []}]}
 {"item_id": "civpro1-mid-0315", "hash": "54f34e51", "skip": "수험 출제 비중에 관한 메타 문장"}
 {"item_id": "civpro1-mid-0316", "hash": "77c4929d", "skip": "학습 방법에 관한 메타 문장"}
@@ -416,12 +416,12 @@
 {"item_id": "civpro1-mid-0416", "hash": "69739615", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0417", "hash": "b476a3c3", "blanks": [{"answer": "임의관할", "accept": []}]}
 {"item_id": "civpro1-mid-0418", "hash": "4e491eb9", "blanks": [{"answer": "전속관할", "accept": []}]}
-{"item_id": "civpro1-mid-0419", "hash": "051f1af1", "blanks": [{"answer": "관련재판적", "accept": []}]}
-{"item_id": "civpro1-mid-0420", "hash": "3900dfb3", "blanks": [{"answer": "재량이송", "accept": []}]}
+{"item_id": "civpro1-mid-0419", "hash": "6c1aa4a5", "blanks": [{"answer": "관련재판적", "accept": []}]}
+{"item_id": "civpro1-mid-0420", "hash": "00c33d8b", "blanks": [{"answer": "재량이송", "accept": []}]}
 {"item_id": "civpro1-mid-0421", "hash": "33b5f525", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0422", "hash": "67f3f341", "blanks": [{"answer": "항소심", "accept": []}]}
 {"item_id": "civpro1-mid-0423", "hash": "75cb3620", "blanks": [{"answer": "전속관할", "accept": []}]}
-{"item_id": "civpro1-mid-0424", "hash": "36e49e45", "blanks": [{"answer": "임의관할", "accept": []}]}
+{"item_id": "civpro1-mid-0424", "hash": "f1785716", "blanks": [{"answer": "임의관할", "accept": []}]}
 {"item_id": "civpro1-mid-0425", "hash": "43d66b7e", "blanks": [{"answer": "임의관할", "accept": []}]}
 {"item_id": "civpro1-mid-0426", "hash": "85479a61", "blanks": [{"answer": "임의관할", "accept": []}]}
 {"item_id": "civpro1-mid-0427", "hash": "55f63930", "blanks": [{"answer": "토지관할", "accept": []}]}
@@ -435,7 +435,7 @@
 {"item_id": "civpro1-mid-0435", "hash": "15f1cda9", "blanks": [{"answer": "업무담당자", "accept": []}]}
 {"item_id": "civpro1-mid-0436", "hash": "b11601fe", "blanks": [{"answer": "업무담당자", "accept": []}]}
 {"item_id": "civpro1-mid-0437", "hash": "51ae19d3", "blanks": [{"answer": "법무부장관", "accept": []}]}
-{"item_id": "civpro1-mid-0438", "hash": "9b9d2327", "blanks": [{"answer": "대법원", "accept": []}]}
+{"item_id": "civpro1-mid-0438", "hash": "2dbc8981", "blanks": [{"answer": "대법원", "accept": []}]}
 {"item_id": "civpro1-mid-0439", "hash": "4fdb408a", "blanks": [{"answer": "대법원", "accept": []}]}
 {"item_id": "civpro1-mid-0440", "hash": "c0b990a4", "blanks": [{"answer": "응소", "accept": []}]}
 {"item_id": "civpro1-mid-0441", "hash": "f52dfc02", "skip": "실무 관행에 관한 사실(특정 법원 이용): 개념어 빈칸으로 부적합"}
@@ -452,17 +452,17 @@
 {"item_id": "civpro1-mid-0452", "hash": "b405fd23", "blanks": [{"answer": "근무", "accept": []}]}
 {"item_id": "civpro1-mid-0453", "hash": "cbfaacf9", "blanks": [{"answer": "업무", "accept": []}]}
 {"item_id": "civpro1-mid-0454", "hash": "ef6d243e", "blanks": [{"answer": "재산", "accept": []}]}
-{"item_id": "civpro1-mid-0455", "hash": "831a271d", "blanks": [{"answer": "집행절차", "accept": []}]}
+{"item_id": "civpro1-mid-0455", "hash": "7339ddba", "blanks": [{"answer": "집행절차", "accept": []}]}
 {"item_id": "civpro1-mid-0456", "hash": "eb76df69", "blanks": [{"answer": "행위지", "accept": []}]}
 {"item_id": "civpro1-mid-0457", "hash": "baa4474a", "blanks": [{"answer": "도착", "accept": []}]}
-{"item_id": "civpro1-mid-0458", "hash": "149f10c2", "blanks": [{"answer": "손해발생지", "accept": []}]}
+{"item_id": "civpro1-mid-0458", "hash": "fee12838", "blanks": [{"answer": "손해발생지", "accept": []}]}
 {"item_id": "civpro1-mid-0459", "hash": "fce69381", "blanks": [{"answer": "부동산", "accept": []}]}
 {"item_id": "civpro1-mid-0460", "hash": "9f59d4f3", "blanks": [{"answer": "공공기관", "accept": []}]}
-{"item_id": "civpro1-mid-0461", "hash": "e69d0d0b", "blanks": [{"answer": "채권적 청구", "accept": []}]}
+{"item_id": "civpro1-mid-0461", "hash": "a583c775", "blanks": [{"answer": "채권적 청구", "accept": []}]}
 {"item_id": "civpro1-mid-0462", "hash": "bdb33817", "blanks": [{"answer": "매매대금", "accept": []}], "note": "경계: 핵심은 '부동산에 관한 소'의 범위이나 그 말을 비우면 앞의 '부동산에 관한 계약'이 힌트가 되어 매매대금을 비움"}
-{"item_id": "civpro1-mid-0463", "hash": "aa0e76b2", "blanks": [{"answer": "물권변동", "accept": []}]}
+{"item_id": "civpro1-mid-0463", "hash": "8cf2d271", "blanks": [{"answer": "물권변동", "accept": []}]}
 {"item_id": "civpro1-mid-0464", "hash": "baa67875", "blanks": [{"answer": "사원의 자격", "accept": []}]}
-{"item_id": "civpro1-mid-0465", "hash": "157cf5ac", "blanks": [{"answer": "사원의 자격", "accept": []}]}
+{"item_id": "civpro1-mid-0465", "hash": "fc482f30", "blanks": [{"answer": "사원의 자격", "accept": []}]}
 {"item_id": "civpro1-mid-0466", "hash": "0686e628", "skip": "열거형(사원·임원·발기인·검사인): 하나로 복원되지 않음"}
 {"item_id": "civpro1-mid-0467", "hash": "23791eb9", "blanks": [{"answer": "지급지", "accept": []}]}
 {"item_id": "civpro1-mid-0468", "hash": "4223cb5b", "blanks": [{"answer": "선적", "accept": []}]}
@@ -483,12 +483,12 @@
 {"item_id": "civpro1-mid-0483", "hash": "9eb6c163", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0484", "hash": "1546a6a0", "blanks": [{"answer": "서울중앙지방법원", "accept": ["서울중앙지법"]}]}
 {"item_id": "civpro1-mid-0485", "hash": "a5b87951", "blanks": [{"answer": "이송", "accept": []}]}
-{"item_id": "civpro1-mid-0486", "hash": "06d012ec", "blanks": [{"answer": "전속관할", "accept": []}]}
+{"item_id": "civpro1-mid-0486", "hash": "1177c869", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0487", "hash": "d4a78a00", "blanks": [{"answer": "이송", "accept": []}]}
 {"item_id": "civpro1-mid-0488", "hash": "eff900f1", "blanks": [{"answer": "특허법원", "accept": []}]}
 {"item_id": "civpro1-mid-0489", "hash": "379be409", "blanks": [{"answer": "항소사건", "accept": []}]}
 {"item_id": "civpro1-mid-0490", "hash": "abfc0a9f", "blanks": [{"answer": "대법원", "accept": []}]}
-{"item_id": "civpro1-mid-0491", "hash": "245e81f6", "blanks": [{"answer": "재판적", "accept": []}]}
+{"item_id": "civpro1-mid-0491", "hash": "457c499d", "blanks": [{"answer": "재판적", "accept": []}]}
 {"item_id": "civpro1-mid-0492", "hash": "5bf433f4", "blanks": [{"answer": "사물관할", "accept": []}]}
 {"item_id": "civpro1-mid-0493", "hash": "060945fc", "blanks": [{"answer": "합의부", "accept": []}]}
 {"item_id": "civpro1-mid-0494", "hash": "69a2fd08", "blanks": [{"answer": "사무분담", "accept": []}]}
@@ -552,7 +552,7 @@
 {"item_id": "civpro1-mid-0552", "hash": "7dcd62ec", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0553", "hash": "361edebc", "blanks": [{"answer": "증거보전", "accept": []}]}
 {"item_id": "civpro1-mid-0554", "hash": "2a6846c3", "blanks": [{"answer": "급박", "accept": []}]}
-{"item_id": "civpro1-mid-0555", "hash": "0d99e2cd", "blanks": [{"answer": "직무관할", "accept": []}]}
+{"item_id": "civpro1-mid-0555", "hash": "5d01f991", "blanks": [{"answer": "직무관할", "accept": []}]}
 {"item_id": "civpro1-mid-0556", "hash": "68356332", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0557", "hash": "78a8828d", "blanks": [{"answer": "청구에 관한 이의의 소", "accept": ["청구이의의 소", "청구이의"]}]}
 {"item_id": "civpro1-mid-0558", "hash": "d7eb50e4", "blanks": [{"answer": "본안", "accept": []}]}
@@ -575,22 +575,22 @@
 {"item_id": "civpro1-mid-0575", "hash": "0a3ca4cc", "blanks": [{"answer": "제척·기피사건", "accept": ["제척기피사건"]}]}
 {"item_id": "civpro1-mid-0576", "hash": "7440aaac", "blanks": [{"answer": "직무관할", "accept": []}]}
 {"item_id": "civpro1-mid-0577", "hash": "04c9075d", "blanks": [{"answer": "화해", "accept": []}]}
-{"item_id": "civpro1-mid-0578", "hash": "4bcc1a5d", "blanks": [{"answer": "토지관할", "accept": []}]}
+{"item_id": "civpro1-mid-0578", "hash": "1759cd36", "blanks": [{"answer": "토지관할", "accept": []}]}
 {"item_id": "civpro1-mid-0579", "hash": "d8814f65", "blanks": [{"answer": "독촉절차", "accept": []}]}
-{"item_id": "civpro1-mid-0580", "hash": "d0135fab", "blanks": [{"answer": "전속관할", "accept": []}]}
+{"item_id": "civpro1-mid-0580", "hash": "46ca425b", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0581", "hash": "332b1505", "blanks": [{"answer": "공시최고", "accept": []}]}
 {"item_id": "civpro1-mid-0582", "hash": "3f6e42aa", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0583", "hash": "749a05d8", "blanks": [{"answer": "단독판사", "accept": []}]}
 {"item_id": "civpro1-mid-0584", "hash": "320d0bf7", "blanks": [{"answer": "사물관할", "accept": []}]}
 {"item_id": "civpro1-mid-0585", "hash": "17ae856d", "blanks": [{"answer": "해사국제상사법원", "accept": []}]}
-{"item_id": "civpro1-mid-0586", "hash": "e7fdb42e", "blanks": [{"answer": "토지관할", "accept": []}]}
+{"item_id": "civpro1-mid-0586", "hash": "c4cdb564", "blanks": [{"answer": "토지관할", "accept": []}]}
 {"item_id": "civpro1-mid-0587", "hash": "973af4f5", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0588", "hash": "46cfbf64", "blanks": [{"answer": "재판권", "accept": []}]}
 {"item_id": "civpro1-mid-0589", "hash": "f6d24329", "blanks": [{"answer": "합의부", "accept": []}]}
 {"item_id": "civpro1-mid-0590", "hash": "67d8a98b", "blanks": [{"answer": "가정법원", "accept": []}]}
 {"item_id": "civpro1-mid-0591", "hash": "9ca84131", "blanks": [{"answer": "행정법원", "accept": []}]}
 {"item_id": "civpro1-mid-0592", "hash": "79085ee9", "blanks": [{"answer": "행정법원", "accept": []}]}
-{"item_id": "civpro1-mid-0593", "hash": "977152d8", "blanks": [{"answer": "중대한 과실", "accept": ["중과실"]}]}
+{"item_id": "civpro1-mid-0593", "hash": "cf1418e3", "blanks": [{"answer": "중대한 과실", "accept": ["중과실"]}]}
 {"item_id": "civpro1-mid-0594", "hash": "9fbd06c2", "blanks": [{"answer": "항고소송", "accept": []}]}
 {"item_id": "civpro1-mid-0595", "hash": "b70125f3", "blanks": [{"answer": "당사자소송", "accept": []}]}
 {"item_id": "civpro1-mid-0596", "hash": "76eec08c", "blanks": [{"answer": "이송", "accept": []}]}
@@ -606,7 +606,7 @@
 {"item_id": "civpro1-mid-0606", "hash": "3ea73129", "blanks": [{"answer": "관할의 항정", "accept": []}]}
 {"item_id": "civpro1-mid-0607", "hash": "4b695b37", "blanks": [{"answer": "사물관할", "accept": []}]}
 {"item_id": "civpro1-mid-0608", "hash": "d7be1065", "blanks": [{"answer": "교환적", "accept": []}]}
-{"item_id": "civpro1-mid-0609", "hash": "ab7d6282", "blanks": [{"answer": "이송", "accept": []}]}
+{"item_id": "civpro1-mid-0609", "hash": "fa9cdbb9", "blanks": [{"answer": "이송", "accept": []}]}
 {"item_id": "civpro1-mid-0610", "hash": "45a8f13d", "blanks": [{"answer": "전속관할", "accept": []}]}
 {"item_id": "civpro1-mid-0611", "hash": "1e450cbf", "blanks": [{"answer": "이송", "accept": []}]}
 {"item_id": "civpro1-mid-0612", "hash": "00b2b86f", "blanks": [{"answer": "변론관할", "accept": []}]}
@@ -614,19 +614,19 @@
 {"item_id": "civpro1-mid-0614", "hash": "286aa699", "blanks": [{"answer": "이송신청권", "accept": []}]}
 {"item_id": "civpro1-mid-0615", "hash": "8fefbc17", "blanks": [{"answer": "재판", "accept": []}], "note": "경계: 일반어지만 '재판할 필요 없음'이 판례 요지라 유지"}
 {"item_id": "civpro1-mid-0616", "hash": "67724f9d", "blanks": [{"answer": "항고", "accept": []}]}
-{"item_id": "civpro1-mid-0617", "hash": "28b80b57", "blanks": [{"answer": "이송신청권", "accept": []}]}
+{"item_id": "civpro1-mid-0617", "hash": "637955a0", "blanks": [{"answer": "이송신청권", "accept": []}]}
 {"item_id": "civpro1-mid-0618", "hash": "74f894f3", "blanks": [{"answer": "반대의견", "accept": []}]}
 {"item_id": "civpro1-mid-0619", "hash": "8c49ddd8", "blanks": [{"answer": "치유", "accept": []}]}
 {"item_id": "civpro1-mid-0620", "hash": "f15c0678", "blanks": [{"answer": "합의부", "accept": []}]}
 {"item_id": "civpro1-mid-0621", "hash": "417e05fe", "blanks": [{"answer": "합의부", "accept": []}]}
-{"item_id": "civpro1-mid-0622", "hash": "4ecf6ff4", "blanks": [{"answer": "재량이송", "accept": []}]}
+{"item_id": "civpro1-mid-0622", "hash": "c096f5fd", "blanks": [{"answer": "재량이송", "accept": []}]}
 {"item_id": "civpro1-mid-0623", "hash": "1fefee27", "blanks": [{"answer": "재량이송", "accept": []}]}
 {"item_id": "civpro1-mid-0624", "hash": "d7de5275", "blanks": [{"answer": "재량이송", "accept": []}]}
 {"item_id": "civpro1-mid-0625", "hash": "526f1452", "blanks": [{"answer": "사물관할", "accept": []}]}
 {"item_id": "civpro1-mid-0626", "hash": "cbdf40c3", "blanks": [{"answer": "손해", "accept": []}]}
-{"item_id": "civpro1-mid-0627", "hash": "59502c6d", "blanks": [{"answer": "편의이송", "accept": []}]}
-{"item_id": "civpro1-mid-0628", "hash": "1aecc7f8", "blanks": [{"answer": "현저한 손해", "accept": []}]}
-{"item_id": "civpro1-mid-0629", "hash": "c81cf4a3", "blanks": [{"answer": "현저한 손해", "accept": []}]}
+{"item_id": "civpro1-mid-0627", "hash": "c08b0be3", "blanks": [{"answer": "편의이송", "accept": []}]}
+{"item_id": "civpro1-mid-0628", "hash": "1af2c442", "blanks": [{"answer": "현저한 손해", "accept": []}]}
+{"item_id": "civpro1-mid-0629", "hash": "736cfbbf", "blanks": [{"answer": "현저한 손해", "accept": []}]}
 {"item_id": "civpro1-mid-0630", "hash": "8655d11c", "blanks": [{"answer": "편의이송", "accept": []}]}
 {"item_id": "civpro1-mid-0631", "hash": "22acd335", "blanks": [{"answer": "편의이송", "accept": []}]}
 {"item_id": "civpro1-mid-0632", "hash": "feb24b5b", "blanks": [{"answer": "이송결정", "accept": []}]}
@@ -650,7 +650,7 @@
 {"item_id": "civpro1-mid-0650", "hash": "dd9e60d5", "blanks": [{"answer": "제척", "accept": []}]}
 {"item_id": "civpro1-mid-0651", "hash": "1cb09074", "blanks": [{"answer": "직권조사사항", "accept": []}]}
 {"item_id": "civpro1-mid-0652", "hash": "74aa89ff", "blanks": [{"answer": "제척사유", "accept": []}]}
-{"item_id": "civpro1-mid-0653", "hash": "4e0dee9b", "blanks": [{"answer": "친족", "accept": []}]}
+{"item_id": "civpro1-mid-0653", "hash": "e3f471a7", "blanks": [{"answer": "친족", "accept": []}]}
 {"item_id": "civpro1-mid-0654", "hash": "f64a19d9", "blanks": [{"answer": "법률상", "accept": []}]}
 {"item_id": "civpro1-mid-0655", "hash": "40c30fe5", "blanks": [{"answer": "종중", "accept": []}]}
 {"item_id": "civpro1-mid-0656", "hash": "a1852e19", "blanks": [{"answer": "주주", "accept": []}]}
@@ -675,8 +675,8 @@
 {"item_id": "civpro1-mid-0675", "hash": "32d17f92", "blanks": [{"answer": "의견", "accept": []}]}
 {"item_id": "civpro1-mid-0676", "hash": "013903ad", "blanks": [{"answer": "상급법원", "accept": []}]}
 {"item_id": "civpro1-mid-0677", "hash": "5077b20e", "blanks": [{"answer": "불복", "accept": []}]}
-{"item_id": "civpro1-mid-0678", "hash": "8733cac1", "blanks": [{"answer": "즉시항고", "accept": []}]}
-{"item_id": "civpro1-mid-0679", "hash": "9872649a", "blanks": [{"answer": "집행정지", "accept": []}]}
+{"item_id": "civpro1-mid-0678", "hash": "88de2960", "blanks": [{"answer": "즉시항고", "accept": []}]}
+{"item_id": "civpro1-mid-0679", "hash": "aa9fc078", "blanks": [{"answer": "집행정지", "accept": []}]}
 {"item_id": "civpro1-mid-0680", "hash": "56e6b6ef", "blanks": [{"answer": "정지", "accept": []}]}
 {"item_id": "civpro1-mid-0681", "hash": "04a4798d", "blanks": [{"answer": "종국판결", "accept": []}]}
 {"item_id": "civpro1-mid-0682", "hash": "8f8567fd", "blanks": [{"answer": "간이각하", "accept": []}]}

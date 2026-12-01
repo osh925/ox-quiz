@@ -83,8 +83,15 @@ async function setSize(page, n) {
         return { examRange: s.examRange, radio: checked && checked.value };
       });
       const appVer = await ev(page, () => document.querySelector('#data-version')?.textContent || '');
+      const subj = await ev(page, () => {
+        const sel = document.querySelector('#subject-select');
+        const opts = [...sel.options].map((o) => ({ value: o.value, text: o.textContent.trim() }));
+        return { opts, subjectId: window.__oxquiz.state.settings.subjectId };
+      });
       check('새 브라우저 기본 출제 범위가 기말', fresh.examRange === 'final' && fresh.radio === 'final', fresh);
       check('버전 표시 v2.1.x', /v2\.1\.\d+/.test(appVer), appVer);
+      check('과목 드롭다운은 민사소송법 하나', subj.opts.length === 1 && subj.opts[0].text === '민사소송법' && subj.opts[0].value === 'civpro1', subj);
+      check('내부 과목 id는 기말 범위를 가리킨다', subj.subjectId === 'civpro1-final', subj);
       await setTypes(page, 'cloze');
       await sleep(150);
       const precUi = await ev(page, () => {
@@ -173,8 +180,13 @@ async function setSize(page, n) {
       await sleep(100);
       await page.reload({ waitUntil: 'networkidle0' });
       await page.waitForFunction(() => window.__oxquiz && window.__oxquiz.state && window.__oxquiz.state.settings, { timeout: 20000 });
-      const after = await ev(page, () => window.__oxquiz.state.settings.examRange);
-      check('마이그레이션 이후 선택은 유지(중간)', after === 'mid', after);
+      const after = await ev(page, () => {
+        const s = window.__oxquiz.state.settings;
+        const opts = [...document.querySelector('#subject-select').options].map((o) => o.textContent.trim());
+        return { examRange: s.examRange, subjectId: s.subjectId, opts };
+      });
+      check('마이그레이션 이후 선택은 유지(중간)', after.examRange === 'mid' && after.subjectId === 'civpro1-mid', after);
+      check('중간으로 바꿔도 과목 옵션은 민사소송법 하나', after.opts.length === 1 && after.opts[0] === '민사소송법', after);
       await page.close();
     }
 

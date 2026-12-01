@@ -11,7 +11,7 @@ import {
   QUESTION_TYPE_OPTIONS, DEFAULT_QUESTION_TYPES, BLANK_DISPLAY_OPTIONS, DEFAULT_BLANK_DISPLAY,
   clozeSegments, blankMask, clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult,
   EXAM_RANGE_OPTIONS, DEFAULT_EXAM_RANGE, resolveExamRange, subjectIdsForExamRange,
-  examRangeOfSubject, examRangeLabel,
+  examRangeOfSubject, examRangeLabel, listCourses, courseIdOfSubject, subjectIdForCourseAndRange,
 } from './quiz-core.js';
 const clozeCountOf = (pool, hidden, precedentOnly = false) =>
   poolCountForTypes(pool, 'cloze', hidden, precedentOnly);
@@ -59,10 +59,16 @@ const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&l
 // ------------------------------------------------------------------ 시작 화면
 function fillSubjects() {
   const sel = $('subject-select');
-  sel.innerHTML = state.data.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-  $('subject-field').hidden = state.data.subjects.length < 2;
-  if (!state.data.subjects.some((s) => s.id === state.settings.subjectId)) state.settings.subjectId = state.data.subjects[0].id;
-  sel.value = state.settings.subjectId;
+  const courses = listCourses(state.data);
+  sel.innerHTML = courses.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+  // 과목이 하나뿐이면(지금 민사소송법만) 드롭다운은 숨긴다. option 은 하나(민사소송법)로 둔다.
+  $('subject-field').hidden = courses.length < 2;
+  const cur = courseIdOfSubject({ id: state.settings.subjectId });
+  if (!courses.some((c) => c.id === cur)) {
+    const sid = subjectIdForCourseAndRange(state.data, courses[0]?.id, state.settings.examRange);
+    if (sid) state.settings.subjectId = sid;
+  }
+  sel.value = courseIdOfSubject({ id: state.settings.subjectId });
 }
 
 function examFilter() {
@@ -646,7 +652,9 @@ function finishRound() {
 // ------------------------------------------------------------------ 이벤트
 function bind() {
   $('subject-select').addEventListener('change', (e) => {
-    state.settings.subjectId = e.target.value; state.settings.sectionKey = '';
+    const sid = subjectIdForCourseAndRange(state.data, e.target.value, state.settings.examRange);
+    if (sid) state.settings.subjectId = sid;
+    state.settings.sectionKey = '';
     fillSections(); updatePoolInfo(); state.store.savePrefs(state.settings);
   });
   $('exam-range-options').addEventListener('change', (e) => {
