@@ -313,9 +313,33 @@ function renderNotes() {
 
 const markDiff = (from, to) => highlightOriginal(from, to)
   .map((s) => (s.changed ? `<mark>${escapeHtml(s.text)}</mark>` : escapeHtml(s.text))).join('');
-/** 단답형: 정답을 채운 원문 (정답 부분 강조) */
-const clozeAnswerHtml = (c) => clozeAnswerSegments(c)
-  .map((s) => (s.changed ? `<mark>${escapeHtml(s.text)}</mark>` : escapeHtml(s.text))).join('');
+/** 단답형 정답 강조. 정지문 원문이 있으면(표시문에서 힌트 구절을 뺀 경우 포함) 원문 기준으로 강조한다. */
+function clozeAnswerHtml(c) {
+  if (c.original) {
+    const terms = [...new Set((c.answers || []).map((a) => a.canonical).filter(Boolean))]
+      .sort((a, b) => b.length - a.length);
+    const taken = [];
+    for (const term of terms) {
+      let i = 0;
+      while (true) {
+        const j = c.original.indexOf(term, i);
+        if (j < 0) break;
+        if (!taken.some(([s, e]) => j < e && j + term.length > s)) taken.push([j, j + term.length]);
+        i = j + term.length;
+      }
+    }
+    taken.sort((a, b) => a[0] - b[0]);
+    let html = '', pos = 0;
+    for (const [s, e] of taken) {
+      html += escapeHtml(c.original.slice(pos, s));
+      html += `<mark>${escapeHtml(c.original.slice(s, e))}</mark>`;
+      pos = e;
+    }
+    return html + escapeHtml(c.original.slice(pos));
+  }
+  return clozeAnswerSegments(c)
+    .map((s) => (s.changed ? `<mark>${escapeHtml(s.text)}</mark>` : escapeHtml(s.text))).join('');
+}
 /** 오지문 또는 단답형 변형 1개를 표시용 HTML 로 */
 const variantHtml = (item, v) => (v.kind === 'cloze'
   ? `<span class="tag tag-cloze">단답형</span> ${clozeAnswerHtml(v.cloze)}`
