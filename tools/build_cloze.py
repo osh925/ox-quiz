@@ -9,7 +9,11 @@ cloze_source.jsonl 한 줄 = 정지문 1개:
   또는 {"item_id": "...", "hash": "...", "skip": "사유"}
   clozes[] 안의 한 문항만 빼려면 {"blanks":[...], "skip": "사유"} 를 둔다.
   건너뛴 문항도 번호를 차지해서, 남은 단답형의 id(-c1, -c2, …)가 바뀌지 않는다.
-  - answer 는 정지문에 그대로 들어 있는 부분 문자열이어야 함. 문장 안의 모든 등장 위치가 빈칸이 됨(정답 노출 방지).
+  - answer 는 정지문(그리고 표시문 prompt 가 있으면 그 문장)에 그대로 들어 있는 부분 문자열이어야 함.
+    표시문 안의 모든 등장 위치가 빈칸이 됨(정답 노출 방지).
+  - 표시문에만 힌트가 되는 구절을 빼려면 clozes[] 항목에 omit: ["뺀 구절"] 또는 prompt: "표시 문장" 을 둔다.
+    표시 문장은 정지문에서 구절만 뺀 것이어야 하고, 판례 출처는 그대로 둬야 한다. 정지문·오지문 원문은 바꾸지 않는다.
+  - 빈칸은 문항당 3개를 넘지 않는다.
   - accept 는 추가로 인정할 답(동의어 등). 띄어쓰기 변형은 적을 필요 없음: 저장·채점 모두 공백을 전부 제거해 비교.
   - hash 가 현재 정지문 hash 와 다르면 'stale' 로 표시하고 그 항목은 출력에서 빼므로, 문장을 확인하고 hash 를 갱신하세요.
 
@@ -33,6 +37,15 @@ def norm(s):
 DEADLINE = re.compile(r'^\d+(일|주|주일|월|개월|년|시간)$')
 # 숫자가 들어 있지만 숫자 자체가 아니라 법률 개념어인 것 (허용)
 DIGIT_CONCEPTS = {'제3채무자', '제3자'}
+DIGIT_CONCEPT_TOKEN = re.compile(r'제[0-9]+(?:심|순위|자|채무자|취득자|채무)')
+
+def has_forbidden_digit(a):
+    """기한·기간이 아니고, 제3자·제1심 같은 개념어를 뺀 뒤에도 숫자가 남으면 True."""
+    n = norm(a)
+    if n in DIGIT_CONCEPTS or DEADLINE.match(n):
+        return False
+    rest = DIGIT_CONCEPT_TOKEN.sub('', a)
+    return bool(re.search(r'\d', rest))
 
 def items():
     d = json.loads(QJ.read_text('utf-8'))
@@ -130,11 +143,50 @@ def expand_entries(r):
                 e['skip'] = c['skip']
             elif r.get('skip'):
                 e['skip'] = r['skip']
+            if c.get('omit'):
+                e['omit'] = c['omit']
+            elif r.get('omit'):
+                e['omit'] = r['omit']
+            if c.get('prompt'):
+                e['prompt'] = c['prompt']
+            elif r.get('prompt'):
+                e['prompt'] = r['prompt']
             out.append(e)
         return out
     if 'skip' in r:
         return [r]
     return [r]
+
+def apply_omit(full, omits):
+    t = full
+    for o in omits:
+        if not o or o not in t:
+            return None, f'omit 구절이 정지문에 없음: {o}'
+        t = t.replace(o, '', 1)
+    t = re.sub(r'[ \t]{2,}', ' ', t)
+    t = re.sub(r' +([,，、])', r'\1', t)
+    t = re.sub(r',,', ',', t)
+    return t, None
+
+def is_reduction(full, prompt):
+    """표시문이 정지문에서 일부 구절만 뺀 것인지 (글자 순서는 유지, 공백·쉼표 정리만 허용)."""
+    def core(s):
+        return re.sub(r'\s+', '', s)
+    f, p = core(full), core(prompt)
+    i = 0
+    for ch in p:
+        j = f.find(ch, i)
+        if j < 0:
+            return False
+        i = j + 1
+    return True
+
+def citations_kept(full, prompt):
+    for s, e in citation_spans(full):
+        cite = full[s:e]
+        if cite not in prompt:
+            return False
+    return True
 
 def build():
     its = items()
@@ -162,19 +214,38 @@ def build():
             else:
                 skipped.append((iid, r['skip']))
             continue
-        text = it['answer']
-        cites = citation_spans(text)
+        full = it['answer']
+        text = full
+        if r.get('omit') or r.get('prompt'):
+            if r.get('omit'):
+                text, err = apply_omit(full, r['omit'] if isinstance(r['omit'], list) else [r['omit']])
+                if err: errors.append(f'{iid}: {err}'); continue
+            if r.get('prompt'):
+                text = r['prompt']
+            if not is_reduction(full, text):
+                errors.append(f'{iid}: prompt/omit 결과가 정지문에서 구절을 뺀 것이 아님'); continue
+            if not citations_kept(full, text):
+                errors.append(f'{iid}: 표시문에서 판례 출처가 빠지거나 바뀜'); continue
+        cites = citation_spans(full)
+        prompt_cites = citation_spans(text)
+        if len(r['blanks']) > 3:
+            errors.append(f'{iid}: 빈칸이 {len(r["blanks"])}개 — 최대 3개'); continue
         spans, answers = [], []
         for bi, b in enumerate(r['blanks']):
             a = b['answer']
             if not a or a != a.strip(): errors.append(f'{iid}: 빈 답/앞뒤 공백 "{a}"'); continue
+            if a not in full:
+                errors.append(f'{iid}: 답 "{a}" 이(가) 정지문의 부분 문자열이 아님'); continue
             occ = occurrences(text, a)
-            if not occ: errors.append(f'{iid}: 답 "{a}" 이(가) 정지문의 부분 문자열이 아님'); continue
-            if blank_in_citation(text, a, cites):
+            if not occ: errors.append(f'{iid}: 답 "{a}" 이(가) 표시문에 없음'); continue
+            if blank_in_citation(full, a, cites) or blank_in_citation(text, a, prompt_cites):
                 errors.append(f'{iid}: 판례 출처 안에 빈칸 "{a}" 을(를) 둘 수 없음'); continue
-            if re.search(r'\d', a) and norm(a) not in DIGIT_CONCEPTS:
-                if DEADLINE.match(norm(a)): deadline.append(f'{iid}: {a}')
-                else: errors.append(f'{iid}: 숫자 답 "{a}" (기한·기간 외 숫자는 금지)')
+            if re.search(r'\d', a) and has_forbidden_digit(a):
+                errors.append(f'{iid}: 숫자 답 "{a}" (기한·기간·제3자·제1심 등 개념어 외 숫자는 금지)')
+            elif re.search(r'\d', a) and DEADLINE.match(norm(a)):
+                deadline.append(f'{iid}: {a}')
+            elif re.search(r'\d', a):
+                deadline.append(f'{iid}: {a} (제3자·제1심 등)')
             if len(occ) > 1: multi_occ.append(f'{iid}: "{a}" ×{len(occ)} (모두 빈칸)')
             spans += [(s, e, bi) for s, e in occ]
             acc = []

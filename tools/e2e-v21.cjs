@@ -89,7 +89,7 @@ async function setSize(page, n) {
         return { opts, subjectId: window.__oxquiz.state.settings.subjectId };
       });
       check('새 브라우저 기본 출제 범위가 기말', fresh.examRange === 'final' && fresh.radio === 'final', fresh);
-      check('버전 표시 v2.1.x', /v2\.1\.\d+/.test(appVer), appVer);
+      check('버전 표시 v2.x', /v2\.\d+\.\d+/.test(appVer), appVer);
       check('과목 드롭다운은 민사소송법 하나', subj.opts.length === 1 && subj.opts[0].text === '민사소송법' && subj.opts[0].value === 'civpro1', subj);
       check('내부 과목 id는 기말 범위를 가리킨다', subj.subjectId === 'civpro1-final', subj);
       await setTypes(page, 'cloze');
@@ -121,9 +121,10 @@ async function setSize(page, n) {
         if (i === 0 && q.type === 'cloze') await shot(page, 'precedent-cloze.png');
         const answers = await ev(page, () => (window.__oxquiz.state.question.answers || []).map((a) => a.canonical));
         if (q.type === 'cloze') {
-          const inputs = await page.$$('#cloze-inputs input');
-          for (let j = 0; j < inputs.length; j++) await inputs[j].type(answers[j] ?? '');
-          await page.click('#cloze-form button[type=submit]').catch(async () => { await inputs[0].press('Enter'); });
+          const input = await page.$('#cloze-inputs input');
+          await input.click({ clickCount: 3 });
+          await input.type(answers.join(' '));
+          await page.click('#cloze-form button[type=submit]').catch(async () => { await input.press('Enter'); });
         } else {
           await page.click(`.btn.ox[data-choice="${await ev(page, () => window.__oxquiz.state.question.answer)}"]`);
         }
@@ -220,9 +221,10 @@ async function setSize(page, n) {
           return { type: x.type, answer: x.answer, answers: (x.answers || []).map((a) => a.canonical) };
         });
         if (q.type === 'cloze') {
-          const inputs = await page.$$('#cloze-inputs input');
-          for (let j = 0; j < inputs.length; j++) await inputs[j].type(q.answers[j] ?? '');
-          await page.click('#cloze-form button[type=submit]').catch(async () => { await inputs[0].press('Enter'); });
+          const input = await page.$('#cloze-inputs input');
+          await input.click({ clickCount: 3 });
+          await input.type((q.answers || []).join(' '));
+          await page.click('#cloze-form button[type=submit]').catch(async () => { await input.press('Enter'); });
         } else {
           await page.click(`.btn.ox[data-choice="${q.answer}"]`);
         }
@@ -314,6 +316,79 @@ async function setSize(page, n) {
       check('페이지 오류 없음', pageErrors.length === 0, pageErrors.slice(0, 5));
       await page.close();
     }
+
+    // ---------- 여러 빈칸 채점 (2003다35567 회복등기·승낙) ----------
+    {
+      const page = await newPage(browser);
+      await page.goto(URL, { waitUntil: 'networkidle0' });
+      await page.waitForSelector('#screen-auth.active, #screen-start.active', { timeout: 20000 });
+      if (await ev(page, () => !!document.querySelector('#screen-auth.active'))) {
+        await page.click('#tab-login');
+        await typeInto(page, '#login-username', U.nick);
+        await typeInto(page, '#login-pin', U.pin);
+        await page.click('#login-form button[type=submit]');
+        await page.waitForSelector('#screen-start.active', { timeout: 20000 });
+      }
+      await setTypes(page, 'cloze');
+      await ev(page, () => {
+        const r = document.querySelector('input[name=examRange][value="final"]');
+        if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+        const p = document.querySelector('#precedent-only');
+        if (p?.checked) p.click();
+      });
+      await setSize(page, 10);
+      await page.click('#start-form button[type=submit]');
+      await page.waitForSelector('#screen-quiz.active', { timeout: 10000 });
+      await waitQ(page);
+      const loaded = await ev(page, () => {
+        const st = window.__oxquiz.state;
+        const item = st.itemsById.get('civpro1-final-1045');
+        const c = (item.clozes || []).find((x) => x.id === 'civpro1-final-1045-c1');
+        const q = {
+          type: 'cloze', itemId: item.id, statementId: c.id, clozeId: c.id, no: String(item.no), kind: 'cloze',
+          text: c.text, answers: c.answers, original: item.answer, section: item.section, isPrecedent: true,
+        };
+        window.__oxquiz.showQuestionForTest(q);
+        return {
+          blanks: [...document.querySelectorAll('#q-text .blank')].map((e) => e.textContent),
+          inputs: document.querySelectorAll('#cloze-inputs input').length,
+          hint: document.querySelector('.cloze-field .small')?.textContent,
+        };
+      });
+      check('여러 빈칸: 문장에 빈칸 2개·입력칸 1개', loaded.blanks.length === 2 && loaded.inputs === 1, loaded);
+      check('여러 빈칸: 글자 수 표시가 칸마다 다름', /OOOO/.test(loaded.blanks.join(' ')) && /(^|[^O])OO([^O]|$)/.test(loaded.blanks.join(' ')), loaded);
+      await shot(page, 'multiblank-question.png');
+      await page.type('#cloze-inputs input', '회복등기 승낙');
+      await page.click('#cloze-form button[type=submit]');
+      await page.waitForSelector('#feedback:not([hidden])');
+      const ok1 = await ev(page, () => ({ title: document.querySelector('#fb-title')?.textContent, correct: window.__oxquiz.state.pending?.res.correct }));
+      check('여러 빈칸: "회복등기 승낙"은 정답', ok1.correct === true && /정답입니다/.test(ok1.title), ok1);
+      await ev(page, () => window.__oxquiz.showQuestionForTest(window.__oxquiz.state.question));
+      await waitQ(page);
+      const inp = await page.$('#cloze-inputs input');
+      await inp.click({ clickCount: 3 });
+      await inp.type('승낙, 회복등기');
+      await page.click('#cloze-form button[type=submit]');
+      await page.waitForSelector('#feedback:not([hidden])');
+      const ok2 = await ev(page, () => window.__oxquiz.state.pending?.res.correct);
+      check('여러 빈칸: "승낙, 회복등기"도 정답', ok2 === true, ok2);
+      await ev(page, () => window.__oxquiz.showQuestionForTest(window.__oxquiz.state.question));
+      await waitQ(page);
+      const inp2 = await page.$('#cloze-inputs input');
+      await inp2.click({ clickCount: 3 });
+      await inp2.type('회복등기');
+      await page.click('#cloze-form button[type=submit]');
+      await page.waitForSelector('#feedback:not([hidden])');
+      const ng = await ev(page, () => ({
+        title: document.querySelector('#fb-title')?.textContent,
+        body: document.querySelector('#fb-cloze')?.innerText,
+        correct: window.__oxquiz.state.pending?.res.correct,
+      }));
+      check('여러 빈칸: "회복등기"만 쓰면 오답이고 정답 두 개를 보여 줌', ng.correct === false && /오답입니다/.test(ng.title) && /회복등기/.test(ng.body) && /승낙/.test(ng.body), ng);
+      await shot(page, 'multiblank-feedback.png');
+      await page.close();
+    }
+
   } finally {
     await browser.close();
   }

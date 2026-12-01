@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   mulberry32, buildPool, pickQuestion, normalizeAnswer, clozeSegments, blankMask, renderCloze,
-  clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult, timerOptionsFor, getTimerOption,
+  clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult, clozeNormalizedLimit, clozeInputMaxLength, timerOptionsFor, getTimerOption,
   HIDDEN_BLANK, hasVisibleCloze, poolCountForTypes, isClozeId, findVariant, applyWrongNote,
   missedVariantsForNote, newRound, recordAnswer, roundSummary, attachCloze, activeWrongNotes,
 } from '../js/quiz-core.js';
@@ -59,6 +59,45 @@ test('채점: 엄격 — 조사·다른 단어·빈 입력은 오답, 빈칸이 
   assert.equal(r.userText, '변론 집중 / 주장');
   assert.equal(r.feedback, 'wrong-cloze');
   assert.equal(gradeCloze(q, ['소장']).feedback, 'correct');
+});
+
+test('채점: 빈칸이 둘이면 한 입력에 답이 모두 들어 있으면 정답 (순서·구분 무관)', () => {
+  const q = {
+    answers: [
+      { canonical: '회복등기', accept: ['회복등기'], len: 4 },
+      { canonical: '승낙', accept: ['승낙'], len: 2 },
+    ],
+  };
+  for (const s of ['회복등기 승낙', '회복등기, 승낙', '회복등기,승낙', '승낙 회복등기', '승낙/회복등기', ' 회복 등기 · 승 낙 ']) {
+    const r = gradeCloze(q, s);
+    assert.equal(r.correct, true, s);
+  }
+  assert.equal(gradeCloze(q, ['회복등기 승낙']).correct, true, '칸이 하나인 배열');
+  assert.equal(gradeCloze(q, ['회복등기', '승낙']).correct, true, '칸별 배열도 이어 붙여 채점');
+  assert.equal(gradeCloze(q, ['승낙', '회복등기']).correct, true, '칸 순서가 달라도 정답');
+  assert.equal(gradeCloze(q, '회복등기').correct, false, '한 단어만');
+  assert.equal(gradeCloze(q, '승낙').correct, false);
+  assert.equal(gradeCloze(q, '').correct, false);
+  // 한 빈칸의 짧은 답이 다른 빈칸에 포함되어도 한 번만 씀
+  const steal = { answers: [
+    { canonical: '회복등기', accept: ['회복등기'], len: 4 },
+    { canonical: '등기', accept: ['등기'], len: 2 },
+  ] };
+  assert.equal(gradeCloze(steal, '회복등기').correct, false, '회복등기만으로 등기를 충족하지 않음');
+  assert.equal(gradeCloze(steal, '회복등기 등기').correct, true);
+  // 같은 답이 두 빈칸이면 두 번 있어야 함
+  const dup = { answers: [
+    { canonical: '소송', accept: ['소송'], len: 2 },
+    { canonical: '소송', accept: ['소송'], len: 2 },
+  ] };
+  assert.equal(gradeCloze(dup, '소송').correct, false);
+  assert.equal(gradeCloze(dup, '소송 소송').correct, true);
+  // 문장 전체를 넣는 편법: 한도를 넘으면 오답
+  const pad = '가'.repeat(clozeNormalizedLimit(q) + 1);
+  const long = gradeCloze(q, `회복등기 승낙 ${pad}`);
+  assert.equal(long.correct, false);
+  assert.equal(long.tooLong, true);
+  assert.ok(clozeInputMaxLength(q) > clozeNormalizedLimit(q));
 });
 
 test('빈칸 표시: 글자 수 표시(공백은 그대로)·글자 수 숨기기(고정 폭)', () => {
@@ -172,7 +211,7 @@ test('오답노트: 단답형 오답도 정지문 단위로 모이고, 삭제 �
   assert.ok(hasVisibleCloze(it)); assert.ok(!hasVisibleCloze(it, new Set(['s-0001-c1'])));
 });
 
-test('실제 데이터(data/cloze.json): 빈칸을 정답으로 채우면 정지문과 정확히 같고, 정답은 공백 없이 저장', () => {
+test('실제 데이터(data/cloze.json): 빈칸을 채우면 정지문(또는 힌트 구절만 뺀 표시문)이 되고, 정답은 공백 없이 저장', () => {
   const qs = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url)));
   const cz = JSON.parse(readFileSync(new URL('../data/cloze.json', import.meta.url)));
   const items = new Map(qs.subjects.flatMap((s) => s.items).map((i) => [i.id, i]));
@@ -183,7 +222,22 @@ test('실제 데이터(data/cloze.json): 빈칸을 정답으로 채우면 정지
     assert.ok(it, c.item_id);
     assert.match(c.id, new RegExp(`^${c.item_id}-c\\d+$`));
     assert.ok(!ids.has(c.id)); ids.add(c.id);
-    assert.equal(clozeAnswerSegments(c).map((s) => s.text).join(''), it.answer, `${c.id} 원문 복원`);
+    const filled = clozeAnswerSegments(c).map((s) => s.text).join('');
+    const core = (s) => s.replace(/\s+/g, '');
+    const isReduction = (full, prompt) => {
+      const f = core(full), p = core(prompt);
+      let i = 0;
+      for (const ch of p) {
+        const j = f.indexOf(ch, i);
+        if (j < 0) return false;
+        i = j + 1;
+      }
+      return true;
+    };
+    assert.ok(isReduction(it.answer, filled), `${c.id} 표시문이 정지문에서 구절을 뺀 것이 아님`);
+    if (filled !== it.answer) {
+      assert.ok(filled.length < it.answer.length, `${c.id} 표시문이 정지문보다 짧아야 함`);
+    }
     for (const a of c.answers) {
       assert.ok(a.accept.length >= 1);
       for (const x of a.accept) {
@@ -191,7 +245,11 @@ test('실제 데이터(data/cloze.json): 빈칸을 정답으로 채우면 정지
         assert.equal(x, normalizeAnswer(x), `${c.id} accept 는 정규화된 형태`);
       }
       assert.equal(gradeCloze({ answers: [a] }, [a.canonical]).correct, true, `${c.id} 표시용 정답으로 정답 처리`);
-      assert.ok(!/\d/.test(a.canonical) || /^\d+(일|주|월|개월|년)$/.test(a.canonical) || a.canonical === '제3채무자', `${c.id} 숫자 답 "${a.canonical}"`);
+      const digitOk = !/\d/.test(a.canonical)
+        || /^\d+(일|주|월|개월|년)$/.test(a.canonical)
+        || a.canonical === '제3채무자'
+        || !/\d/.test(a.canonical.replace(/제[0-9]+(?:심|순위|자|채무자|취득자|채무)/g, ''));
+      assert.ok(digitOk, `${c.id} 숫자 답 "${a.canonical}"`);
       // 정답 노출 방지: 빈칸을 뺀 나머지 문장에 정답이 그대로 보이지 않음
       const visible = normalizeAnswer(c.text.replace(/\{\{\d+\}\}/g, '|'));
       for (const x of a.accept) assert.ok(!visible.includes(x), `${c.id} 정답 "${x}" 노출`);

@@ -297,20 +297,91 @@ export function clozeAnswerSegments(question) {
     ? { text: question.answers[s.blank].canonical, changed: true } : { text: s.text, changed: false }));
 }
 
+/** 여러 빈칸 입력의 정규화 길이 한도: 각 빈칸의 가장 긴 인정답 길이 합 + 여유. 문장 전체를 넣는 편법을 막음. */
+export const CLOZE_INPUT_SLACK = 12;
+
+export function clozeAcceptMaxLen(answer) {
+  const xs = (answer.accept && answer.accept.length) ? answer.accept : [answer.canonical];
+  return Math.max(...xs.map((x) => normalizeAnswer(x).length));
+}
+
+export function clozeNormalizedLimit(question) {
+  return (question.answers || []).reduce((s, a) => s + clozeAcceptMaxLen(a), 0) + CLOZE_INPUT_SLACK;
+}
+
+/** 입력창 maxlength (공백·쉼표 등을 넣기 쉽게 정규화 한도보다 조금 더 줌) */
+export function clozeInputMaxLength(question) {
+  return clozeNormalizedLimit(question) + 24;
+}
+
+function clozeJoinedInput(inputs) {
+  if (inputs == null) return '';
+  if (typeof inputs === 'string') return inputs;
+  return (inputs || []).map((x) => String(x ?? '')).join(' ');
+}
+
+function clozeUserText(inputs) {
+  if (inputs == null) return '';
+  if (typeof inputs === 'string') return inputs.trim();
+  const parts = (inputs || []).map((x) => String(x ?? '').trim());
+  if (parts.length <= 1) return parts[0] || '';
+  return parts.join(' / ');
+}
+
 /**
- * 단답형 채점. inputs[i] = i번째 빈칸 입력. 빈칸마다 정규화한 입력이 accept 목록 중 하나와 같으면 정답,
- * 모든 빈칸이 맞아야 문항 정답.
+ * 한 입력 문자열에서 빈칸의 인정답 하나를 찾아 제거하고 true. 같은 글자를 두 빈칸이 나눠 쓰지 않음.
+ * 더 긴 인정답부터 시도한다.
+ */
+function takeAccept(remaining, answer) {
+  const acc = [...(answer.accept || [])].filter(Boolean).sort((a, b) => b.length - a.length);
+  for (const x of acc) {
+    const j = remaining.indexOf(x);
+    if (j >= 0) return remaining.slice(0, j) + remaining.slice(j + x.length);
+  }
+  return null;
+}
+
+/**
+ * 단답형 채점.
+ * 빈칸이 하나이면 정규화한 입력이 accept 목록과 같아야 정답(조사·다른 단어는 오답).
+ * 빈칸이 둘 이상이면, 입력을 하나로 이어 공백·쉼표 등을 뺀 뒤 각 빈칸의 정답(또는 인정 답)이
+ * 모두 들어 있으면 정답이다. 순서와 구분 기호는 상관없다. '회복등기 승낙', '승낙,회복등기' 모두 정답.
+ * 같은 답이 두 빈칸이면 그 횟수만큼 있어야 한다. 입력이 한도를 넘으면 오답(문장 전체 붙여넣기 방지).
+ * inputs 는 문자열 하나이거나, 칸별 배열(이어 붙여 같은 규칙으로 채점)이다.
  */
 export function gradeCloze(question, inputs) {
-  const blanks = question.answers.map((a, i) => {
-    const input = String((inputs || [])[i] ?? '');
+  const answers = question.answers || [];
+  const userText = clozeUserText(inputs);
+  if (answers.length <= 1) {
+    const input = typeof inputs === 'string' ? inputs : String((inputs || [])[0] ?? '');
     const n = normalizeAnswer(input);
-    return { input, correct: n.length > 0 && a.accept.includes(n) };
-  });
-  const correct = blanks.length > 0 && blanks.every((b) => b.correct);
+    const a = answers[0];
+    const ok = !!a && n.length > 0 && a.accept.includes(n);
+    return {
+      correct: ok, feedback: ok ? 'correct' : 'wrong-cloze', showOriginal: !ok, choice: null,
+      blanks: a ? [{ input, correct: ok }] : [], userText: input.trim(),
+    };
+  }
+  const raw = clozeJoinedInput(inputs);
+  const n = normalizeAnswer(raw);
+  const tooLong = n.length > clozeNormalizedLimit(question);
+  const blanks = answers.map((a, i) => ({
+    input: Array.isArray(inputs) ? String(inputs[i] ?? '') : raw,
+    correct: false,
+  }));
+  if (!tooLong && n.length > 0) {
+    const order = answers.map((a, i) => ({ i, len: clozeAcceptMaxLen(a) }))
+      .sort((x, y) => y.len - x.len || x.i - y.i);
+    let remaining = n;
+    for (const { i } of order) {
+      const next = takeAccept(remaining, answers[i]);
+      if (next != null) { blanks[i].correct = true; remaining = next; }
+    }
+  }
+  const correct = !tooLong && n.length > 0 && blanks.every((b) => b.correct);
   return {
     correct, feedback: correct ? 'correct' : 'wrong-cloze', showOriginal: !correct, choice: null,
-    blanks, userText: blanks.map((b) => b.input.trim()).join(' / '),
+    blanks, userText, ...(tooLong ? { tooLong: true } : {}),
   };
 }
 
