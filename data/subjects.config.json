@@ -6,7 +6,9 @@
       "examRange": "mid",
       "headingMode": "legacy",
       "trueDocx": "data/src/jeongjimun.docx",
-      "falseDocx": "data/src/ojimun.docx"
+      "falseDocx": "data/src/ojimun.docx",
+      "courseId": "civpro1",
+      "courseName": "민사소송법"
     },
     {
       "id": "civpro1-final",
@@ -14,7 +16,9 @@
       "examRange": "final",
       "headingMode": "final",
       "trueDocx": "data/src/jeongjimun-final.docx",
-      "falseSource": "data/final_ojimun_source.jsonl"
+      "falseSource": "data/final_ojimun_source.jsonl",
+      "courseId": "civpro1",
+      "courseName": "민사소송법"
     }
   ]
 }

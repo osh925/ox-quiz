@@ -344,7 +344,7 @@ def build_subject(cfg: dict, report: list[str], warnings: list[str]) -> dict:
             "wrongs": ws,
         })
     for it in items:
-        apply_to_item(it)  # 판례 아닌 지문의 '～에 따르면' 근거 도입부 제거. id 유지, hash 재계산.
+        apply_to_item(it)  # 강의/조문 도입부·조문 주어 제거. id 유지, hash 재계산.
 
     zero = [it["no"] for it in items if not it["wrongs"]]
     multi = sum(1 for it in items if len(it["wrongs"]) >= 2)
@@ -371,7 +371,7 @@ def build_subject(cfg: dict, report: list[str], warnings: list[str]) -> dict:
         f"제외된 머리말·※ 줄: 정지문 {len(tnotes)} / 오지문 {len(fnotes)}",
         "",
     ]
-    return {
+    out = {
         "id": sid,
         "name": cfg["name"],
         "title": tparas[0] if tparas else cfg["name"],
@@ -380,6 +380,13 @@ def build_subject(cfg: dict, report: list[str], warnings: list[str]) -> dict:
         "wrongCount": nwrong_used,
         "items": items,
     }
+    # 화면의 '과목' 드롭다운은 courseId 로 묶는다. mid/final 내부 id 는 그대로 두어
+    # 기존 풀이 기록·오답노트·숨김 오지문이 끊기지 않게 한다.
+    if cfg.get("courseId"):
+        out["courseId"] = cfg["courseId"]
+    if cfg.get("courseName"):
+        out["courseName"] = cfg["courseName"]
+    return out
 
 
 def main() -> int:
