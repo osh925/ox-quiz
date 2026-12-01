@@ -92,8 +92,12 @@
           <span>과목</span>
           <select id="subject-select"></select>
         </label>
+        <fieldset class="field seg-group" id="exam-range-field">
+          <legend>출제 범위</legend>
+          <div id="exam-range-options" class="segmented" role="radiogroup"></div>
+        </fieldset>
         <label class="field">
-          <span>범위</span>
+          <span>세부 범위</span>
           <select id="section-select"></select>
         </label>
         <label class="field">
@@ -110,6 +114,10 @@
           <div id="blank-options" class="segmented" role="radiogroup"></div>
           <span class="small muted">글자 수 표시: 정답 한 글자당 O 하나 (띄어쓰기는 칸을 띄움)</span>
         </fieldset>
+        <label class="field check-field" id="precedent-field" hidden>
+          <input type="checkbox" id="precedent-only" />
+          <span>판례만 출제</span>
+        </label>
         <fieldset class="field seg-group">
           <legend>문항당 제한 시간</legend>
           <div id="timer-options" class="segmented" role="radiogroup"></div>
@@ -138,6 +146,10 @@
         <h1 id="notes-title" class="notes-title">오답노트 <span id="notes-title-count" class="muted"></span></h1>
       </header>
       <p class="small muted" id="notes-help"></p>
+      <label class="field" id="notes-range-field">
+        <span>연습 범위</span>
+        <select id="notes-range-select"></select>
+      </label>
       <ul id="notes-list" class="notes-list"></ul>
       <p id="notes-empty" class="card small muted center-text" hidden>오답노트가 비어 있어요. 문제를 풀다 틀리면 여기에 모입니다.</p>
       <details id="hidden-section" class="card hidden-section">

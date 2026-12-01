@@ -181,7 +181,7 @@ test('실제 데이터(data/cloze.json): 빈칸을 정답으로 채우면 정지
   for (const c of cz.items) {
     const it = items.get(c.item_id);
     assert.ok(it, c.item_id);
-    assert.equal(c.id, `${c.item_id}-c1`);
+    assert.match(c.id, new RegExp(`^${c.item_id}-c\\d+$`));
     assert.ok(!ids.has(c.id)); ids.add(c.id);
     assert.equal(clozeAnswerSegments(c).map((s) => s.text).join(''), it.answer, `${c.id} 원문 복원`);
     for (const a of c.answers) {
@@ -197,4 +197,78 @@ test('실제 데이터(data/cloze.json): 빈칸을 정답으로 채우면 정지
       for (const x of a.accept) assert.ok(!visible.includes(x), `${c.id} 정답 "${x}" 노출`);
     }
   }
+});
+
+// --- v2.1: 여러 단답형 / 출제 범위 / 판례만 ---
+import {
+  EXAM_RANGE_OPTIONS, DEFAULT_EXAM_RANGE, resolveExamRange, subjectIdsForExamRange,
+  examRangeOfSubject, visibleClozes,
+} from '../js/quiz-core.js';
+
+const rangeFixture = () => ({
+  subjects: [
+    { id: 'civpro1-mid', examRange: 'mid', name: '중간', items: [
+      { id: 'civpro1-mid-0001', no: 1, section: ['Ⅰ. A'], answer: '중간 정지문 하나', hash: 'a', is_precedent: false, wrongs: [{ id: 'civpro1-mid-0001-1', no: '1-1', text: '중간 오지문' }] },
+    ]},
+    { id: 'civpro1-final', examRange: 'final', name: '기말', items: [
+      { id: 'civpro1-final-0683', no: 683, section: ['Ⅲ. 당사자'], answer: '채무자는 당사자적격을 상실하지 않는다', hash: 'b', is_precedent: true, wrongs: [{ id: 'civpro1-final-0683-1', no: '683-1', text: '채무자는 당사자적격을 상실한다' }] },
+      { id: 'civpro1-final-0684', no: 684, section: ['Ⅲ. 당사자'], answer: '강의에 따르면 처분권주의는 당사자가 결정한다', hash: 'c', is_precedent: false, wrongs: [{ id: 'civpro1-final-0684-1', no: '684-1', text: '법원이 결정한다' }] },
+    ]},
+  ],
+});
+
+test('출제 범위: 기본값은 기말, 기존 prefs에 examRange가 없으면 한 번 기말로 옮김', () => {
+  assert.equal(DEFAULT_EXAM_RANGE, 'final');
+  assert.deepEqual(resolveExamRange({}), { examRange: 'final', migrated: true });
+  assert.deepEqual(resolveExamRange({ subjectId: 'civpro1-mid', sectionKey: 'x' }), { examRange: 'final', migrated: true });
+  assert.deepEqual(resolveExamRange({ examRange: 'mid' }), { examRange: 'mid', migrated: false });
+  assert.deepEqual(resolveExamRange({ examRange: 'all' }), { examRange: 'all', migrated: false });
+});
+
+test('buildPool examRange: 기말/중간/전체', () => {
+  const ds = rangeFixture();
+  assert.deepEqual(subjectIdsForExamRange(ds, 'final'), ['civpro1-final']);
+  assert.equal(buildPool(ds, { examRange: 'final' }).length, 2);
+  assert.equal(buildPool(ds, { examRange: 'mid' }).length, 1);
+  assert.equal(buildPool(ds, { examRange: 'all' }).length, 3);
+  assert.equal(buildPool(ds, { examRange: 'final' })[0].examRange, 'final');
+});
+
+test('단답형 여러 개: 단답형만은 빈칸 문항 수 기준 균등, 숨기면 나머지', () => {
+  const ds = rangeFixture();
+  attachCloze(ds, { items: [
+    { id: 'civpro1-final-0683-c1', item_id: 'civpro1-final-0683', text: '채무자는 {{0}}를 상실하지 않는다', answers: [{ canonical: '당사자적격', accept: ['당사자적격'], len: 5 }], is_precedent: true },
+    { id: 'civpro1-final-0683-c2', item_id: 'civpro1-final-0683', text: '채무자는 당사자적격을 {{0}}', answers: [{ canonical: '상실하지 않는다', accept: ['상실하지않는다'], len: 8 }], is_precedent: true },
+    { id: 'civpro1-final-0684-c1', item_id: 'civpro1-final-0684', text: '강의에 따르면 {{0}}는 당사자가 결정한다', answers: [{ canonical: '처분권주의', accept: ['처분권주의'], len: 5 }], is_precedent: false },
+  ]});
+  const pool = buildPool(ds, { examRange: 'final' });
+  assert.equal(visibleClozes(pool[0]).length, 2);
+  assert.equal(poolCountForTypes(pool, 'cloze'), 3);
+  assert.equal(poolCountForTypes(pool, 'cloze', null, true), 2);
+  const rng = mulberry32(3);
+  const counts = {};
+  for (let i = 0; i < 6000; i++) {
+    const q = pickQuestion(pool, rng, null, 'cloze');
+    counts[q.clozeId] = (counts[q.clozeId] || 0) + 1;
+  }
+  assert.deepEqual(Object.keys(counts).sort(), ['civpro1-final-0683-c1', 'civpro1-final-0683-c2', 'civpro1-final-0684-c1']);
+  const n = 6000 / 3;
+  for (const k of Object.keys(counts)) assert.ok(Math.abs(counts[k] - n) / n < 0.1, k + ' ' + counts[k]);
+
+  const prec = {};
+  const rng2 = mulberry32(9);
+  for (let i = 0; i < 4000; i++) {
+    const q = pickQuestion(pool, rng2, null, 'cloze', { precedentOnly: true });
+    prec[q.clozeId] = (prec[q.clozeId] || 0) + 1;
+  }
+  assert.equal(prec['civpro1-final-0684-c1'], undefined);
+  assert.ok(prec['civpro1-final-0683-c1'] && prec['civpro1-final-0683-c2']);
+
+  const hidden = new Set(['civpro1-final-0683-c1']);
+  assert.equal(poolCountForTypes(pool, 'cloze', hidden), 2);
+  const rng3 = mulberry32(1);
+  for (let i = 0; i < 500; i++) assert.notEqual(pickQuestion(pool, rng3, hidden, 'cloze').clozeId, 'civpro1-final-0683-c1');
+
+  const item = pool[0];
+  assert.equal(findVariant(item, 'civpro1-final-0683-c2').kind, 'cloze');
 });
