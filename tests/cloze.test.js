@@ -437,3 +437,27 @@ test('실제 데이터: 비법인사단 동의어가 해당 단답형 모두에�
   }
   assert.ok(n >= 20, `동의어 문항 ${n}`);
 });
+
+test('1281: 분쟁의 전제·유효·적절한 수단·확인의 이익이 각각 단답형이다', () => {
+  const cz = JSON.parse(readFileSync(new URL('../data/cloze.json', import.meta.url)));
+  const by = Object.fromEntries(cz.items.filter((x) => x.item_id === 'civpro1-final-1281').map((x) => [x.id, x]));
+  assert.ok(by['civpro1-final-1281-c1']);
+  assert.ok(by['civpro1-final-1281-c3']);
+  assert.ok(by['civpro1-final-1281-c4']);
+  assert.equal(by['civpro1-final-1281-c2'], undefined);
+  assert.deepEqual(by['civpro1-final-1281-c1'].answers.map((a) => a.canonical), ['분쟁의 전제']);
+  assert.deepEqual(by['civpro1-final-1281-c3'].answers.map((a) => a.canonical), ['유효·적절한 수단']);
+  assert.deepEqual(by['civpro1-final-1281-c4'].answers.map((a) => a.canonical), ['확인의 이익']);
+  const q = { answers: by['civpro1-final-1281-c3'].answers };
+  for (const s of ['유효·적절한 수단', '유효적절한수단', '유효 적절한 수단', '유효·적절한수단']) {
+    assert.equal(gradeCloze(q, s).correct, true, s);
+  }
+  assert.equal(gradeCloze(q, '적절한 수단').correct, false);
+  const q4 = { answers: by['civpro1-final-1281-c4'].answers };
+  assert.equal(gradeCloze(q4, '확인의 이익').correct, true);
+  assert.equal(gradeCloze(q4, '인정된다').correct, false);
+  const q99 = cz.items.find((x) => x.id === 'civpro1-final-0992-c1');
+  assert.equal(q99.answers[0].canonical, '정당한 상속인');
+  assert.equal(gradeCloze({ answers: q99.answers }, '정당한 상속인').correct, true);
+  assert.equal(gradeCloze({ answers: q99.answers }, '상속인').correct, false);
+});
