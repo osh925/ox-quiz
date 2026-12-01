@@ -295,7 +295,7 @@
 {"item_id": "civpro1-final-1278", "hash": "5b0ce02d", "is_precedent": true, "clozes": [{"blanks": [{"answer": "이행의 소", "accept": []}]}]}
 {"item_id": "civpro1-final-1279", "hash": "f253a0d5", "is_precedent": true, "clozes": [{"blanks": [{"answer": "소유권확인", "accept": []}, {"answer": "부존재확인", "accept": []}]}]}
 {"item_id": "civpro1-final-1280", "hash": "7623be5f", "is_precedent": true, "clozes": [{"blanks": [{"answer": "지적도", "accept": []}, {"answer": "정정", "accept": []}]}]}
-{"item_id": "civpro1-final-1281", "hash": "683fc818", "is_precedent": true, "clozes": [{"blanks": [{"answer": "분쟁의 전제", "accept": []}, {"answer": "유효·적절한 수단", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}]}
+{"item_id": "civpro1-final-1281", "hash": "683fc818", "is_precedent": true, "clozes": [{"blanks": [{"answer": "분쟁의 전제", "accept": []}]}, {"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "유효·적절한 수단", "accept": ["유효적절한수단"]}]}, {"blanks": [{"answer": "확인의 이익", "accept": []}]}]}
 {"item_id": "civpro1-final-1282", "hash": "503db4bc", "is_precedent": true, "clozes": [{"blanks": [{"answer": "확인의 이익", "accept": []}]}]}
 {"item_id": "civpro1-final-1283", "hash": "8c2ff5d7", "is_precedent": true, "clozes": [{"blanks": [{"answer": "전원합의체", "accept": ["전합"]}], "skip": "판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음"}, {"blanks": [{"answer": "과거의 법률관계", "accept": []}, {"answer": "유효·적절한 수단", "accept": []}]}]}
 {"item_id": "civpro1-final-1284", "hash": "1362ac69", "is_precedent": true, "clozes": [{"blanks": [{"answer": "과거의 법률행위", "accept": []}, {"answer": "현재의 법률관계", "accept": []}]}]}

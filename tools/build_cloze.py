@@ -16,6 +16,9 @@ cloze_source.jsonl 한 줄 = 정지문 1개:
   - 빈칸은 문항당 3개를 넘지 않는다.
   - accept 는 추가로 인정할 답(동의어 등). 띄어쓰기 변형은 적을 필요 없음: 저장·채점 모두 공백을 전부 제거해 비교.
   - hash 가 현재 정지문 hash 와 다르면 'stale' 로 표시하고 그 항목은 출력에서 빼므로, 문장을 확인하고 hash 를 갱신하세요.
+  - 결론 자리에 있는 빈칸이라도, 그 자체가 중요한 법률 개념어이면 그대로 둔다.
+    예: 확인의 이익, 미리 청구할 필요, 권리보호이익, 권리보호의 이익, 소의 이익.
+    빼야 하는 것은 '적법하다'·'부적법하다'·'인정된다'·'허용되지 않는다'처럼 가부만 묻는 빈칸이다.
 
   python3 tools/build_cloze.py            # 빌드 + 검증 (오류 있으면 종료코드 1)
   python3 tools/build_cloze.py --import-tsv data/cloze_src/*.tsv   # 작성용 TSV → jsonl (최초 작성 시)
@@ -38,6 +41,18 @@ DEADLINE = re.compile(r'^\d+(일|주|주일|월|개월|년|시간)$')
 # 숫자가 들어 있지만 숫자 자체가 아니라 법률 개념어인 것 (허용)
 DIGIT_CONCEPTS = {'제3채무자', '제3자'}
 DIGIT_CONCEPT_TOKEN = re.compile(r'제[0-9]+(?:심|순위|자|채무자|취득자|채무)')
+
+# 결론 자리에 나와도 빈칸으로 둘 수 있는 개념어 (가부 판시와 구별).
+CONCEPT_OK_IN_CONCLUSION = {
+    '확인의이익', '미리청구할필요', '권리보호이익', '권리보호의이익', '소의이익',
+}
+# 가부만 묻는 빈칸 (출제에서 피함). 위 개념어는 포함하지 않음.
+BARE_POLARITY = re.compile(
+    r'^(부?적법하다|부?적법|위법하다|위법|'
+    r'인정된다|인정되지않는다|인정되지아니한다|'
+    r'허용된다|허용되지않는다|허용되지아니한다|'
+    r'각하한다|각하하여야한다|기각한다)$'
+)
 
 def has_forbidden_digit(a):
     """기한·기간이 아니고, 제3자·제1심 같은 개념어를 뺀 뒤에도 숫자가 남으면 True."""
@@ -246,6 +261,12 @@ def build():
                 qn = seq.get(iid, 0) + 1
                 seq[iid] = qn
                 skipped.append((f"{iid}-c{qn}", r['skip']))
+                if '결론' in r['skip'] or '가부' in r['skip']:
+                    only_concept = r['blanks'] and all(
+                        norm(b.get('answer') or '') in CONCEPT_OK_IN_CONCLUSION for b in r['blanks']
+                    )
+                    if only_concept:
+                        warns.append(f"{iid}-c{qn}: 확인의 이익·미리 청구할 필요·권리보호이익 같은 개념어 빈칸을 결론이라는 이유만으로 빼지 마세요")
             else:
                 skipped.append((iid, r['skip']))
             continue
@@ -290,6 +311,12 @@ def build():
             acc = expand_accept(acc)
             answers.append({'canonical': a, 'accept': acc, 'len': len(re.sub(r'\s+', '', a))})
         if len(answers) != len(r['blanks']): continue
+        for a in answers:
+            n = norm(a['canonical'])
+            if n in CONCEPT_OK_IN_CONCLUSION:
+                continue
+            if BARE_POLARITY.match(n):
+                warns.append(f'{iid}: 가부만 묻는 빈칸 "{a["canonical"]}" — 개념어(확인의 이익, 미리 청구할 필요, 권리보호이익 등)가 아니면 피하세요')
         spans.sort()
         overlap = False
         for (s1, e1, _), (s2, e2, _) in zip(spans, spans[1:]):
@@ -355,4 +382,9 @@ if __name__ == '__main__':
         assert blank_in_citation(sample, "전원합의체")
         assert blank_in_citation(sample, "75다634")
         assert not blank_in_citation("판례 변경은 원칙적으로 전원합의체에서 하여야 한다.", "전원합의체")
+        assert norm('확인의 이익') in CONCEPT_OK_IN_CONCLUSION
+        assert not BARE_POLARITY.match(norm('확인의 이익'))
+        assert not BARE_POLARITY.match(norm('미리 청구할 필요'))
+        assert BARE_POLARITY.match(norm('부적법하다'))
+        assert BARE_POLARITY.match(norm('인정된다'))
         sys.exit(build())
