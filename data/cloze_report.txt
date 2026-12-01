@@ -1,6 +1,6 @@
 단답형 빌드 리포트
-정지문 682 · 소스 682 · 출제 가능 665 · 건너뜀 17 · stale 0 · 소스 없음 0
-빈칸 2개 문항 2 · 기한·기간 숫자 답 10 · 같은 답이 여러 번 나와 모두 빈칸 85
+정지문 1658 · 소스 1313 · 출제 가능 1243 · 건너뜀 70 · stale 0 · 소스 없음 0
+빈칸 2개 문항 2 · 기한·기간 숫자 답 10 · 같은 답이 여러 번 나와 모두 빈칸 142
 
 ## 오류 (0)
 
@@ -8,9 +8,495 @@
 
 ## stale (정지문 변경) (0)
 
-## 소스 없음 (0)
+## 중간 소스 없음 (0)
 
-## 건너뜀 사유별 (17)
+## 기말 소스 없음(OX만 출제) (483)
+  civpro1-final-0686
+  civpro1-final-0688
+  civpro1-final-0689
+  civpro1-final-0693
+  civpro1-final-0694
+  civpro1-final-0696
+  civpro1-final-0697
+  civpro1-final-0698
+  civpro1-final-0700
+  civpro1-final-0703
+  civpro1-final-0720
+  civpro1-final-0721
+  civpro1-final-0722
+  civpro1-final-0723
+  civpro1-final-0725
+  civpro1-final-0726
+  civpro1-final-0727
+  civpro1-final-0728
+  civpro1-final-0729
+  civpro1-final-0730
+  civpro1-final-0731
+  civpro1-final-0732
+  civpro1-final-0733
+  civpro1-final-0736
+  civpro1-final-0737
+  civpro1-final-0742
+  civpro1-final-0744
+  civpro1-final-0745
+  civpro1-final-0746
+  civpro1-final-0747
+  civpro1-final-0751
+  civpro1-final-0752
+  civpro1-final-0753
+  civpro1-final-0758
+  civpro1-final-0760
+  civpro1-final-0779
+  civpro1-final-0780
+  civpro1-final-0781
+  civpro1-final-0782
+  civpro1-final-0783
+  civpro1-final-0794
+  civpro1-final-0797
+  civpro1-final-0798
+  civpro1-final-0799
+  civpro1-final-0800
+  civpro1-final-0801
+  civpro1-final-0802
+  civpro1-final-0803
+  civpro1-final-0804
+  civpro1-final-0805
+  civpro1-final-0806
+  civpro1-final-0807
+  civpro1-final-0809
+  civpro1-final-0810
+  civpro1-final-0811
+  civpro1-final-0812
+  civpro1-final-0813
+  civpro1-final-0814
+  civpro1-final-0815
+  civpro1-final-0816
+  civpro1-final-0817
+  civpro1-final-0818
+  civpro1-final-0819
+  civpro1-final-0820
+  civpro1-final-0821
+  civpro1-final-0822
+  civpro1-final-0823
+  civpro1-final-0824
+  civpro1-final-0825
+  civpro1-final-0826
+  civpro1-final-0830
+  civpro1-final-0831
+  civpro1-final-0832
+  civpro1-final-0833
+  civpro1-final-0840
+  civpro1-final-0841
+  civpro1-final-0842
+  civpro1-final-0843
+  civpro1-final-0845
+  civpro1-final-0846
+  civpro1-final-0847
+  civpro1-final-0848
+  civpro1-final-0849
+  civpro1-final-0851
+  civpro1-final-0852
+  civpro1-final-0855
+  civpro1-final-0856
+  civpro1-final-0857
+  civpro1-final-0860
+  civpro1-final-0863
+  civpro1-final-0864
+  civpro1-final-0867
+  civpro1-final-0871
+  civpro1-final-0872
+  civpro1-final-0873
+  civpro1-final-0874
+  civpro1-final-0875
+  civpro1-final-0876
+  civpro1-final-0877
+  civpro1-final-0878
+  civpro1-final-0879
+  civpro1-final-0880
+  civpro1-final-0881
+  civpro1-final-0882
+  civpro1-final-0883
+  civpro1-final-0884
+  civpro1-final-0885
+  civpro1-final-0886
+  civpro1-final-0887
+  civpro1-final-0888
+  civpro1-final-0889
+  civpro1-final-0890
+  civpro1-final-0891
+  civpro1-final-0892
+  civpro1-final-0893
+  civpro1-final-0894
+  civpro1-final-0895
+  civpro1-final-0897
+  civpro1-final-0898
+  civpro1-final-0900
+  civpro1-final-0901
+  civpro1-final-0902
+  civpro1-final-0903
+  civpro1-final-0904
+  civpro1-final-0905
+  civpro1-final-0906
+  civpro1-final-0907
+  civpro1-final-0908
+  civpro1-final-0909
+  civpro1-final-0911
+  civpro1-final-0912
+  civpro1-final-0913
+  civpro1-final-0914
+  civpro1-final-0916
+  civpro1-final-0917
+  civpro1-final-0918
+  civpro1-final-0919
+  civpro1-final-0920
+  civpro1-final-0921
+  civpro1-final-0922
+  civpro1-final-0923
+  civpro1-final-0924
+  civpro1-final-0925
+  civpro1-final-0926
+  civpro1-final-0927
+  civpro1-final-0928
+  civpro1-final-0929
+  civpro1-final-0930
+  civpro1-final-0931
+  civpro1-final-0933
+  civpro1-final-0934
+  civpro1-final-0935
+  civpro1-final-0936
+  civpro1-final-0937
+  civpro1-final-0938
+  civpro1-final-0939
+  civpro1-final-0940
+  civpro1-final-0941
+  civpro1-final-0942
+  civpro1-final-0943
+  civpro1-final-0948
+  civpro1-final-0949
+  civpro1-final-0950
+  civpro1-final-0951
+  civpro1-final-0952
+  civpro1-final-0953
+  civpro1-final-0954
+  civpro1-final-0955
+  civpro1-final-0957
+  civpro1-final-0958
+  civpro1-final-0959
+  civpro1-final-0960
+  civpro1-final-0961
+  civpro1-final-0962
+  civpro1-final-0963
+  civpro1-final-0974
+  civpro1-final-0979
+  civpro1-final-0980
+  civpro1-final-0981
+  civpro1-final-0986
+  civpro1-final-0987
+  civpro1-final-0994
+  civpro1-final-0995
+  civpro1-final-0998
+  civpro1-final-0999
+  civpro1-final-1000
+  civpro1-final-1001
+  civpro1-final-1002
+  civpro1-final-1003
+  civpro1-final-1004
+  civpro1-final-1014
+  civpro1-final-1022
+  civpro1-final-1026
+  civpro1-final-1029
+  civpro1-final-1033
+  civpro1-final-1034
+  civpro1-final-1040
+  civpro1-final-1041
+  civpro1-final-1042
+  civpro1-final-1049
+  civpro1-final-1050
+  civpro1-final-1051
+  civpro1-final-1052
+  civpro1-final-1053
+  civpro1-final-1054
+  civpro1-final-1056
+  civpro1-final-1061
+  civpro1-final-1062
+  civpro1-final-1064
+  civpro1-final-1066
+  civpro1-final-1067
+  civpro1-final-1068
+  civpro1-final-1071
+  civpro1-final-1072
+  civpro1-final-1073
+  civpro1-final-1074
+  civpro1-final-1076
+  civpro1-final-1077
+  civpro1-final-1078
+  civpro1-final-1080
+  civpro1-final-1081
+  civpro1-final-1096
+  civpro1-final-1098
+  civpro1-final-1099
+  civpro1-final-1102
+  civpro1-final-1105
+  civpro1-final-1106
+  civpro1-final-1107
+  civpro1-final-1108
+  civpro1-final-1109
+  civpro1-final-1110
+  civpro1-final-1111
+  civpro1-final-1112
+  civpro1-final-1113
+  civpro1-final-1114
+  civpro1-final-1115
+  civpro1-final-1116
+  civpro1-final-1117
+  civpro1-final-1118
+  civpro1-final-1119
+  civpro1-final-1120
+  civpro1-final-1121
+  civpro1-final-1122
+  civpro1-final-1130
+  civpro1-final-1136
+  civpro1-final-1137
+  civpro1-final-1141
+  civpro1-final-1143
+  civpro1-final-1144
+  civpro1-final-1147
+  civpro1-final-1153
+  civpro1-final-1155
+  civpro1-final-1161
+  civpro1-final-1165
+  civpro1-final-1167
+  civpro1-final-1179
+  civpro1-final-1180
+  civpro1-final-1181
+  civpro1-final-1182
+  civpro1-final-1183
+  civpro1-final-1184
+  civpro1-final-1185
+  civpro1-final-1186
+  civpro1-final-1187
+  civpro1-final-1188
+  civpro1-final-1189
+  civpro1-final-1190
+  civpro1-final-1191
+  civpro1-final-1193
+  civpro1-final-1194
+  civpro1-final-1195
+  civpro1-final-1198
+  civpro1-final-1199
+  civpro1-final-1200
+  civpro1-final-1201
+  civpro1-final-1202
+  civpro1-final-1203
+  civpro1-final-1204
+  civpro1-final-1205
+  civpro1-final-1207
+  civpro1-final-1208
+  civpro1-final-1209
+  civpro1-final-1210
+  civpro1-final-1211
+  civpro1-final-1212
+  civpro1-final-1213
+  civpro1-final-1214
+  civpro1-final-1216
+  civpro1-final-1218
+  civpro1-final-1219
+  civpro1-final-1224
+  civpro1-final-1232
+  civpro1-final-1235
+  civpro1-final-1243
+  civpro1-final-1250
+  civpro1-final-1261
+  civpro1-final-1262
+  civpro1-final-1263
+  civpro1-final-1267
+  civpro1-final-1268
+  civpro1-final-1269
+  civpro1-final-1337
+  civpro1-final-1338
+  civpro1-final-1341
+  civpro1-final-1370
+  civpro1-final-1373
+  civpro1-final-1374
+  civpro1-final-1377
+  civpro1-final-1378
+  civpro1-final-1379
+  civpro1-final-1384
+  civpro1-final-1385
+  civpro1-final-1386
+  civpro1-final-1387
+  civpro1-final-1388
+  civpro1-final-1396
+  civpro1-final-1412
+  civpro1-final-1413
+  civpro1-final-1414
+  civpro1-final-1415
+  civpro1-final-1419
+  civpro1-final-1420
+  civpro1-final-1422
+  civpro1-final-1423
+  civpro1-final-1425
+  civpro1-final-1429
+  civpro1-final-1430
+  civpro1-final-1431
+  civpro1-final-1436
+  civpro1-final-1437
+  civpro1-final-1438
+  civpro1-final-1439
+  civpro1-final-1440
+  civpro1-final-1441
+  civpro1-final-1444
+  civpro1-final-1445
+  civpro1-final-1446
+  civpro1-final-1448
+  civpro1-final-1449
+  civpro1-final-1450
+  civpro1-final-1451
+  civpro1-final-1452
+  civpro1-final-1453
+  civpro1-final-1459
+  civpro1-final-1461
+  civpro1-final-1462
+  civpro1-final-1463
+  civpro1-final-1467
+  civpro1-final-1469
+  civpro1-final-1470
+  civpro1-final-1471
+  civpro1-final-1472
+  civpro1-final-1473
+  civpro1-final-1476
+  civpro1-final-1477
+  civpro1-final-1484
+  civpro1-final-1485
+  civpro1-final-1486
+  civpro1-final-1487
+  civpro1-final-1494
+  civpro1-final-1495
+  civpro1-final-1496
+  civpro1-final-1497
+  civpro1-final-1498
+  civpro1-final-1499
+  civpro1-final-1500
+  civpro1-final-1501
+  civpro1-final-1502
+  civpro1-final-1508
+  civpro1-final-1509
+  civpro1-final-1510
+  civpro1-final-1512
+  civpro1-final-1513
+  civpro1-final-1514
+  civpro1-final-1515
+  civpro1-final-1529
+  civpro1-final-1530
+  civpro1-final-1535
+  civpro1-final-1540
+  civpro1-final-1541
+  civpro1-final-1542
+  civpro1-final-1543
+  civpro1-final-1544
+  civpro1-final-1545
+  civpro1-final-1547
+  civpro1-final-1548
+  civpro1-final-1549
+  civpro1-final-1550
+  civpro1-final-1551
+  civpro1-final-1552
+  civpro1-final-1553
+  civpro1-final-1554
+  civpro1-final-1555
+  civpro1-final-1556
+  civpro1-final-1557
+  civpro1-final-1558
+  civpro1-final-1559
+  civpro1-final-1560
+  civpro1-final-1561
+  civpro1-final-1562
+  civpro1-final-1563
+  civpro1-final-1564
+  civpro1-final-1565
+  civpro1-final-1566
+  civpro1-final-1567
+  civpro1-final-1568
+  civpro1-final-1569
+  civpro1-final-1570
+  civpro1-final-1571
+  civpro1-final-1572
+  civpro1-final-1573
+  civpro1-final-1574
+  civpro1-final-1575
+  civpro1-final-1576
+  civpro1-final-1577
+  civpro1-final-1578
+  civpro1-final-1579
+  civpro1-final-1580
+  civpro1-final-1581
+  civpro1-final-1582
+  civpro1-final-1583
+  civpro1-final-1584
+  civpro1-final-1585
+  civpro1-final-1586
+  civpro1-final-1587
+  civpro1-final-1588
+  civpro1-final-1589
+  civpro1-final-1590
+  civpro1-final-1591
+  civpro1-final-1592
+  civpro1-final-1593
+  civpro1-final-1594
+  civpro1-final-1595
+  civpro1-final-1596
+  civpro1-final-1597
+  civpro1-final-1598
+  civpro1-final-1599
+  civpro1-final-1600
+  civpro1-final-1601
+  civpro1-final-1602
+  civpro1-final-1603
+  civpro1-final-1607
+  civpro1-final-1608
+  civpro1-final-1609
+  civpro1-final-1610
+  civpro1-final-1611
+  civpro1-final-1612
+  civpro1-final-1614
+  civpro1-final-1615
+  civpro1-final-1616
+  civpro1-final-1617
+  civpro1-final-1618
+  civpro1-final-1619
+  civpro1-final-1620
+  civpro1-final-1621
+  civpro1-final-1622
+  civpro1-final-1623
+  civpro1-final-1624
+  civpro1-final-1625
+  civpro1-final-1626
+  civpro1-final-1627
+  civpro1-final-1629
+  civpro1-final-1630
+  civpro1-final-1631
+  civpro1-final-1633
+  civpro1-final-1640
+  civpro1-final-1641
+  civpro1-final-1642
+  civpro1-final-1643
+  civpro1-final-1644
+  civpro1-final-1645
+  civpro1-final-1646
+  civpro1-final-1647
+  civpro1-final-1648
+  civpro1-final-1649
+  civpro1-final-1650
+  civpro1-final-1651
+  civpro1-final-1652
+  civpro1-final-1653
+  civpro1-final-1654
+  civpro1-final-1655
+  civpro1-final-1656
+  civpro1-final-1657
+
+## 건너뜀 사유별 (18)
+  53건 — 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
   1건 — 열거형 문장(반소·중간확인의 소·참가 등): 어느 항목을 비워도 하나로 복원되지 않음
   1건 — 수험 비중에 관한 메타 문장: 법률 개념어 빈칸이 의미 없음
   1건 — 열거형 문장(적식·적법·정당성·증거조사): 하나로 복원되지 않음
@@ -29,7 +515,7 @@
   1건 — 열거형 정의(특허권·실용신안권·디자인권·상표권·품종보호권): 하나로 복원되지 않음
   1건 — 판단 순서(직무→심급→사물→토지)를 나열한 문장: 하나만 비우면 복원이 모호함
 
-## 건너뜀 목록 (17)
+## 건너뜀 목록 (70)
   civpro1-mid-0002: 열거형 문장(반소·중간확인의 소·참가 등): 어느 항목을 비워도 하나로 복원되지 않음
   civpro1-mid-0039: 수험 비중에 관한 메타 문장: 법률 개념어 빈칸이 의미 없음
   civpro1-mid-0067: 열거형 문장(적식·적법·정당성·증거조사): 하나로 복원되지 않음
@@ -47,6 +533,59 @@
   civpro1-mid-0474: 학습 요령에 관한 메타 문장
   civpro1-mid-0482: 열거형 정의(특허권·실용신안권·디자인권·상표권·품종보호권): 하나로 복원되지 않음
   civpro1-mid-0549: 판단 순서(직무→심급→사물→토지)를 나열한 문장: 하나만 비우면 복원이 모호함
+  civpro1-final-0858: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-0899: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-0975: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-0988: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-0991: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-0992: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-0993: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1005: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1007: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1008: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1010: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1012: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1017: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1018: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1030: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1035: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1036: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1037: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1038: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1039: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1043: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1069: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1070: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1091: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1092: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1093: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1094: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1095: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1173: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1175: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1192: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1244: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1245: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1249: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1258: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1280: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1291: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1324: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1325: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1326: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1352: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1354: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1367: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1424: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1426: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1433: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1434: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1443: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1464: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1475: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1490: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1507: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
+  civpro1-final-1634: 판례이나 적절한 개념어·판시 핵심어 빈칸을 특정하지 못함
 
 ## 기한·기간 숫자 답 (10)
   civpro1-mid-0070: 5일
@@ -61,10 +600,10 @@
   civpro1-mid-0671: 3일
 
 ## 빈칸 2개 (2)
-  civpro1-mid-0070: 5일 / 7일
-  civpro1-mid-0398: 부가적 / 전속적
+  civpro1-mid-0070-c1: 5일 / 7일
+  civpro1-mid-0398-c1: 부가적 / 전속적
 
-## 여러 번 등장(모두 빈칸) (85)
+## 여러 번 등장(모두 빈칸) (142)
   civpro1-mid-0003: "신청" ×4 (모두 빈칸)
   civpro1-mid-0021: "인지" ×3 (모두 빈칸)
   civpro1-mid-0025: "인지액" ×2 (모두 빈칸)
@@ -150,6 +689,63 @@
   civpro1-mid-0660: "재심대상재판" ×2 (모두 빈칸)
   civpro1-mid-0664: "기피" ×2 (모두 빈칸)
   civpro1-mid-0670: "합의부" ×2 (모두 빈칸)
+  civpro1-final-0702: "당사자능력" ×2 (모두 빈칸)
+  civpro1-final-0710: "당사자능력" ×2 (모두 빈칸)
+  civpro1-final-0711: "당사자적격" ×2 (모두 빈칸)
+  civpro1-final-0719: "당사자표시정정" ×2 (모두 빈칸)
+  civpro1-final-0743: "당사자능력" ×2 (모두 빈칸)
+  civpro1-final-0770: "비법인사단" ×2 (모두 빈칸)
+  civpro1-final-0771: "당사자능력" ×2 (모두 빈칸)
+  civpro1-final-0791: "비법인사단" ×2 (모두 빈칸)
+  civpro1-final-0829: "특별대리인" ×2 (모두 빈칸)
+  civpro1-final-0853: "비법인사단" ×2 (모두 빈칸)
+  civpro1-final-0932: "소송물" ×2 (모두 빈칸)
+  civpro1-final-0970: "소송요건" ×2 (모두 빈칸)
+  civpro1-final-1025: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1027: "당사자적격" ×2 (모두 빈칸)
+  civpro1-final-1032: "허무인" ×2 (모두 빈칸)
+  civpro1-final-1060: "당사자적격" ×2 (모두 빈칸)
+  civpro1-final-1127: "이행의 소" ×2 (모두 빈칸)
+  civpro1-final-1128: "추심의 소" ×2 (모두 빈칸)
+  civpro1-final-1128: "이행의 소" ×2 (모두 빈칸)
+  civpro1-final-1131: "구분소유자" ×2 (모두 빈칸)
+  civpro1-final-1133: "관리단" ×2 (모두 빈칸)
+  civpro1-final-1133: "구분소유자" ×2 (모두 빈칸)
+  civpro1-final-1151: "선정자" ×2 (모두 빈칸)
+  civpro1-final-1152: "선정당사자" ×2 (모두 빈칸)
+  civpro1-final-1154: "선정당사자" ×2 (모두 빈칸)
+  civpro1-final-1157: "선정당사자" ×2 (모두 빈칸)
+  civpro1-final-1158: "선정당사자" ×2 (모두 빈칸)
+  civpro1-final-1174: "당사자능력" ×2 (모두 빈칸)
+  civpro1-final-1176: "관리단" ×2 (모두 빈칸)
+  civpro1-final-1176: "관리인" ×2 (모두 빈칸)
+  civpro1-final-1177: "관리단" ×2 (모두 빈칸)
+  civpro1-final-1177: "구분소유자" ×2 (모두 빈칸)
+  civpro1-final-1196: "형성소권" ×2 (모두 빈칸)
+  civpro1-final-1225: "집행권원" ×2 (모두 빈칸)
+  civpro1-final-1227: "가압류" ×2 (모두 빈칸)
+  civpro1-final-1228: "가압류" ×2 (모두 빈칸)
+  civpro1-final-1260: "재심" ×2 (모두 빈칸)
+  civpro1-final-1273: "확인의 이익이 없다" ×2 (모두 빈칸)
+  civpro1-final-1289: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1303: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1346: "소극적 재산상 손해" ×2 (모두 빈칸)
+  civpro1-final-1351: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1362: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1363: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1368: "재심" ×2 (모두 빈칸)
+  civpro1-final-1376: "소송물" ×2 (모두 빈칸)
+  civpro1-final-1382: "이행의 소" ×2 (모두 빈칸)
+  civpro1-final-1391: "시효중단" ×2 (모두 빈칸)
+  civpro1-final-1399: "소멸시효" ×2 (모두 빈칸)
+  civpro1-final-1454: "가압류" ×2 (모두 빈칸)
+  civpro1-final-1506: "소취하합의" ×2 (모두 빈칸)
+  civpro1-final-1511: "직권조사사항" ×2 (모두 빈칸)
+  civpro1-final-1519: "소송요건" ×2 (모두 빈칸)
+  civpro1-final-1533: "소송요건" ×2 (모두 빈칸)
+  civpro1-final-1537: "소송요건" ×2 (모두 빈칸)
+  civpro1-final-1538: "사실심 변론종결시" ×2 (모두 빈칸)
+  civpro1-final-1636: "공격방어방법" ×2 (모두 빈칸)
 
 ## 경계 사례 (검토 메모) (8)
   civpro1-mid-0149: 경계: 일반어 '계속'이지만 중복소제기금지 조문의 핵심어(소송계속)라 유지

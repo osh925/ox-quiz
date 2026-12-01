@@ -2,9 +2,19 @@
   "subjects": [
     {
       "id": "civpro1-mid",
-      "name": "민사소송법1 중간",
+      "name": "민사소송법1 중간고사 범위",
+      "examRange": "mid",
+      "headingMode": "legacy",
       "trueDocx": "data/src/jeongjimun.docx",
       "falseDocx": "data/src/ojimun.docx"
+    },
+    {
+      "id": "civpro1-final",
+      "name": "민사소송법1 기말고사 범위",
+      "examRange": "final",
+      "headingMode": "final",
+      "trueDocx": "data/src/jeongjimun-final.docx",
+      "falseSource": "data/final_ojimun_source.jsonl"
     }
   ]
 }

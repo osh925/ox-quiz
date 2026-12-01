@@ -10,7 +10,13 @@ import {
   missedVariantsForNote, attachCloze, hasVisibleCloze, poolCountForTypes, timerOptionsFor,
   QUESTION_TYPE_OPTIONS, DEFAULT_QUESTION_TYPES, BLANK_DISPLAY_OPTIONS, DEFAULT_BLANK_DISPLAY,
   clozeSegments, blankMask, clozeAnswerSegments, gradeCloze, gradeClozeGiveUp, overrideResult,
+  EXAM_RANGE_OPTIONS, DEFAULT_EXAM_RANGE, resolveExamRange, subjectIdsForExamRange,
+  examRangeOfSubject, examRangeLabel,
 } from './quiz-core.js';
+const clozeCountOf = (pool, hidden, precedentOnly = false) =>
+  poolCountForTypes(pool, 'cloze', hidden, precedentOnly);
+const activePrecedentOnly = (types, flag) => types === 'cloze' && !!flag;
+
 import { APP_VERSION, STORAGE_NS } from './config.js';
 import { createCountdown } from './timer.js';
 import { LocalProgressStore } from './storage.js';
@@ -27,8 +33,10 @@ const state = {
   server: new SupabaseStore({ onSyncChange: (n) => renderSyncBanner(n) }),
   mode: 'normal',                            // 'normal' | 'wrongnote'
   settings: {
-    subjectId: null, sectionKey: '', roundSize: 15, timerId: DEFAULT_TIMER_ID,
+    subjectId: null, examRange: DEFAULT_EXAM_RANGE, sectionKey: '',
+    roundSize: 15, timerId: DEFAULT_TIMER_ID,
     questionTypes: DEFAULT_QUESTION_TYPES, blankDisplay: DEFAULT_BLANK_DISPLAY,
+    precedentOnly: false, notesPracticeRange: 'current',
   },
   clozeCount: 0,
   pending: null, // 단답형 응답은 피드백을 떠날 때 저장 ('정답으로 인정'을 반영하기 위해)
@@ -57,11 +65,21 @@ function fillSubjects() {
   sel.value = state.settings.subjectId;
 }
 
+function examFilter() {
+  return { examRange: state.settings.examRange || 'final' };
+}
+
+function fillExamRanges() {
+  const cur = state.settings.examRange || 'final';
+  $('exam-range-options').innerHTML = segHtml('examRange', EXAM_RANGE_OPTIONS, cur);
+}
+
 function fillSections() {
   const sel = $('section-select');
-  const secs = listSections(state.data, state.settings.subjectId, 2);
-  const total = buildPool(state.data, { subjectId: state.settings.subjectId }).length;
-  sel.innerHTML = `<option value="">전체 (${total}문항)</option>` + secs.map((s) => {
+  const filter = examFilter();
+  const secs = listSections(state.data, filter, 2);
+  const total = buildPool(state.data, filter).length;
+  sel.innerHTML = `<option value="">전범위 (${total}문항)</option>` + secs.map((s) => {
     const indent = s.depth > 1 ? '\u00a0\u00a0\u00a0└ ' : '';
     return `<option value="${escapeHtml(s.path.join(SEP))}">${indent}${escapeHtml(s.label)} (${s.count})</option>`;
   }).join('');
@@ -80,6 +98,12 @@ function fillTypeOptions() {
   $('blank-options').innerHTML = segHtml('blank', BLANK_DISPLAY_OPTIONS, state.settings.blankDisplay);
   $('blank-field').hidden = state.settings.questionTypes === 'ox' || !state.clozeCount;
   $('qtype-field').hidden = !state.clozeCount; // 단답형 데이터를 못 읽었으면 OX만
+  const precField = $('precedent-field');
+  if (precField) {
+    precField.hidden = state.settings.questionTypes !== 'cloze' || !state.clozeCount;
+    const box = $('precedent-only');
+    if (box) box.checked = !!state.settings.precedentOnly;
+  }
 }
 
 function fillTimerOptions() {
@@ -91,18 +115,20 @@ function fillTimerOptions() {
 }
 
 function updatePoolInfo() {
-  state.pool = buildPool(state.data, { subjectId: state.settings.subjectId, sectionPrefix: sectionPrefixOf(state.settings.sectionKey) });
-  const wrongs = state.pool.reduce((n, it) => n + it.wrongs.length, 0);
+  state.pool = buildPool(state.data, { ...examFilter(), sectionPrefix: sectionPrefixOf(state.settings.sectionKey) });
+  const wrongs = state.pool.reduce((n, it) => n + (it.wrongs ? it.wrongs.length : 0), 0);
   const hidden = state.server.hidden;
-  const clozes = state.pool.filter((it) => hasVisibleCloze(it, hidden)).length;
   const t = state.settings.questionTypes;
+  const prec = activePrecedentOnly(t, state.settings.precedentOnly);
+  const clozes = clozeCountOf(state.pool, hidden, prec);
+  const precTag = prec ? ' (판례만)' : '';
   $('pool-info').textContent = t === 'ox' ? `출제 범위: 정지문 ${state.pool.length}개 · 오지문 ${wrongs}개`
-    : t === 'cloze' ? `출제 범위: 단답형 ${clozes}개`
-      : `출제 범위: 정지문 ${state.pool.length}개 · 오지문 ${wrongs}개 · 단답형 ${clozes}개`;
+    : t === 'cloze' ? `출제 범위: 단답형 ${clozes}개${precTag}`
+      : `출제 범위: 정지문 ${state.pool.length}개 · 오지문 ${wrongs}개 · 단답형 ${clozeCountOf(state.pool, hidden)}개`;
   const startBtn = $('start-form').querySelector('button[type=submit]');
-  startBtn.disabled = poolCountForTypes(state.pool, t, hidden) === 0;
-  const subj = state.data.subjects.find((s) => s.id === state.settings.subjectId);
-  $('subject-title').textContent = subj ? subj.title || subj.name : '';
+  startBtn.disabled = poolCountForTypes(state.pool, t, hidden, prec) === 0;
+  const range = examRangeLabel(state.settings.examRange);
+  $('subject-title').textContent = range ? `민사소송법1 · ${range}` : '민사소송법1';
 }
 
 function fmtDate(iso) {
@@ -215,13 +241,33 @@ async function logout() {
 }
 
 // ------------------------------------------------------------------ 오답노트 화면
+function notesPracticeItems(rows) {
+  const want = state.settings.notesPracticeRange === 'all' ? 'all' : (state.settings.examRange || 'final');
+  if (want === 'all') return rows.map((r) => r.item);
+  return rows.map((r) => r.item).filter((it) => (it.examRange || examRangeOfSubject({ id: it.subjectId || it.id })) === want);
+}
+
+function fillNotesRangeSelect(rows) {
+  const sel = $('notes-range-select');
+  if (!sel) return;
+  const curRange = state.settings.examRange || 'final';
+  const curLabel = examRangeLabel(curRange);
+  const nCur = rows.filter((r) => (r.item.examRange || examRangeOfSubject({ id: r.item.subjectId || r.item.id })) === curRange).length;
+  sel.innerHTML = `<option value="current">현재 범위 (${escapeHtml(curLabel)} · ${nCur}개)</option>`
+    + `<option value="all">전체 (${rows.length}개)</option>`;
+  sel.value = state.settings.notesPracticeRange === 'all' ? 'all' : 'current';
+}
+
 function renderNotes() {
   const notes = activeWrongNotes(state.server.notes);
   const rows = notes.map((n) => ({ n, item: state.itemsById.get(n.item_id) })).filter((r) => r.item);
   $('notes-title-count').textContent = `(${rows.length})`;
   $('notes-empty').hidden = rows.length > 0;
   const types = state.settings.questionTypes;
-  const playable = poolCountForTypes(rows.map((r) => r.item), types, state.server.hidden);
+  const prec = activePrecedentOnly(types, state.settings.precedentOnly);
+  fillNotesRangeSelect(rows);
+  const practicePool = notesPracticeItems(rows);
+  const playable = poolCountForTypes(practicePool, types, state.server.hidden, prec);
   const size = wrongNoteRoundSize(state.settings.roundSize, playable);
   const timer = getTimerOption(state.settings.timerId, types);
   const typeLabel = QUESTION_TYPE_OPTIONS.find((o) => o.id === types).label;
@@ -242,8 +288,10 @@ function renderNotes() {
           + (v.point ? `<p class="small muted">〔${escapeHtml(v.point.type)}〕 ${escapeHtml(v.point.change)}</p>` : '')
         : '<p class="small muted">정지문(옳은 지문)을 X로 답했거나 시간 초과로 틀렸어요.</p>';
     const typeTag = v && v.kind === 'cloze' ? '<span class="tag tag-cloze">단답형</span> ' : '';
+    const rangeTag = item.examRange || examRangeOfSubject({ id: item.subjectId || item.id });
+    const rangeHtml = rangeTag ? `<span class="tag">${escapeHtml(examRangeLabel(rangeTag).replace(' 범위', ''))}</span> ` : '';
     return `<li class="card note">
-      <p class="section-path">${typeTag}${escapeHtml(item.section.join(' › '))}</p>
+      <p class="section-path">${rangeHtml}${typeTag}${escapeHtml(item.section.join(' › '))}</p>
       <p class="note-text">${escapeHtml(item.answer)}</p>
       <p class="note-meta small muted">틀린 횟수 <b>${n.wrong_count}</b> · 마지막 ${fmtDate(n.last_wrong_at)} · 연속 정답 ${n.correct_streak}/${WRONG_NOTE_CLEAR_STREAK}</p>
       <div class="note-actions">
@@ -386,13 +434,16 @@ function startRound(mode = state.mode) {
   const types = state.clozeCount ? state.settings.questionTypes : 'ox';
   const hidden = state.server.hidden;
   if (mode === 'wrongnote') {
-    pool = buildWrongNotePool(state.data, state.server.notes);
-    size = wrongNoteRoundSize(state.settings.roundSize, poolCountForTypes(pool, types, hidden));
+    const notesFilter = state.settings.notesPracticeRange === 'all' ? {} : examFilter();
+    pool = buildWrongNotePool(state.data, state.server.notes, notesFilter);
+    const precN = activePrecedentOnly(types, state.settings.precedentOnly);
+    size = wrongNoteRoundSize(state.settings.roundSize, poolCountForTypes(pool, types, hidden, precN));
     if (!size) { alert(pool.length ? '이 문제 유형으로 낼 오답노트 문항이 없어요.' : '오답노트가 비어 있어요.'); goHome(); return; }
   } else {
     pool = state.pool;
     size = state.settings.roundSize;
-    if (!poolCountForTypes(pool, types, hidden)) { alert('선택한 범위에 문항이 없습니다.'); return; }
+    const prec = activePrecedentOnly(types, state.settings.precedentOnly);
+    if (!poolCountForTypes(pool, types, hidden, prec)) { alert('선택한 범위에 문항이 없습니다.'); return; }
   }
   stopTimer();
   state.mode = mode;
@@ -402,7 +453,7 @@ function startRound(mode = state.mode) {
   const blankDisplay = types === 'ox' ? null : state.settings.blankDisplay;
   state.round = newRound(size, {
     id: state.server.newRoundId(), mode,
-    subjectId: state.settings.subjectId, sectionKey: state.settings.sectionKey, dataVersion: state.data.version,
+    subjectId: state.settings.subjectId, examRange: state.settings.examRange, sectionKey: state.settings.sectionKey, dataVersion: state.data.version,
     timerId: timer.id, questionTypes: types, blankDisplay,
   });
   state.server.startRound({ id: state.round.id, mode, timerSec: timer.seconds, total: size, startedAt: state.round.startedAt,
@@ -415,7 +466,8 @@ function startRound(mode = state.mode) {
 function nextQuestion() {
   commitPending();
   if (isRoundOver(state.round)) { finishRound(); return; }
-  state.question = pickQuestion(state.roundPool, Math.random, state.roundHidden, state.round.questionTypes);
+  state.question = pickQuestion(state.roundPool, Math.random, state.roundHidden, state.round.questionTypes,
+    { precedentOnly: activePrecedentOnly(state.round.questionTypes, state.settings.precedentOnly) });
   state.answered = false;
   const q = state.question;
   const n = state.round.answered.length + 1;
@@ -597,6 +649,23 @@ function bind() {
     state.settings.subjectId = e.target.value; state.settings.sectionKey = '';
     fillSections(); updatePoolInfo(); state.store.savePrefs(state.settings);
   });
+  $('exam-range-options').addEventListener('change', (e) => {
+    if (e.target.name !== 'examRange') return;
+    state.settings.examRange = e.target.value;
+    const ids = subjectIdsForExamRange(state.data, state.settings.examRange);
+    if (ids[0]) state.settings.subjectId = ids[0];
+    state.settings.sectionKey = '';
+    fillSections(); updatePoolInfo(); state.store.savePrefs(state.settings);
+  });
+  $('precedent-only').addEventListener('change', (e) => {
+    state.settings.precedentOnly = !!e.target.checked;
+    updatePoolInfo(); state.store.savePrefs(state.settings);
+  });
+  $('notes-range-select').addEventListener('change', (e) => {
+    state.settings.notesPracticeRange = e.target.value === 'all' ? 'all' : 'current';
+    state.store.savePrefs(state.settings);
+    renderNotes();
+  });
   $('section-select').addEventListener('change', (e) => {
     state.settings.sectionKey = e.target.value; updatePoolInfo(); state.store.savePrefs(state.settings);
   });
@@ -696,23 +765,33 @@ async function init() {
     $('screen-loading').innerHTML = `<div class="center">문항 데이터를 불러오지 못했습니다.<br><span class="small muted">${escapeHtml(String(e))}</span></div>`;
     return;
   }
-  for (const s of state.data.subjects) for (const it of s.items) state.itemsById.set(it.id, it);
+  for (const s of state.data.subjects) for (const it of s.items) {
+    it.subjectId = s.id;
+    it.examRange = examRangeOfSubject(s);
+    state.itemsById.set(it.id, it);
+  }
   try { // 단답형 데이터 (없거나 실패하면 OX만 제공)
     const res = await fetch(CLOZE_URL, { cache: 'no-cache' });
     if (res.ok) state.clozeCount = attachCloze(state.data, await res.json());
   } catch (e) { console.warn('단답형 데이터를 불러오지 못했습니다', e); }
   const prefs = await state.store.getPrefs();
+  const resolved = resolveExamRange(prefs);
+  const ids = subjectIdsForExamRange(state.data, resolved.examRange);
   state.settings = {
-    subjectId: prefs.subjectId || state.data.subjects[0].id,
-    sectionKey: prefs.sectionKey || '',
+    subjectId: (resolved.examRange !== 'all' && ids[0]) ? ids[0] : (prefs.subjectId || state.data.subjects[0].id),
+    examRange: resolved.examRange,
+    sectionKey: resolved.migrated ? '' : (prefs.sectionKey || ''),
     roundSize: clampRoundSize(prefs.roundSize ?? 15),
     timerId: getTimerOption(prefs.timerId).id,
     questionTypes: QUESTION_TYPE_OPTIONS.some((o) => o.id === prefs.questionTypes) ? prefs.questionTypes : DEFAULT_QUESTION_TYPES,
     blankDisplay: BLANK_DISPLAY_OPTIONS.some((o) => o.id === prefs.blankDisplay) ? prefs.blankDisplay : DEFAULT_BLANK_DISPLAY,
+    precedentOnly: !!prefs.precedentOnly,
+    notesPracticeRange: prefs.notesPracticeRange === 'all' ? 'all' : 'current',
   };
+  if (resolved.migrated) state.store.savePrefs(state.settings);
   $('size-range').value = state.settings.roundSize;
   $('size-value').textContent = state.settings.roundSize;
-  fillSubjects(); fillSections(); fillTypeOptions(); fillTimerOptions(); updatePoolInfo();
+  fillSubjects(); fillExamRanges(); fillSections(); fillTypeOptions(); fillTimerOptions(); updatePoolInfo();
   $('data-version').textContent = `v${APP_VERSION} · 데이터 ${state.data.version} · ${state.data.generatedAt.slice(0, 10)}`;
   bind();
   // 디버그/테스트용 훅 (UI 동작에는 영향 없음)

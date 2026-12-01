@@ -18,14 +18,57 @@ const randInt = (n, rng) => Math.floor(rng() * n);
  * 출제 대상 정지문 목록 만들기.
  * filter: { subjectId?: string, sectionPrefix?: string[] } — sectionPrefix 는 section 경로의 앞부분과 일치해야 함.
  */
+export const EXAM_RANGE_OPTIONS = [
+  { id: 'final', label: '기말고사 범위' },
+  { id: 'mid', label: '중간고사 범위' },
+  { id: 'all', label: '전체' },
+];
+export const DEFAULT_EXAM_RANGE = 'final';
+
+/** 과목의 시험 범위 id (config 또는 과목 id 로부터) */
+export function examRangeOfSubject(s) {
+  if (s?.examRange) return s.examRange;
+  const id = String(s?.id || '');
+  if (/final|fin/.test(id)) return 'final';
+  if (/mid/.test(id)) return 'mid';
+  return null;
+}
+
+export function examRangeLabel(range) {
+  return (EXAM_RANGE_OPTIONS.find((o) => o.id === range) || {}).label || range || '';
+}
+
+/** 해당 출제 범위에 속하는 과목 id 목록. 'all' 또는 빈 값은 전 과목. */
+export function subjectIdsForExamRange(dataset, examRange) {
+  const all = (dataset?.subjects || []).map((s) => s.id);
+  if (!examRange || examRange === 'all') return all;
+  const ids = (dataset?.subjects || []).filter((s) => examRangeOfSubject(s) === examRange).map((s) => s.id);
+  return ids.length ? ids : all;
+}
+
+/**
+ * 기존 v2.0.1 설정에는 examRange 가 없음.
+ * 없는 경우에는 한 번만 기말고사 범위로 옮기고, 이후 선택은 그대로 저장한다.
+ */
+export function resolveExamRange(prefs) {
+  const v = prefs && prefs.examRange;
+  if (v === 'final' || v === 'mid' || v === 'all') return { examRange: v, migrated: false };
+  return { examRange: DEFAULT_EXAM_RANGE, migrated: true };
+}
+
 export function buildPool(dataset, filter = {}) {
   const out = [];
+  let allow = null;
+  if (filter.examRange) allow = new Set(subjectIdsForExamRange(dataset, filter.examRange));
+  else if (filter.subjectIds && filter.subjectIds.length) allow = new Set(filter.subjectIds);
   for (const s of dataset.subjects) {
-    if (filter.subjectId && s.id !== filter.subjectId) continue;
+    if (allow && !allow.has(s.id)) continue;
+    if (!allow && filter.subjectId && s.id !== filter.subjectId) continue;
+    const examRange = examRangeOfSubject(s);
     for (const it of s.items) {
       const pre = filter.sectionPrefix;
       if (pre && pre.length && !pre.every((h, i) => it.section[i] === h)) continue;
-      out.push({ ...it, subjectId: s.id });
+      out.push({ ...it, subjectId: s.id, examRange });
     }
   }
   return out;
@@ -34,8 +77,11 @@ export function buildPool(dataset, filter = {}) {
 /** 섹션 트리(필터 UI용): [{path:[...], label, depth, count}] — depth 1~maxDepth */
 export function listSections(dataset, subjectId, maxDepth = 2) {
   const map = new Map();
+  const allow = subjectId && typeof subjectId === 'object'
+    ? new Set(subjectIdsForExamRange(dataset, subjectId.examRange))
+    : subjectId ? new Set([subjectId]) : null;
   for (const s of dataset.subjects) {
-    if (subjectId && s.id !== subjectId) continue;
+    if (allow && !allow.has(s.id)) continue;
     for (const it of s.items) {
       for (let d = 1; d <= Math.min(maxDepth, it.section.length); d++) {
         const path = it.section.slice(0, d);
@@ -56,16 +102,22 @@ export function listSections(dataset, subjectId, maxDepth = 2) {
  *     - 사용자가 숨긴 오지문(hidden: Set<오지문ID>)은 후보에서 제외
  *     - 남은 오지문이 없으면(원래 없거나 전부 숨김) 정지문을 그대로 출제 (정답 O)
  */
-export function pickQuestion(pool, rng = Math.random, hidden = null, types = 'ox') {
+export function pickQuestion(pool, rng = Math.random, hidden = null, types = 'ox', opts = {}) {
+  const precedentOnly = !!(opts && opts.precedentOnly);
   if (!pool.length) throw new Error('출제할 문항이 없습니다.');
   if (types === 'cloze') {
-    // 단답형만: 단답형이 있는(숨기지 않은) 정지문 중 균등
-    const cands = pool.filter((it) => hasVisibleCloze(it, hidden));
+    // 단답형만: 숨기지 않은 단답형 문항(정지문이 아니라 빈칸 문제) 중 균등
+    const cands = [];
+    for (const it of pool) for (const c of visibleClozes(it, hidden, precedentOnly)) cands.push([it, c]);
     if (!cands.length) throw new Error('출제할 단답형 문항이 없습니다.');
-    return clozeQuestion(cands[randInt(cands.length, rng)]);
+    const [it, c] = cands[randInt(cands.length, rng)];
+    return clozeQuestion(it, c);
   }
   const item = pool[randInt(pool.length, rng)];
-  if (types === 'mixed' && hasVisibleCloze(item, hidden) && rng() < 0.5) return clozeQuestion(item);
+  if (types === 'mixed' && hasVisibleCloze(item, hidden) && rng() < 0.5) {
+    const cs = visibleClozes(item, hidden);
+    return clozeQuestion(item, cs[randInt(cs.length, rng)]);
+  }
   return oxQuestion(item, rng, hidden);
 }
 
@@ -87,23 +139,36 @@ function oxQuestion(item, rng, hidden) {
   };
 }
 
-/** 단답형 문제 객체 (item.cloze = data/cloze.json 의 항목) */
-function clozeQuestion(item) {
-  const c = item.cloze;
+/** 단답형 문제 객체 (item.clozes[] / 호환용 item.cloze) */
+function clozeQuestion(item, cloze) {
+  const c = cloze || (item.clozes && item.clozes[0]) || item.cloze;
   return {
     type: 'cloze', itemId: item.id, statementId: c.id, clozeId: c.id, no: String(item.no), kind: 'cloze',
     text: c.text, answers: c.answers, original: item.answer, point: null, section: item.section,
+    isPrecedent: !!(c.is_precedent || (c.is_precedent == null && item.is_precedent)),
   };
 }
 
-/** 이 정지문에 사용자가 숨기지 않은 단답형이 있는지 */
-export function hasVisibleCloze(item, hidden = null) {
-  return !!(item.cloze && !(hidden && hidden.has(item.cloze.id)));
+/** 이 정지문의 숨기지 않은 단답형 목록. precedentOnly 이면 판례 단답형만. */
+export function visibleClozes(item, hidden = null, precedentOnly = false) {
+  const list = item.clozes || (item.cloze ? [item.cloze] : []);
+  return list.filter((c) => {
+    if (hidden && hidden.has(c.id)) return false;
+    if (!precedentOnly) return true;
+    if (c.is_precedent != null) return !!c.is_precedent;
+    return !!item.is_precedent;
+  });
 }
 
-/** 출제 범위 안에서 실제로 낼 수 있는 정지문 수 (시작 화면 표시·버튼 비활성화용) */
-export function poolCountForTypes(pool, types, hidden = null) {
-  return types === 'cloze' ? pool.filter((it) => hasVisibleCloze(it, hidden)).length : pool.length;
+/** 이 정지문에 사용자가 숨기지 않은 단답형이 있는지 */
+export function hasVisibleCloze(item, hidden = null, precedentOnly = false) {
+  return visibleClozes(item, hidden, precedentOnly).length > 0;
+}
+
+/** 출제 범위 안에서 실제로 낼 수 있는 수. 단답형만은 빈칸 문제 수(정지문 수가 아님). */
+export function poolCountForTypes(pool, types, hidden = null, precedentOnly = false) {
+  if (types !== 'cloze') return pool.length;
+  return pool.reduce((n, it) => n + visibleClozes(it, hidden, precedentOnly).length, 0);
 }
 
 export const isClozeId = (id) => /-c\d+$/.test(String(id || ''));
@@ -394,9 +459,9 @@ export function activeWrongNotes(notes) {
 }
 
 /** 오답노트 모드 출제 풀: 활성 오답노트 항목 중 현재 데이터셋에 있는 정지문만 */
-export function buildWrongNotePool(dataset, notes) {
+export function buildWrongNotePool(dataset, notes, filter = {}) {
   const active = new Set(activeWrongNotes(notes).map((n) => n.item_id));
-  return buildPool(dataset).filter((it) => active.has(it.id));
+  return buildPool(dataset, filter).filter((it) => active.has(it.id));
 }
 
 /** 오답노트 라운드 길이 = min(설정값, 항목 수). 항목이 0 이면 0 (시작 불가) */
@@ -405,7 +470,11 @@ export const wrongNoteRoundSize = (requested, count) => Math.max(0, Math.min(req
 /** 오지문/단답형 ID → 객체 찾기 (오답노트 화면 표시용). 단답형이면 { id, kind:'cloze', cloze } */
 export function findVariant(item, variantId) {
   if (!variantId) return null;
-  if (isClozeId(variantId)) return item.cloze && item.cloze.id === variantId ? { id: variantId, kind: 'cloze', cloze: item.cloze } : null;
+  if (isClozeId(variantId)) {
+    const list = item.clozes || (item.cloze ? [item.cloze] : []);
+    const c = list.find((x) => x.id === variantId);
+    return c ? { id: variantId, kind: 'cloze', cloze: c } : null;
+  }
   return (item.wrongs || []).find((w) => w.id === variantId) || null;
 }
 
@@ -430,13 +499,24 @@ export function missedVariantsForNote(item, note, attempts = [], hidden = null) 
   return ids.map((id) => findVariant(item, id)).filter((v) => v && !(hidden && hidden.has(v.id)));
 }
 
-/** data/cloze.json 을 정지문에 붙임 (item.cloze). 반환: 붙인 개수 */
+/** data/cloze.json 을 정지문에 붙임 (item.clozes[], 호환용 item.cloze=첫 항목). 반환: 붙인 단답형 수 */
 export function attachCloze(dataset, clozeData) {
-  const byItem = new Map((clozeData?.items || []).map((c) => [c.item_id, c]));
+  const byItem = new Map();
+  for (const c of clozeData?.items || []) {
+    if (!byItem.has(c.item_id)) byItem.set(c.item_id, []);
+    byItem.get(c.item_id).push(c);
+  }
   let n = 0;
   for (const s of dataset.subjects) for (const it of s.items) {
-    const c = byItem.get(it.id);
-    if (c) { it.cloze = c; n++; } else delete it.cloze;
+    const cs = byItem.get(it.id);
+    if (cs && cs.length) {
+      it.clozes = cs;
+      it.cloze = cs[0];
+      n += cs.length;
+    } else {
+      delete it.cloze;
+      delete it.clozes;
+    }
   }
   return n;
 }

@@ -18,7 +18,7 @@ import hashlib, json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-QJ, SRC, OUT, REP = ROOT / 'data/questions.json', ROOT / 'data/cloze_source.jsonl', ROOT / 'data/cloze.json', ROOT / 'data/cloze_report.txt'
+QJ, SRC, SRC_FINAL, OUT, REP = ROOT / 'data/questions.json', ROOT / 'data/cloze_source.jsonl', ROOT / 'data/cloze_source_final.jsonl', ROOT / 'data/cloze.json', ROOT / 'data/cloze_report.txt'
 
 PUNCT = str.maketrans({'ㆍ': '·', '‧': '·', '・': '·', '∙': '·', ',': '·', '，': '·', '/': '·', '.': '·'})
 def norm(s):
@@ -63,16 +63,47 @@ def occurrences(text, sub):
         out.append((i, i + len(sub))); i = text.find(sub, i + len(sub))
     return out
 
+def load_sources():
+    rows = []
+    for path in (SRC, SRC_FINAL):
+        if not path.exists():
+            continue
+        for l in path.read_text('utf-8').splitlines():
+            if l.strip():
+                rows.append(json.loads(l))
+    return rows
+
+def expand_entries(r):
+    """한 줄에서 단답형 문항 목록을 꺼낸다. blanks(호환) 또는 clozes[{blanks}]."""
+    if 'skip' in r:
+        return [r]
+    if r.get('clozes'):
+        out = []
+        for c in r['clozes']:
+            e = {'item_id': r['item_id'], 'hash': r.get('hash'), 'blanks': c['blanks']}
+            if c.get('note') or r.get('note'):
+                e['note'] = c.get('note') or r.get('note')
+            if 'is_precedent' in c:
+                e['is_precedent'] = c['is_precedent']
+            elif 'is_precedent' in r:
+                e['is_precedent'] = r['is_precedent']
+            out.append(e)
+        return out
+    return [r]
+
 def build():
     its = items()
-    src = [json.loads(l) for l in SRC.read_text('utf-8').splitlines() if l.strip()]
+    raw = load_sources()
+    src = []
+    for r in raw:
+        src.extend(expand_entries(r))
     errors, warns, stale, out, skipped = [], [], [], [], []
-    seen = set()
+    seen_items, seen_qid = set(), set()
+    seq = {}  # item_id -> next cloze index
     multi_occ, deadline, multi_blank = [], [], []
     for r in src:
         iid = r['item_id']
-        if iid in seen: errors.append(f'{iid}: 중복 항목'); continue
-        seen.add(iid)
+        seen_items.add(iid)
         it = its.get(iid)
         if not it: errors.append(f'{iid}: questions.json 에 없는 정지문'); continue
         if r.get('hash') != it['hash']:
@@ -98,30 +129,48 @@ def build():
             answers.append({'canonical': a, 'accept': acc, 'len': len(re.sub(r'\s+', '', a))})
         if len(answers) != len(r['blanks']): continue
         spans.sort()
+        overlap = False
         for (s1, e1, _), (s2, e2, _) in zip(spans, spans[1:]):
-            if s2 < e1: errors.append(f'{iid}: 빈칸이 서로 겹침'); break
-        else:
-            tpl, pos = [], 0
-            for s, e, bi in spans:
-                tpl.append(text[pos:s].replace('{', '｛')); tpl.append('{{%d}}' % bi); pos = e
-            tpl.append(text[pos:])
-            template = ''.join(tpl)
-            visible = norm(re.sub(r'\{\{\d+\}\}', '', template))
-            for a in answers:
-                for x in a['accept']:
-                    if x in visible: warns.append(f'{iid}: 빈칸을 뺀 문장에 답 "{x}" 이(가) 여전히 보임 (정답 노출 가능)')
-            if len(answers) > 1: multi_blank.append(f'{iid}: ' + ' / '.join(a['canonical'] for a in answers))
-            out.append({'id': f'{iid}-c1', 'item_id': iid, 'text': template, 'answers': answers,
-                        **({'note': r['note']} if r.get('note') else {}),
-                        'hash': hashlib.sha1(template.encode()).hexdigest()[:8]})
-    missing = [i for i in its if i not in seen]
-    data = {'schemaVersion': 1, 'source': 'data/cloze_source.jsonl', 'count': len(out), 'items': out}
+            if s2 < e1: errors.append(f'{iid}: 빈칸이 서로 겹침'); overlap = True; break
+        if overlap: continue
+        tpl, pos = [], 0
+        for s, e, bi in spans:
+            tpl.append(text[pos:s].replace('{', '｛')); tpl.append('{{%d}}' % bi); pos = e
+        tpl.append(text[pos:])
+        template = ''.join(tpl)
+        visible = norm(re.sub(r'\{\{\d+\}\}', '', template))
+        qn = seq.get(iid, 0) + 1
+        seq[iid] = qn
+        qid = f'{iid}-c{qn}'
+        if qid in seen_qid:
+            errors.append(f'{qid}: 중복 id'); continue
+        seen_qid.add(qid)
+        for a in answers:
+            for x in a['accept']:
+                if x in visible: warns.append(f'{qid}: 빈칸을 뺀 문장에 답 "{x}" 이(가) 여전히 보임 (정답 노출 가능)')
+        if len(answers) > 1: multi_blank.append(f'{qid}: ' + ' / '.join(a['canonical'] for a in answers))
+        is_prec = r['is_precedent'] if 'is_precedent' in r else bool(it.get('is_precedent'))
+        rec = {'id': qid, 'item_id': iid, 'text': template, 'answers': answers,
+               'is_precedent': is_prec,
+               'hash': hashlib.sha1(template.encode()).hexdigest()[:8]}
+        if r.get('note'): rec['note'] = r['note']
+        out.append(rec)
+    mid_ids = [i for i in its if i.startswith('civpro1-mid-')]
+    fin_ids = [i for i in its if i.startswith('civpro1-final-')]
+    missing_mid = [i for i in mid_ids if i not in seen_items]
+    missing_final = [i for i in fin_ids if i not in seen_items]
+    missing = missing_mid  # 중간은 전항 커버가 원칙, 기말은 OX-only 허용
+    sources = []
+    if SRC.exists(): sources.append('data/cloze_source.jsonl')
+    if SRC_FINAL.exists(): sources.append('data/cloze_source_final.jsonl')
+    data = {'schemaVersion': 2, 'source': sources, 'count': len(out), 'items': out}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', 'utf-8')
+
     L = [f'단답형 빌드 리포트', f'정지문 {len(its)} · 소스 {len(src)} · 출제 가능 {len(out)} · 건너뜀 {len(skipped)} · stale {len(stale)} · 소스 없음 {len(missing)}',
          f'빈칸 2개 문항 {len(multi_blank)} · 기한·기간 숫자 답 {len(deadline)} · 같은 답이 여러 번 나와 모두 빈칸 {len(multi_occ)}', '']
     def sec(title, xs):
         L.append(f'## {title} ({len(xs)})'); L.extend('  ' + x for x in xs); L.append('')
-    sec('오류', errors); sec('경고', warns); sec('stale (정지문 변경)', stale); sec('소스 없음', missing)
+    sec('오류', errors); sec('경고', warns); sec('stale (정지문 변경)', stale); sec('중간 소스 없음', missing_mid); sec('기말 소스 없음(OX만 출제)', missing_final)
     reasons = {}
     for _, why in skipped: reasons[why] = reasons.get(why, 0) + 1
     sec('건너뜀 사유별', [f'{n}건 — {w}' for w, n in sorted(reasons.items(), key=lambda x: -x[1])])
@@ -133,6 +182,7 @@ def build():
     print('\n'.join(L[:3]))
     for x in errors + warns + stale: print('!', x)
     return 1 if errors or stale else 0
+
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--import-tsv':

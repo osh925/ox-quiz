@@ -62,6 +62,9 @@ button, select, input { font: inherit; color: inherit; }
 .logo .o { color: var(--o); } .logo .x { color: var(--x); }
 .form { display: grid; gap: 16px; margin-top: 8px; }
 .field { display: grid; gap: 6px; font-weight: 600; }
+.check-field { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; }
+.check-field input[type=checkbox] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+#notes-range-field { margin: 8px 0 12px; }
 .field select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 400; font-size: 1rem; }
 .field input[type=range] { width: 100%; accent-color: var(--primary); height: 32px; }
 .range-ticks { display: flex; justify-content: space-between; font-weight: 400; }
