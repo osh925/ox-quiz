@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from strip_attribution import apply_to_item  # noqa: E402
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 SCHEMA_VERSION = 1
 
@@ -342,6 +343,9 @@ def build_subject(cfg: dict, report: list[str], warnings: list[str]) -> dict:
             "is_precedent": overrides.get(iid, is_precedent_text(it["text"])),
             "wrongs": ws,
         })
+    for it in items:
+        apply_to_item(it)  # 판례 아닌 지문의 '～에 따르면' 근거 도입부 제거. id 유지, hash 재계산.
+
     zero = [it["no"] for it in items if not it["wrongs"]]
     multi = sum(1 for it in items if len(it["wrongs"]) >= 2)
     nwrong_used = sum(len(it["wrongs"]) for it in items)
