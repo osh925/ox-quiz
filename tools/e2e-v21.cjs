@@ -389,6 +389,63 @@ async function setSize(page, n) {
       await page.close();
     }
 
+    // ---------- 비법인사단 동의어 ----------
+    {
+      const page = await newPage(browser);
+      await page.goto(URL, { waitUntil: 'networkidle0' });
+      await page.waitForSelector('#screen-auth.active, #screen-start.active', { timeout: 20000 });
+      if (await ev(page, () => !!document.querySelector('#screen-auth.active'))) {
+        await page.click('#tab-login');
+        await typeInto(page, '#login-username', U.nick);
+        await typeInto(page, '#login-pin', U.pin);
+        await page.click('#login-form button[type=submit]');
+        await page.waitForSelector('#screen-start.active', { timeout: 20000 });
+      }
+      await setTypes(page, 'cloze');
+      await ev(page, () => {
+        const r = document.querySelector('input[name=examRange][value="final"]');
+        if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      await setSize(page, 10);
+      await page.click('#start-form button[type=submit]');
+      await page.waitForSelector('#screen-quiz.active', { timeout: 10000 });
+      await waitQ(page);
+      await ev(page, () => {
+        const st = window.__oxquiz.state;
+        const item = st.itemsById.get('civpro1-final-0762');
+        const c = (item.clozes || []).find((x) => x.id === 'civpro1-final-0762-c1');
+        window.__oxquiz.showQuestionForTest({
+          type: 'cloze', itemId: item.id, statementId: c.id, clozeId: c.id, no: String(item.no), kind: 'cloze',
+          text: c.text, answers: c.answers, original: item.answer, section: item.section, isPrecedent: true,
+        });
+      });
+      await waitQ(page);
+      await page.type('#cloze-inputs input', '권리능력 없는 사단');
+      await page.click('#cloze-form button[type=submit]');
+      await page.waitForSelector('#feedback:not([hidden])');
+      const syn1 = await ev(page, () => window.__oxquiz.state.pending?.res.correct);
+      check('동의어: "권리능력 없는 사단"은 "법인 아닌 사단" 빈칸의 정답', syn1 === true, syn1);
+      await ev(page, () => window.__oxquiz.showQuestionForTest(window.__oxquiz.state.question));
+      await waitQ(page);
+      const s2 = await page.$('#cloze-inputs input');
+      await s2.click({ clickCount: 3 });
+      await s2.type('비법인사단');
+      await page.click('#cloze-form button[type=submit]');
+      await page.waitForSelector('#feedback:not([hidden])');
+      const syn2 = await ev(page, () => window.__oxquiz.state.pending?.res.correct);
+      check('동의어: "비법인사단"도 정답', syn2 === true, syn2);
+      await ev(page, () => window.__oxquiz.showQuestionForTest(window.__oxquiz.state.question));
+      await waitQ(page);
+      const s3 = await page.$('#cloze-inputs input');
+      await s3.click({ clickCount: 3 });
+      await s3.type('사단');
+      await page.click('#cloze-form button[type=submit]');
+      await page.waitForSelector('#feedback:not([hidden])');
+      const syn3 = await ev(page, () => window.__oxquiz.state.pending?.res.correct);
+      check('동의어: "사단"만 쓰면 오답', syn3 === false, syn3);
+      await page.close();
+    }
+
   } finally {
     await browser.close();
   }
