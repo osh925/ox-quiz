@@ -4,7 +4,7 @@
   "data/cloze_source.jsonl",
   "data/cloze_source_final.jsonl"
  ],
- "count": 1291,
+ "count": 1389,
  "items": [
   {
    "id": "civpro1-mid-0001-c1",
@@ -11300,8 +11300,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11730,8 +11730,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11748,8 +11748,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11766,8 +11766,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11784,8 +11784,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11818,8 +11818,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11900,8 +11900,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -11934,8 +11934,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12119,8 +12119,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12201,8 +12201,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12283,8 +12283,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12366,8 +12366,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12498,8 +12498,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12548,8 +12548,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12566,8 +12566,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12672,8 +12672,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -12865,8 +12865,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -14841,8 +14841,8 @@
      "canonical": "비법인사단",
      "accept": [
       "비법인사단",
-      "법인아닌사단",
-      "권리능력없는사단"
+      "권리능력없는사단",
+      "법인아닌사단"
      ],
      "len": 5
     }
@@ -21536,6 +21536,2053 @@
    ],
    "is_precedent": true,
    "hash": "09a76d3a"
+  },
+  {
+   "id": "civpro1-final-1659-c1",
+   "item_id": "civpro1-final-1659",
+   "text": "{{0}}란 소송절차에서 사실인정을 위해 필요한 자료, 즉 소송자료의 수집 및 제출을 당사자의 권능 및 책임으로 하는 원칙을 말한다.",
+   "answers": [
+    {
+     "canonical": "변론주의",
+     "accept": [
+      "변론주의"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "b855dfe7"
+  },
+  {
+   "id": "civpro1-final-1660-c1",
+   "item_id": "civpro1-final-1660",
+   "text": "변론주의에서 사실인정을 위해 필요한 소송자료는 {{0}}와 {{1}}로 이루어진다.",
+   "answers": [
+    {
+     "canonical": "사실자료",
+     "accept": [
+      "사실자료"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "증거자료",
+     "accept": [
+      "증거자료"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "0da5ca55"
+  },
+  {
+   "id": "civpro1-final-1664-c1",
+   "item_id": "civpro1-final-1664",
+   "text": "변론주의에 따라 사실주장 및 증거신청이 당사자의 책임에 속하므로, 당사자는 자신에게 유리한 사실을 주장하지 않은 경우({{0}}) 불리한 판결이 선고되는 불이익을 받아야 한다.",
+   "answers": [
+    {
+     "canonical": "주장책임",
+     "accept": [
+      "주장책임"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "26abaab2"
+  },
+  {
+   "id": "civpro1-final-1665-c1",
+   "item_id": "civpro1-final-1665",
+   "text": "변론주의에 따라 사실주장 및 증거신청이 당사자의 책임에 속하므로, 당사자는 자신에게 유리한 사실을 증명하지 못한 경우({{0}}) 불리한 판결이 선고되는 불이익을 받아야 한다.",
+   "answers": [
+    {
+     "canonical": "증명책임",
+     "accept": [
+      "증명책임"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "60551465"
+  },
+  {
+   "id": "civpro1-final-1667-c1",
+   "item_id": "civpro1-final-1667",
+   "text": "판례의 태도에 따르면 당사자가 부담하는 주장책임의 정도는 {{0}}을 변론에 {{1}}하는 것으로 족하다(대법원 2000다48265).",
+   "answers": [
+    {
+     "canonical": "요건사실",
+     "accept": [
+      "요건사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "현출",
+     "accept": [
+      "현출"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "0a8da1b1"
+  },
+  {
+   "id": "civpro1-final-1668-c1",
+   "item_id": "civpro1-final-1668",
+   "text": "판례의 태도에 따르면 당사자는 요건사실의 존재로 인하여 어떠한 {{0}}가 발생하는지에 대해서까지 주장하여야만 하는 것은 아니다(대법원 2000다48265).",
+   "answers": [
+    {
+     "canonical": "법률효과",
+     "accept": [
+      "법률효과"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "1325f92a"
+  },
+  {
+   "id": "civpro1-final-1669-c1",
+   "item_id": "civpro1-final-1669",
+   "text": "{{0}}이란 상대방이 주장한 법률상의 진술 또는 의견을 인정하는 진술을 말한다.",
+   "answers": [
+    {
+     "canonical": "권리자백",
+     "accept": [
+      "권리자백"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "f1b7e02b"
+  },
+  {
+   "id": "civpro1-final-1671-c1",
+   "item_id": "civpro1-final-1671",
+   "text": "판례의 태도에 따르면 {{0}}의 순서에 관한 진술은 {{1}}에 해당하여 법원을 구속하지 않는다(대법원 98다6763).",
+   "answers": [
+    {
+     "canonical": "변제충당",
+     "accept": [
+      "변제충당"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "권리자백",
+     "accept": [
+      "권리자백"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "8a2dcce1"
+  },
+  {
+   "id": "civpro1-final-1672-c1",
+   "item_id": "civpro1-final-1672",
+   "text": "판례의 태도에 따르면 {{0}} 여부에 관한 진술은 {{1}}에 해당하여 법원을 구속하지 않는다(대법원 90다7104).",
+   "answers": [
+    {
+     "canonical": "이행불능",
+     "accept": [
+      "이행불능"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "권리자백",
+     "accept": [
+      "권리자백"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "0103f973"
+  },
+  {
+   "id": "civpro1-final-1673-c1",
+   "item_id": "civpro1-final-1673",
+   "text": "판례의 태도에 따르면 {{0}} 여부에 관한 진술은 {{1}}에 해당하여 법원을 구속하지 않는다(대법원 80다851).",
+   "answers": [
+    {
+     "canonical": "계약 해제",
+     "accept": [
+      "계약해제"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "권리자백",
+     "accept": [
+      "권리자백"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "0085373b"
+  },
+  {
+   "id": "civpro1-final-1674-c1",
+   "item_id": "civpro1-final-1674",
+   "text": "판례의 태도에 따르면 {{0}}의 전제가 되는 {{1}}나 법률효과를 인정하는 진술은 법원을 기속하지 않는다(대법원 80다851).",
+   "answers": [
+    {
+     "canonical": "소송물",
+     "accept": [
+      "소송물"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "권리관계",
+     "accept": [
+      "권리관계"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "8c9c06af"
+  },
+  {
+   "id": "civpro1-final-1675-c1",
+   "item_id": "civpro1-final-1675",
+   "text": "판례의 태도에 따르면 사실에 대한 {{0}}이나 평가 또는 적용할 법률이나 법적 효과는 {{1}}이 되지 않는다(대법원 2013다81514).",
+   "answers": [
+    {
+     "canonical": "법적 판단",
+     "accept": [
+      "법적판단"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "자백의 대상",
+     "accept": [
+      "자백의대상"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "24bba4d0"
+  },
+  {
+   "id": "civpro1-final-1676-c1",
+   "item_id": "civpro1-final-1676",
+   "text": "판례의 태도에 따르면 {{0}}를 사용하여 표현한 당사자의 진술이 동시에 구체적인 사실관계의 표현으로서 {{1}}을 포함하는 것인 경우에는 그 범위 내에서 자백이 성립한다(대법원 84다122, 87다카749).",
+   "answers": [
+    {
+     "canonical": "법률용어",
+     "accept": [
+      "법률용어"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "사실상의 진술",
+     "accept": [
+      "사실상의진술"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "8bb968f4"
+  },
+  {
+   "id": "civpro1-final-1677-c1",
+   "item_id": "civpro1-final-1677",
+   "text": "판례의 태도에 따르면 {{0}}, {{1}}, {{2}}의 성립을 인정하는 진술이 구체적인 사실관계의 표현으로서 사실상의 진술을 포함하는 것인 경우에는 그 범위 내에서 자백이 성립한다(대법원 87다카749).",
+   "answers": [
+    {
+     "canonical": "매매",
+     "accept": [
+      "매매"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "임대차",
+     "accept": [
+      "임대차"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "소비대차",
+     "accept": [
+      "소비대차"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "27c87be2"
+  },
+  {
+   "id": "civpro1-final-1678-c1",
+   "item_id": "civpro1-final-1678",
+   "text": "판례의 태도에 따르면 {{0}}을 인정하는 진술이 구체적인 사실관계의 표현으로서 사실상의 진술을 포함하는 것인 경우에는 그 범위 내에서 자백이 성립한다(대법원 87다카749).",
+   "answers": [
+    {
+     "canonical": "소유권",
+     "accept": [
+      "소유권"
+     ],
+     "len": 3
+    }
+   ],
+   "is_precedent": true,
+   "hash": "f72075fc"
+  },
+  {
+   "id": "civpro1-final-1679-c1",
+   "item_id": "civpro1-final-1679",
+   "text": "판례의 태도에 따르면 {{0}}가 적용되는 {{1}}에서 사실 발견을 위한 자료 수집의 책임과 권한은 법원에 있으므로, 법원은 당사자들이 제출한 자료 외에 직권으로 수집한 자료를 근거로 하여서도 사실을 인정할 수 있다(대법원 2022. 4. 14.자 2016마5394, 5395, 5396 결정).",
+   "answers": [
+    {
+     "canonical": "직권탐지주의",
+     "accept": [
+      "직권탐지주의"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "비송사건절차",
+     "accept": [
+      "비송사건절차"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "cb27b98d"
+  },
+  {
+   "id": "civpro1-final-1680-c1",
+   "item_id": "civpro1-final-1680",
+   "text": "판례의 태도에 따르면 {{0}}가 적용되는 비송사건절차에서 법원이 당사자들에게 {{1}}의 기회를 부여하지 않았다는 사정만으로 법원의 사실 탐지나 그에 기초한 사실인정이 위법하게 되는 것은 아니다(대법원 2022. 4. 14.자 2016마5394, 5395, 5396 결정).",
+   "answers": [
+    {
+     "canonical": "직권탐지주의",
+     "accept": [
+      "직권탐지주의"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "의견 진술",
+     "accept": [
+      "의견진술"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "2cea60ea"
+  },
+  {
+   "id": "civpro1-final-1681-c1",
+   "item_id": "civpro1-final-1681",
+   "text": "가사소송절차, 비송절차 등 {{0}}가 적용되는 영역에서는 소송자료의 수집에 관한 권능 및 책임이 법원에게 인정된다.",
+   "answers": [
+    {
+     "canonical": "직권탐지주의",
+     "accept": [
+      "직권탐지주의"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": false,
+   "hash": "8af5a883"
+  },
+  {
+   "id": "civpro1-final-1683-c1",
+   "item_id": "civpro1-final-1683",
+   "text": "판례의 태도에 따르면 소송법상 {{0}} 문제는 소송요건에 관한 것으로서 법원의 {{1}}에 속한다(대법원 80다1857).",
+   "answers": [
+    {
+     "canonical": "당사자적격",
+     "accept": [
+      "당사자적격"
+     ],
+     "len": 5
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "57046b6f"
+  },
+  {
+   "id": "civpro1-final-1684-c1",
+   "item_id": "civpro1-final-1684",
+   "text": "판례의 태도에 따르면 {{0}}은 {{1}}의 대상이 될 수 없다(대법원 80다1857).",
+   "answers": [
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "86aab72d"
+  },
+  {
+   "id": "civpro1-final-1685-c1",
+   "item_id": "civpro1-final-1685",
+   "text": "판례의 태도에 따르면 직권조사사항에 대하여는 당사자의 {{0}}은 면제되고 {{1}}만 인정된다(대법원 80다1857).",
+   "answers": [
+    {
+     "canonical": "주장책임",
+     "accept": [
+      "주장책임"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "증명책임",
+     "accept": [
+      "증명책임"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "6df37512"
+  },
+  {
+   "id": "civpro1-final-1686-c1",
+   "item_id": "civpro1-final-1686",
+   "text": "판례의 태도에 따르면 당사자가 주장하지 않은 {{0}}을 변론에 현출되지 아니한 증거를 기초로 인정하는 것은, 당사자에게 변명, 반론 내지 반증의 기회를 주지 않는다는 점에서 {{1}}의 위법이 있다(대법원 81누270).",
+   "answers": [
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "심리불비",
+     "accept": [
+      "심리불비"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "9d3a6d7b"
+  },
+  {
+   "id": "civpro1-final-1688-c1",
+   "item_id": "civpro1-final-1688",
+   "text": "판례의 태도에 따르면 {{0}}에 관한 사항은 {{1}}에 해당한다(대법원 2010다99040).",
+   "answers": [
+    {
+     "canonical": "당사자의 확정",
+     "accept": [
+      "당사자의확정",
+      "당사자확정"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "eb6a418d"
+  },
+  {
+   "id": "civpro1-final-1689-c1",
+   "item_id": "civpro1-final-1689",
+   "text": "판례의 태도에 따르면 전소 {{0}}의 유무에 관한 사항은 {{1}}에 해당한다(대법원 2010다50113).",
+   "answers": [
+    {
+     "canonical": "확정판결",
+     "accept": [
+      "확정판결"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "62d68400"
+  },
+  {
+   "id": "civpro1-final-1690-c1",
+   "item_id": "civpro1-final-1690",
+   "text": "판례의 태도에 따르면 취소권의 {{0}} 도과 여부에 관한 사항은 {{1}}에 해당한다(대법원 96다25371).",
+   "answers": [
+    {
+     "canonical": "제척기간",
+     "accept": [
+      "제척기간"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "a7c68967"
+  },
+  {
+   "id": "civpro1-final-1691-c1",
+   "item_id": "civpro1-final-1691",
+   "text": "판례의 태도에 따르면 {{0}}에 관한 사항은 {{1}}에 해당한다(대법원 96다30113).",
+   "answers": [
+    {
+     "canonical": "과실상계",
+     "accept": [
+      "과실상계"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "5cb75a82"
+  },
+  {
+   "id": "civpro1-final-1692-c1",
+   "item_id": "civpro1-final-1692",
+   "text": "판례의 태도에 따르면 {{0}}에 관한 사항은 {{1}}에 해당한다(대법원 2000다37296).",
+   "answers": [
+    {
+     "canonical": "손익상계",
+     "accept": [
+      "손익상계"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "8bbcbbcf"
+  },
+  {
+   "id": "civpro1-final-1693-c1",
+   "item_id": "civpro1-final-1693",
+   "text": "판례의 태도에 따르면 {{0}}의 적용에 관한 사항은 {{1}}에 해당한다(대법원 97다37821).",
+   "answers": [
+    {
+     "canonical": "신의칙",
+     "accept": [
+      "신의칙"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "직권조사사항",
+     "accept": [
+      "직권조사사항",
+      "직권조사"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "f5272dd8"
+  },
+  {
+   "id": "civpro1-final-1694-c1",
+   "item_id": "civpro1-final-1694",
+   "text": "판례의 태도에 따르면 판결의 기초가 되는 권리의 발생, 소멸 등 법률효과의 판단에 직접 필요한 {{0}}은 당사자가 주장하는 사실관계를 그 토대로 삼아야 한다(대법원 71다278).",
+   "answers": [
+    {
+     "canonical": "요건사실",
+     "accept": [
+      "요건사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "164ebc39"
+  },
+  {
+   "id": "civpro1-final-1695-c1",
+   "item_id": "civpro1-final-1695",
+   "text": "판례의 태도에 따르면 판결의 기초가 되는 권리의 발생, 소멸 등 법률효과 판단에 직접 필요한 요건사실의 기본사실의 {{0}} {{1}} 등에 관해서는 당사자의 주장 유무 여하에 불구하고 법원이 증거에 의하여 자유로이 사실을 인정할 수 있다(대법원 71다278).",
+   "answers": [
+    {
+     "canonical": "경위",
+     "accept": [
+      "경위"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "내력",
+     "accept": [
+      "내력"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "b60dab80"
+  },
+  {
+   "id": "civpro1-final-1696-c1",
+   "item_id": "civpro1-final-1696",
+   "text": "판례의 태도에 따르면 변론주의는 {{0}}에 대하여만 적용되고, 그 경위, 내력 등 {{1}}에 대하여는 적용이 없다(대법원 93다28379).",
+   "answers": [
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "간접사실",
+     "accept": [
+      "간접사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "685a8f2d"
+  },
+  {
+   "id": "civpro1-final-1697-c1",
+   "item_id": "civpro1-final-1697",
+   "text": "변론주의는 {{0}}(=요건사실)에 대하여만 적용되고, {{1}}·{{2}}에 대하여는 적용되지 않는다.",
+   "answers": [
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "간접사실",
+     "accept": [
+      "간접사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "보조사실",
+     "accept": [
+      "보조사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "4a0df7d5"
+  },
+  {
+   "id": "civpro1-final-1698-c1",
+   "item_id": "civpro1-final-1698",
+   "text": "판례의 태도에 따르면 법원은 {{0}}·{{1}}에 관한 당사자의 주장이 없더라도 이를 인정할 수 있다(대법원 93다28379).",
+   "answers": [
+    {
+     "canonical": "간접사실",
+     "accept": [
+      "간접사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "보조사실",
+     "accept": [
+      "보조사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "15c8163e"
+  },
+  {
+   "id": "civpro1-final-1699-c1",
+   "item_id": "civpro1-final-1699",
+   "text": "판례의 태도에 따르면 {{0}}·{{1}}에 관하여 당사자 간에 {{2}}이 성립하여도 법원이나 당사자는 구속되지 않는다(대법원 92다21135).",
+   "answers": [
+    {
+     "canonical": "간접사실",
+     "accept": [
+      "간접사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "보조사실",
+     "accept": [
+      "보조사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "47f5f8c6"
+  },
+  {
+   "id": "civpro1-final-1700-c1",
+   "item_id": "civpro1-final-1700",
+   "text": "문서 및 인영의 {{0}}은 {{1}}이지만, 예외적으로 {{2}}에 준하여 취급한다.",
+   "answers": [
+    {
+     "canonical": "진정성립",
+     "accept": [
+      "진정성립"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "보조사실",
+     "accept": [
+      "보조사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "7ef4363e"
+  },
+  {
+   "id": "civpro1-final-1701-c1",
+   "item_id": "civpro1-final-1701",
+   "text": "{{0}}이란 법률효과를 발생시키는 실체법상의 구성요건 해당사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "7970c903"
+  },
+  {
+   "id": "civpro1-final-1705-c1",
+   "item_id": "civpro1-final-1705",
+   "text": "판례의 태도에 따르면 {{0}}의 {{1}}은 {{2}}에 해당한다(대법원 94다35886).",
+   "answers": [
+    {
+     "canonical": "소멸시효",
+     "accept": [
+      "소멸시효"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "기산점",
+     "accept": [
+      "기산점"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "4aff8076"
+  },
+  {
+   "id": "civpro1-final-1706-c1",
+   "item_id": "civpro1-final-1706",
+   "text": "판례의 태도에 따르면 {{0}}의 순서에 관한 사실은 {{1}}에 해당한다(대법원 2024다258921).",
+   "answers": [
+    {
+     "canonical": "변제충당",
+     "accept": [
+      "변제충당"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "d8467b7a"
+  },
+  {
+   "id": "civpro1-final-1707-c1",
+   "item_id": "civpro1-final-1707",
+   "text": "판례의 태도에 따르면 {{0}}에 관한 주장은 {{1}}이나 적용에 관한 의견으로서 법원이 구속되지 않는다(대법원 2016다258124).",
+   "answers": [
+    {
+     "canonical": "소멸시효기간",
+     "accept": [
+      "소멸시효기간"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "법률해석",
+     "accept": [
+      "법률해석"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "8af1b2d8"
+  },
+  {
+   "id": "civpro1-final-1708-c1",
+   "item_id": "civpro1-final-1708",
+   "text": "{{0}}이란 주요사실을 간접적으로 추인하게 하는 사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "간접사실",
+     "accept": [
+      "간접사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "ce20c3e4"
+  },
+  {
+   "id": "civpro1-final-1712-c1",
+   "item_id": "civpro1-final-1712",
+   "text": "판례의 태도에 따르면 {{0}}의 {{1}}은 {{2}}에 해당한다(대법원 94다37868).",
+   "answers": [
+    {
+     "canonical": "취득시효",
+     "accept": [
+      "취득시효"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "기산점",
+     "accept": [
+      "기산점"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "간접사실",
+     "accept": [
+      "간접사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "75ce0062"
+  },
+  {
+   "id": "civpro1-final-1713-c1",
+   "item_id": "civpro1-final-1713",
+   "text": "{{0}}이란 증거의 증거능력이나 증명력에 관한 사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "보조사실",
+     "accept": [
+      "보조사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "dbb0ab45"
+  },
+  {
+   "id": "civpro1-final-1723-c1",
+   "item_id": "civpro1-final-1723",
+   "text": "{{0}}에 따르면 당사자는 자신에게 유리한 법률효과의 요건이 되는 사실에 대해 증명책임을 부담한다.",
+   "answers": [
+    {
+     "canonical": "법률요건분류설",
+     "accept": [
+      "법률요건분류설"
+     ],
+     "len": 7
+    }
+   ],
+   "is_precedent": false,
+   "hash": "389bdcdd"
+  },
+  {
+   "id": "civpro1-final-1726-c1",
+   "item_id": "civpro1-final-1726",
+   "text": "{{0}}(권리발생사실)이란 권리의 근거가 되는 권리근거규정의 요건사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "권리근거사실",
+     "accept": [
+      "권리근거사실"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": false,
+   "hash": "dc8d645a"
+  },
+  {
+   "id": "civpro1-final-1729-c1",
+   "item_id": "civpro1-final-1729",
+   "text": "{{0}}이란 권리의 발생을 방해하는 권리장애규정의 요건사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "권리장애사실",
+     "accept": [
+      "권리장애사실"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": false,
+   "hash": "18530eb0"
+  },
+  {
+   "id": "civpro1-final-1736-c1",
+   "item_id": "civpro1-final-1736",
+   "text": "{{0}}이란 발생한 권리를 소멸하게 하는 권리소멸규정의 요건사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "권리소멸사실",
+     "accept": [
+      "권리소멸사실"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": false,
+   "hash": "77830a17"
+  },
+  {
+   "id": "civpro1-final-1747-c1",
+   "item_id": "civpro1-final-1747",
+   "text": "{{0}}이란 발생한 권리의 행사를 일시적으로 저지하게 하는 권리저지규정의 요건사실을 말한다.",
+   "answers": [
+    {
+     "canonical": "권리저지사실",
+     "accept": [
+      "권리저지사실"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": false,
+   "hash": "962c32d0"
+  },
+  {
+   "id": "civpro1-final-1752-c1",
+   "item_id": "civpro1-final-1752",
+   "text": "판례의 태도에 따르면 민사소송절차에서 {{0}} 원칙은 권리의 발생·변경·소멸이라는 법률효과 판단의 요건이 되는 {{1}}에 관한 주장·증명에 적용된다(대법원 2016다258124).",
+   "answers": [
+    {
+     "canonical": "변론주의",
+     "accept": [
+      "변론주의"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "f9fffe9d"
+  },
+  {
+   "id": "civpro1-final-1753-c1",
+   "item_id": "civpro1-final-1753",
+   "text": "판례의 태도에 따르면 권리를 소멸시키는 {{0}} 항변은 {{1}} 원칙에 따라 당사자의 주장이 있어야만 법원의 판단대상이 된다(대법원 2016다258124).",
+   "answers": [
+    {
+     "canonical": "소멸시효",
+     "accept": [
+      "소멸시효"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "변론주의",
+     "accept": [
+      "변론주의"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "a208320b"
+  },
+  {
+   "id": "civpro1-final-1755-c1",
+   "item_id": "civpro1-final-1755",
+   "text": "판례의 태도에 따르면 {{0}} 항변도 동시이행의 항변 등에 준하여 취급하여, 당사자의 적극적인 {{1}}이 있어야 {{0}} 완성 여부를 판단할 수 있다고 본다(대법원 2016다258124).",
+   "answers": [
+    {
+     "canonical": "소멸시효",
+     "accept": [
+      "소멸시효"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "원용",
+     "accept": [
+      "원용"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "81a0a668"
+  },
+  {
+   "id": "civpro1-final-1756-c1",
+   "item_id": "civpro1-final-1756",
+   "text": "판례의 태도에 따르면 {{0}}에 의한 계약체결의 사실은 법률효과를 발생시키는 실체법상의 {{1}} 해당사실에 속하므로, 법원은 변론에서 당사자의 주장이 없으면 그 사실을 인정할 수 없다(대법원 89다카15359).",
+   "answers": [
+    {
+     "canonical": "대리인",
+     "accept": [
+      "대리인"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "구성요건",
+     "accept": [
+      "구성요건"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "e5fc880d"
+  },
+  {
+   "id": "civpro1-final-1757-c1",
+   "item_id": "civpro1-final-1757",
+   "text": "판례의 태도에 따르면 대리인에 의한 계약체결의 주장은 반드시 {{0}}인 것이어야 하는 것은 아니다(대법원 89다카15359).",
+   "answers": [
+    {
+     "canonical": "명시적",
+     "accept": [
+      "명시적"
+     ],
+     "len": 3
+    }
+   ],
+   "is_precedent": true,
+   "hash": "05037599"
+  },
+  {
+   "id": "civpro1-final-1758-c1",
+   "item_id": "civpro1-final-1758",
+   "text": "판례의 태도에 따르면 대리인에 의한 계약체결의 주장은 반드시 {{0}}을 지는 당사자가 진술하여야 하는 것도 아니다(대법원 89다카15359).",
+   "answers": [
+    {
+     "canonical": "주장책임",
+     "accept": [
+      "주장책임"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "c4cbc37e"
+  },
+  {
+   "id": "civpro1-final-1759-c1",
+   "item_id": "civpro1-final-1759",
+   "text": "판례의 태도에 따르면 소송에서 쌍방 당사자 간에 제출된 소송자료를 통하여 심리가 됨으로써 그 주장의 존재를 인정하더라도 상대방에게 {{0}}을 줄 우려가 없는 경우에는 {{1}}의 주장은 있는 것으로 보아 이를 재판의 기초로 삼을 수도 있다(대법원 89다카15359).",
+   "answers": [
+    {
+     "canonical": "불의의 타격",
+     "accept": [
+      "불의의타격"
+     ],
+     "len": 5
+    },
+    {
+     "canonical": "대리행위",
+     "accept": [
+      "대리행위"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "6d123ff2"
+  },
+  {
+   "id": "civpro1-final-1760-c1",
+   "item_id": "civpro1-final-1760",
+   "text": "판례의 태도에 따르면 법률상의 요건사실에 해당하는 {{0}}에 대하여 당사자가 주장하지도 아니한 사실을 인정하여 판단하는 것은 {{1}}에 위배된다(대법원 2002다38361, 38378).",
+   "answers": [
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "변론주의",
+     "accept": [
+      "변론주의"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "7ea10954"
+  },
+  {
+   "id": "civpro1-final-1761-c1",
+   "item_id": "civpro1-final-1761",
+   "text": "판례의 태도에 따르면 당사자의 주요사실에 대한 주장은 직접적으로 명백히 한 경우뿐만 아니라, 당사자가 법원에 {{0}}을 제출하며 그 {{1}}를 진술함으로써 {{0}}에 기재된 사실을 주장한 경우에도 주장이 있는 것으로 보아야 한다(대법원 2002다38361, 38378).",
+   "answers": [
+    {
+     "canonical": "서증",
+     "accept": [
+      "서증"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "입증취지",
+     "accept": [
+      "입증취지"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "837c47d1"
+  },
+  {
+   "id": "civpro1-final-1762-c1",
+   "item_id": "civpro1-final-1762",
+   "text": "판례의 태도에 따르면 당사자의 주요사실에 대한 주장은 당사자의 변론을 전체적으로 관찰하여 {{0}} 주장한 것으로 볼 수 있는 경우에도 주장이 있는 것으로 보아야 한다(대법원 2002다38361, 38378).",
+   "answers": [
+    {
+     "canonical": "간접적으로",
+     "accept": [
+      "간접적으로"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "15d854b5"
+  },
+  {
+   "id": "civpro1-final-1763-c1",
+   "item_id": "civpro1-final-1763",
+   "text": "판례의 태도에 따르면 {{0}}에 따라 법원은 어느 당사자도 주장하지 않은 {{1}}이 증거조사 과정에서 밝혀진 경우에도 그 {{1}}을 인정할 수 없는 것이 원칙이다(대법원 62다678).",
+   "answers": [
+    {
+     "canonical": "주장책임",
+     "accept": [
+      "주장책임"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "요건사실",
+     "accept": [
+      "요건사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "3bcae777"
+  },
+  {
+   "id": "civpro1-final-1764-c1",
+   "item_id": "civpro1-final-1764",
+   "text": "판례의 태도에 따르면 당사자가 {{0}}의 존재를 명시적으로 주장하지 않은 경우에도 증거자료에서 드러나는 {{0}}에 관하여는 당사자의 주장을 {{1}}하기도 한다.",
+   "answers": [
+    {
+     "canonical": "요건사실",
+     "accept": [
+      "요건사실"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "의제",
+     "accept": [
+      "의제"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "6edf5743"
+  },
+  {
+   "id": "civpro1-final-1765-c1",
+   "item_id": "civpro1-final-1765",
+   "text": "판례의 태도에 따르면 소송절차에서 심리가 이루어져 그 주장의 존재를 인정하더라도 상대방에게 {{0}}을 줄 우려가 없는 때에는 해당 요건사실에 관한 주장이 있는 것으로 보고 재판의 기초로 삼을 수 있다(대법원 89다카15359, 95다27998, 2000다48265, 2008다5073).",
+   "answers": [
+    {
+     "canonical": "불의의 타격",
+     "accept": [
+      "불의의타격"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "f1bbe5bc"
+  },
+  {
+   "id": "civpro1-final-1766-c1",
+   "item_id": "civpro1-final-1766",
+   "text": "판례의 태도에 따르면 당사자가 법원에 {{0}}을 제출하여 그 {{1}}를 진술함으로써 {{0}}에 기재된 사실을 주장하거나 그 밖에 당사자의 변론을 전체적으로 관찰하여 {{2}} 주장한 것으로 볼 수 있는 경우에는 주요사실의 주장이 있는 것으로 본다(대법원 2002다38361, 2005다21531).",
+   "answers": [
+    {
+     "canonical": "서증",
+     "accept": [
+      "서증"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "입증취지",
+     "accept": [
+      "입증취지"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "간접적으로",
+     "accept": [
+      "간접적으로"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "5b408865"
+  },
+  {
+   "id": "civpro1-final-1772-c1",
+   "item_id": "civpro1-final-1772",
+   "text": "{{0}}이란 변론기일 또는 변론준비기일에서 당사자가 하는 상대방의 주장과 일치하는 자기에게 불리한 사실의 진술을 말한다.",
+   "answers": [
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": false,
+   "hash": "d99d0d16"
+  },
+  {
+   "id": "civpro1-final-1775-c1",
+   "item_id": "civpro1-final-1775",
+   "text": "판례의 태도에 따르면 {{0}}에서의 불리한 진술 내지 불리한 진술을 기재한 서면의 교부로 {{1}}이 성립하는 것은 아니다(대법원 97다56655).",
+   "answers": [
+    {
+     "canonical": "소송 외",
+     "accept": [
+      "소송외"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "699872e9"
+  },
+  {
+   "id": "civpro1-final-1776-c1",
+   "item_id": "civpro1-final-1776",
+   "text": "판례의 태도에 따르면 자백이 기재된 답변서, 준비서면이 진술 또는 {{0}}되면 {{1}}이 성립한다(대법원 2014다229870).",
+   "answers": [
+    {
+     "canonical": "진술간주",
+     "accept": [
+      "진술간주"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "재판상 자백",
+     "accept": [
+      "재판상자백"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "b8dbb4bc"
+  },
+  {
+   "id": "civpro1-final-1777-c1",
+   "item_id": "civpro1-final-1777",
+   "text": "판례의 태도에 따르면 {{0}}에서 당사자, 법정대리인 또는 법인 등의 대표자가 상대방 주장사실과 일치하는 진술을 하여도 {{1}}가 될 뿐 자백이 성립하는 것은 아니다(대법원 64다1189, 78다879).",
+   "answers": [
+    {
+     "canonical": "당사자신문",
+     "accept": [
+      "당사자신문"
+     ],
+     "len": 5
+    },
+    {
+     "canonical": "증거자료",
+     "accept": [
+      "증거자료"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "0e270687"
+  },
+  {
+   "id": "civpro1-final-1778-c1",
+   "item_id": "civpro1-final-1778",
+   "text": "판례의 태도에 따르면 상대방의 진술에 단순히 {{0}}하거나 불분명한 진술을 하였다고 하여 자백을 인정할 수는 없다(대법원 2021다280781).",
+   "answers": [
+    {
+     "canonical": "침묵",
+     "accept": [
+      "침묵"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "ba55769c"
+  },
+  {
+   "id": "civpro1-final-1779-c1",
+   "item_id": "civpro1-final-1779",
+   "text": "판례의 태도에 따르면 자백의 대상은 법률 적용의 전제가 되는 {{0}}에 한정된다(대법원 2013다81514).",
+   "answers": [
+    {
+     "canonical": "주요사실",
+     "accept": [
+      "주요사실"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "6903fc4f"
+  },
+  {
+   "id": "civpro1-final-1780-c1",
+   "item_id": "civpro1-final-1780",
+   "text": "판례의 태도에 따르면 사실에 대한 {{0}}이나 평가 또는 적용할 법률이나 법적 효과는 {{1}}이 되지 아니한다(대법원 2013다81514).",
+   "answers": [
+    {
+     "canonical": "법적 판단",
+     "accept": [
+      "법적판단"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "자백의 대상",
+     "accept": [
+      "자백의대상"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "f6d02f8c"
+  },
+  {
+   "id": "civpro1-final-1781-c1",
+   "item_id": "civpro1-final-1781",
+   "text": "판례의 태도에 따르면 재판상 자백의 일종인 {{0}}은 당사자 일방이 자기에게 불리한 사실상의 진술을 자진하여 한 후 그 상대방이 이를 {{1}}함으로써 그 사실에 관하여 당사자 쌍방의 주장이 일치함을 요한다(대법원 85다카944).",
+   "answers": [
+    {
+     "canonical": "선행자백",
+     "accept": [
+      "선행자백"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "원용",
+     "accept": [
+      "원용"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "10847945"
+  },
+  {
+   "id": "civpro1-final-1782-c1",
+   "item_id": "civpro1-final-1782",
+   "text": "판례의 태도에 따르면 당사자 쌍방의 주장이 일치하기 전에는 먼저 한 당사자의 진술을 {{0}}이라 할 수 없다(대법원 85다카944).",
+   "answers": [
+    {
+     "canonical": "선행자백",
+     "accept": [
+      "선행자백"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "af717ec1"
+  },
+  {
+   "id": "civpro1-final-1783-c1",
+   "item_id": "civpro1-final-1783",
+   "text": "판례의 태도에 따르면 일단 자기에게 불리한 사실을 진술한 당사자도 그 후 상대방의 {{0}}이 있기 전에는 그 자인한 진술을 {{1}}하고 이와 모순되는 진술을 자유로이 할 수 있다(대법원 85다카944).",
+   "answers": [
+    {
+     "canonical": "원용",
+     "accept": [
+      "원용"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "철회",
+     "accept": [
+      "철회"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "f2b91ee6"
+  },
+  {
+   "id": "civpro1-final-1784-c1",
+   "item_id": "civpro1-final-1784",
+   "text": "판례의 태도에 따르면 일단 자기에게 불리한 사실을 진술한 당사자가 상대방의 {{0}}이 있기 전에 그 진술을 {{1}}하고 이와 모순되는 진술을 한 경우 앞의 자인사실은 소송자료로부터 제거된다(대법원 85다카944).",
+   "answers": [
+    {
+     "canonical": "원용",
+     "accept": [
+      "원용"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "철회",
+     "accept": [
+      "철회"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "72d8cec7"
+  },
+  {
+   "id": "civpro1-final-1785-c1",
+   "item_id": "civpro1-final-1785",
+   "text": "{{0}}이란 당사자 일방이 자기에게 불리한 진술을 한 후 상대방이 이를 원용하여 성립하는 자백을 말한다.",
+   "answers": [
+    {
+     "canonical": "선행자백",
+     "accept": [
+      "선행자백"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "f1447ef4"
+  },
+  {
+   "id": "civpro1-final-1786-c1",
+   "item_id": "civpro1-final-1786",
+   "text": "{{0}}이란 당사자 일방이 상대방의 주장에 앞서서 미리 자기에게 불이익한 사실을 진술하는 것을 말한다.",
+   "answers": [
+    {
+     "canonical": "자인진술",
+     "accept": [
+      "자인진술"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "e8d1450c"
+  },
+  {
+   "id": "civpro1-final-1787-c1",
+   "item_id": "civpro1-final-1787",
+   "text": "판례의 태도에 따르면 소송당사자 일방이 자기에게 불리한 사실상의 진술을 한 후 상대방이 이를 원용하기 전에 위 진술과 모순되는 진술을 하여 전자의 진술을 {{1}}하였다면 전자의 진술을 {{0}}이라고 볼 수 없다(대법원 85다카944).",
+   "answers": [
+    {
+     "canonical": "선행자백",
+     "accept": [
+      "선행자백"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "철회",
+     "accept": [
+      "철회"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "737942ce"
+  },
+  {
+   "id": "civpro1-final-1788-c1",
+   "item_id": "civpro1-final-1788",
+   "text": "{{0}}은 상대방이 증명책임을 지는 사실을 자기에게 불리한 사실로 보는 견해이다.",
+   "answers": [
+    {
+     "canonical": "증명책임설",
+     "accept": [
+      "증명책임설"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": false,
+   "hash": "bfb218f7"
+  },
+  {
+   "id": "civpro1-final-1789-c1",
+   "item_id": "civpro1-final-1789",
+   "text": "{{0}}은 패소로 연결될 수 있는 사실을 자기에게 불리한 사실로 보는 견해이다(대법원 92다24899).",
+   "answers": [
+    {
+     "canonical": "패소가능성설",
+     "accept": [
+      "패소가능성설"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "470e10c1"
+  },
+  {
+   "id": "civpro1-final-1793-c1",
+   "item_id": "civpro1-final-1793",
+   "text": "판례의 태도에 따르면 법원은 {{0}}이 성립한 사실과 배치되는 사실을 증거에 의하여 인정할 수 없다(대법원 2009다84288).",
+   "answers": [
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "bddf7925"
+  },
+  {
+   "id": "civpro1-final-1794-c1",
+   "item_id": "civpro1-final-1794",
+   "text": "판례의 태도에 따르면 당사자 일방의 진술에 잘못이 분명한 경우에는 비록 상대방이 이를 원용하였다고 하더라도 당사자 쌍방의 주장이 일치한다고 할 수 없어 {{0}}이 성립할 수 없다(대법원 2018다229564).",
+   "answers": [
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "b45d735c"
+  },
+  {
+   "id": "civpro1-final-1796-c1",
+   "item_id": "civpro1-final-1796",
+   "text": "판례의 태도에 따르면 상대방이 자백의 {{1}}에 {{0}}하는 경우에는 자백을 {{1}}할 수 있다(대법원 90다카20548).",
+   "answers": [
+    {
+     "canonical": "동의",
+     "accept": [
+      "동의"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "취소",
+     "accept": [
+      "취소"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "e6ca1cba"
+  },
+  {
+   "id": "civpro1-final-1797-c1",
+   "item_id": "civpro1-final-1797",
+   "text": "판례의 태도에 따르면 {{0}}을 한 당사자가 종전의 {{0}}과 배치되는 사실을 주장하고 그 상대방이 그 주장내용을 인정한 때에는 종전의 {{0}}이 {{1}}되고 새로운 {{0}}이 성립한다(대법원 90다카20548).",
+   "answers": [
+    {
+     "canonical": "자백",
+     "accept": [
+      "자백"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "취소",
+     "accept": [
+      "취소"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "9ff912bf"
+  },
+  {
+   "id": "civpro1-final-1798-c1",
+   "item_id": "civpro1-final-1798",
+   "text": "형사상 처벌을 받을 다른 사람의 행위로 말미암아 자백을 한 경우에는 {{0}}가 인정되므로, 그 자백은 효력이 없다고 보아야 한다.",
+   "answers": [
+    {
+     "canonical": "재심사유",
+     "accept": [
+      "재심사유"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "5bfc1e80"
+  },
+  {
+   "id": "civpro1-final-1800-c1",
+   "item_id": "civpro1-final-1800",
+   "text": "당사자가 진술한 것으로 보는 답변서, 그 밖의 준비서면에 청구의 {{0}} 또는 {{1}}의 의사표시가 적혀 있고 공증사무소의 인증을 받은 때에는 그 취지에 따라 청구의 {{0}} 또는 {{1}}이 성립된 것으로 본다.",
+   "answers": [
+    {
+     "canonical": "포기",
+     "accept": [
+      "포기"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "인낙",
+     "accept": [
+      "인낙"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": false,
+   "hash": "c21b3202"
+  },
+  {
+   "id": "civpro1-final-1801-c1",
+   "item_id": "civpro1-final-1801",
+   "text": "당사자가 진술한 것으로 보는 답변서, 그 밖의 준비서면에 {{0}}의 의사표시가 적혀 있고 공증사무소의 인증을 받은 경우에, 상대방 당사자가 변론기일에 출석하여 그 {{0}}의 의사표시를 받아들인 때에는 {{0}}가 성립된 것으로 본다.",
+   "answers": [
+    {
+     "canonical": "화해",
+     "accept": [
+      "화해"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": false,
+   "hash": "418be7f5"
+  },
+  {
+   "id": "civpro1-final-1802-c1",
+   "item_id": "civpro1-final-1802",
+   "text": "판례의 태도에 따르면 변론기일에 한쪽 당사자가 불출석한 경우에 변론을 진행하느냐 기일을 연기하느냐는 법원의 {{0}}에 속한다(대법원 2008다2890).",
+   "answers": [
+    {
+     "canonical": "재량",
+     "accept": [
+      "재량"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "2738b25a"
+  },
+  {
+   "id": "civpro1-final-1803-c1",
+   "item_id": "civpro1-final-1803",
+   "text": "판례의 태도에 따르면 변론기일에 한쪽 당사자가 불출석한 경우 출석한 당사자만으로 변론을 진행할 때에는 반드시 불출석한 당사자가 그 때까지 제출한 소장·답변서, 그 밖의 준비서면에 적혀 있는 사항을 {{0}} 보아야 한다(대법원 2008다2890).",
+   "answers": [
+    {
+     "canonical": "진술한 것으로",
+     "accept": [
+      "진술한것으로"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": true,
+   "hash": "341471b2"
+  },
+  {
+   "id": "civpro1-final-1804-c1",
+   "item_id": "civpro1-final-1804",
+   "text": "법원은 일방 당사자가 기일에 불출석한 경우에 변론을 진행할지 여부를 재량으로 결정할 수 있으나, 변론을 진행하는 경우에는 불출석한 당사자가 제출한 소장·답변서·준비서면에 있는 사항을 {{0}}해야 한다.",
+   "answers": [
+    {
+     "canonical": "진술간주",
+     "accept": [
+      "진술간주"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "15f0f66a"
+  },
+  {
+   "id": "civpro1-final-1810-c1",
+   "item_id": "civpro1-final-1810",
+   "text": "법원은 피고가 답변서를 제출하지 아니한 때에는 청구의 원인이 된 사실을 자백한 것으로 보고 {{0}} 판결할 수 있다.",
+   "answers": [
+    {
+     "canonical": "변론 없이",
+     "accept": [
+      "변론없이"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": false,
+   "hash": "c8035e1f"
+  },
+  {
+   "id": "civpro1-final-1815-c1",
+   "item_id": "civpro1-final-1815",
+   "text": "판례의 태도에 따르면 변론 전체의 취지로 보아 다투었다고 볼 것인지 여부는 사실심 {{0}} 당시까지 당사자가 한 주장취지와 소송경과를 전체적으로 종합하여 판단해야 한다(대법원 2021다280781).",
+   "answers": [
+    {
+     "canonical": "변론종결",
+     "accept": [
+      "변론종결"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "45aa6607"
+  },
+  {
+   "id": "civpro1-final-1816-c1",
+   "item_id": "civpro1-final-1816",
+   "text": "판례의 태도에 따르면 제1심에서 {{1}}가 있었더라도 {{0}} 변론종결 전 당사자가 상대방이 주장한 사실을 다툰 때에는 {{1}}의 효과가 발생하지 않는다(대법원 87다368).",
+   "answers": [
+    {
+     "canonical": "항소심",
+     "accept": [
+      "항소심"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "자백간주",
+     "accept": [
+      "자백간주"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "b9433822"
+  },
+  {
+   "id": "civpro1-final-1817-c1",
+   "item_id": "civpro1-final-1817",
+   "text": "판례의 태도에 따르면 불출석한 당사자가 제출한 {{0}}·준비서면의 기재사항에 비추어 그 상대방이 주장한 사실을 다투고 있는 것으로 볼 수 있는 경우에도 {{1}}가 성립하지 않는다(대법원 80다1424).",
+   "answers": [
+    {
+     "canonical": "답변서",
+     "accept": [
+      "답변서"
+     ],
+     "len": 3
+    },
+    {
+     "canonical": "자백간주",
+     "accept": [
+      "자백간주"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "c01b9191"
+  },
+  {
+   "id": "civpro1-final-1820-c1",
+   "item_id": "civpro1-final-1820",
+   "text": "판례의 태도에 따르면 {{1}}의 요건이 구비된 후의 기일에 대한 소환장을 {{0}}했다고 해서 {{1}}가 성립할 수 없게 되는 것은 아니다(대법원 87다카961).",
+   "answers": [
+    {
+     "canonical": "공시송달",
+     "accept": [
+      "공시송달"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "자백간주",
+     "accept": [
+      "자백간주"
+     ],
+     "len": 4
+    }
+   ],
+   "is_precedent": true,
+   "hash": "a502511e"
+  },
+  {
+   "id": "civpro1-final-1828-c1",
+   "item_id": "civpro1-final-1828",
+   "text": "{{0}}심에서 양쪽 당사자가 불출석한 경우에는 {{0}}를 취하한 것으로 본다.",
+   "answers": [
+    {
+     "canonical": "상소",
+     "accept": [
+      "상소"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": false,
+   "hash": "c889f8c8"
+  },
+  {
+   "id": "civpro1-final-1830-c1",
+   "item_id": "civpro1-final-1830",
+   "text": "양쪽 당사자가 모두 불출석한 기일 또는 일방당사자가 불출석하고 출석한 당사자가 변론하지 않은 기일이 2회 생긴 경우에 그 후 1월 이내에 {{0}}이 없으면 원고가 소를 취하한 것으로 간주된다.",
+   "answers": [
+    {
+     "canonical": "기일지정신청",
+     "accept": [
+      "기일지정신청"
+     ],
+     "len": 6
+    }
+   ],
+   "is_precedent": false,
+   "hash": "9b35e45e"
+  },
+  {
+   "id": "civpro1-final-1832-c1",
+   "item_id": "civpro1-final-1832",
+   "text": "판례의 태도에 따르면 당사자가 {{0}}을 하지 않았음에도 법원이 {{1}}으로 기일을 지정한 경우에는 당사자의 {{0}}에 따라 기일을 지정한 것과 동일하게 규율된다(대법원 2001다60491).",
+   "answers": [
+    {
+     "canonical": "기일지정신청",
+     "accept": [
+      "기일지정신청"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "직권",
+     "accept": [
+      "직권"
+     ],
+     "len": 2
+    }
+   ],
+   "is_precedent": true,
+   "hash": "20b8515e"
+  },
+  {
+   "id": "civpro1-final-1834-c1",
+   "item_id": "civpro1-final-1834",
+   "text": "판례의 태도에 따르면 양쪽 당사자가 모두 불출석한 기일 또는 일방당사자가 불출석하고 출석한 당사자가 변론하지 않은 기일이 같은 {{0}} 내에서 2회 또는 3회 발생하여야 {{1}}가 성립한다(대법원 2004다69581).",
+   "answers": [
+    {
+     "canonical": "심급",
+     "accept": [
+      "심급"
+     ],
+     "len": 2
+    },
+    {
+     "canonical": "소취하간주",
+     "accept": [
+      "소취하간주"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "ab4ce5e0"
+  },
+  {
+   "id": "civpro1-final-1835-c1",
+   "item_id": "civpro1-final-1835",
+   "text": "판례의 태도에 따르면 {{0}}에서 양쪽 당사자가 모두 불출석한 것은, {{1}}에서 말하는 양쪽 당사자가 모두 불출석한 기일 또는 일방당사자가 불출석하고 출석한 당사자가 변론하지 않은 기일에 해당하지 않는다(대법원 2004다69581).",
+   "answers": [
+    {
+     "canonical": "변론준비기일",
+     "accept": [
+      "변론준비기일"
+     ],
+     "len": 6
+    },
+    {
+     "canonical": "소취하간주",
+     "accept": [
+      "소취하간주"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "14b2e4ad"
+  },
+  {
+   "id": "civpro1-final-1837-c1",
+   "item_id": "civpro1-final-1837",
+   "text": "판례의 태도에 따르면 {{0}}의 방법으로 기일통지가 이루어진 경우에는 {{1}}는 성립할 수 없으나, {{2}}는 성립할 수 있다(대법원 86누509).",
+   "answers": [
+    {
+     "canonical": "공시송달",
+     "accept": [
+      "공시송달"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "자백간주",
+     "accept": [
+      "자백간주"
+     ],
+     "len": 4
+    },
+    {
+     "canonical": "소취하간주",
+     "accept": [
+      "소취하간주"
+     ],
+     "len": 5
+    }
+   ],
+   "is_precedent": true,
+   "hash": "4b36426b"
   }
  ]
 }

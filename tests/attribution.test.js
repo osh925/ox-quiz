@@ -41,23 +41,23 @@ test('법령명 + 제○조는/은 으로 시작하는 주어 인용이 없다',
   });
 });
 
-test('기말 판례 347개의 도입부(판례의 태도에 따르면)는 유지된다', () => {
+test('기말 판례 417개의 도입부(판례의 태도에 따르면)는 유지된다', () => {
   const fin = data.subjects.find((s) => s.id === 'civpro1-final');
   const n = fin.items.filter((i) => i.is_precedent && i.answer.startsWith('판례의 태도에 따르면')).length;
-  assert.equal(n, 347);
+  assert.equal(n, 417);
 });
 
-test('중간·기말 문항 수와 안정 id는 그대로이다', () => {
+test('중간 문항 수는 그대로이고 기말은 1659–1837이 추가된다', () => {
   const mid = data.subjects.find((s) => s.id === 'civpro1-mid');
   const fin = data.subjects.find((s) => s.id === 'civpro1-final');
   assert.equal(mid.items.length, 682);
   assert.equal(mid.items.reduce((n, i) => n + i.wrongs.length, 0), 780);
-  assert.equal(fin.items.length, 976);
+  assert.equal(fin.items.length, 1155);
   assert.equal(fin.items.reduce((n, i) => n + i.wrongs.length, 0), 1002);
   assert.equal(mid.items[0].id, 'civpro1-mid-0001');
   assert.equal(mid.items.at(-1).id, 'civpro1-mid-0682');
   assert.equal(fin.items[0].id, 'civpro1-final-0683');
-  assert.equal(fin.items.at(-1).id, 'civpro1-final-1658');
+  assert.equal(fin.items.at(-1).id, 'civpro1-final-1837');
 });
 
 test('단답형 지문도 같은 규칙을 따르고, 정답이 조문 번호가 아니다', () => {
