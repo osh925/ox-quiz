@@ -1,6 +1,6 @@
 단답형 빌드 리포트
-정지문 1658 · 소스 1339 · 출제 가능 1291 · 건너뜀 48 · stale 0 · 소스 없음 0
-빈칸 2개 문항 103 · 기한·기간 숫자 답 18 · 같은 답이 여러 번 나와 모두 빈칸 161
+정지문 1837 · 소스 1437 · 출제 가능 1389 · 건너뜀 48 · stale 0 · 소스 없음 0
+빈칸 2개 문항 162 · 기한·기간 숫자 답 18 · 같은 답이 여러 번 나와 모두 빈칸 175
 
 ## 오류 (0)
 
@@ -10,7 +10,7 @@
 
 ## 중간 소스 없음 (0)
 
-## 기말 소스 없음(OX만 출제) (483)
+## 기말 소스 없음(OX만 출제) (564)
   civpro1-final-0686
   civpro1-final-0688
   civpro1-final-0689
@@ -494,6 +494,87 @@
   civpro1-final-1655
   civpro1-final-1656
   civpro1-final-1657
+  civpro1-final-1661
+  civpro1-final-1662
+  civpro1-final-1663
+  civpro1-final-1666
+  civpro1-final-1670
+  civpro1-final-1682
+  civpro1-final-1687
+  civpro1-final-1702
+  civpro1-final-1703
+  civpro1-final-1704
+  civpro1-final-1709
+  civpro1-final-1710
+  civpro1-final-1711
+  civpro1-final-1714
+  civpro1-final-1715
+  civpro1-final-1716
+  civpro1-final-1717
+  civpro1-final-1718
+  civpro1-final-1719
+  civpro1-final-1720
+  civpro1-final-1721
+  civpro1-final-1722
+  civpro1-final-1724
+  civpro1-final-1725
+  civpro1-final-1727
+  civpro1-final-1728
+  civpro1-final-1730
+  civpro1-final-1731
+  civpro1-final-1732
+  civpro1-final-1733
+  civpro1-final-1734
+  civpro1-final-1735
+  civpro1-final-1737
+  civpro1-final-1738
+  civpro1-final-1739
+  civpro1-final-1740
+  civpro1-final-1741
+  civpro1-final-1742
+  civpro1-final-1743
+  civpro1-final-1744
+  civpro1-final-1745
+  civpro1-final-1746
+  civpro1-final-1748
+  civpro1-final-1749
+  civpro1-final-1750
+  civpro1-final-1751
+  civpro1-final-1754
+  civpro1-final-1767
+  civpro1-final-1768
+  civpro1-final-1769
+  civpro1-final-1770
+  civpro1-final-1771
+  civpro1-final-1773
+  civpro1-final-1774
+  civpro1-final-1790
+  civpro1-final-1791
+  civpro1-final-1792
+  civpro1-final-1795
+  civpro1-final-1799
+  civpro1-final-1805
+  civpro1-final-1806
+  civpro1-final-1807
+  civpro1-final-1808
+  civpro1-final-1809
+  civpro1-final-1811
+  civpro1-final-1812
+  civpro1-final-1813
+  civpro1-final-1814
+  civpro1-final-1818
+  civpro1-final-1819
+  civpro1-final-1821
+  civpro1-final-1822
+  civpro1-final-1823
+  civpro1-final-1824
+  civpro1-final-1825
+  civpro1-final-1826
+  civpro1-final-1827
+  civpro1-final-1829
+  civpro1-final-1831
+  civpro1-final-1833
+  civpro1-final-1836
 
 ## 건너뜀 사유별 (22)
   21건 — 판례 출처(사건번호·전원합의체·법원명·판결/결정 표지)에는 빈칸을 두지 않음
@@ -589,7 +670,7 @@
   civpro1-final-1290: 제3자 상호간 (제3자·제1심 등)
   civpro1-final-1634: 제1심까지 통틀어 (제3자·제1심 등)
 
-## 빈칸 2개 (103)
+## 빈칸 2개 (162)
   civpro1-mid-0065-c1: 석명권 / 기각
   civpro1-mid-0070-c1: 5일 / 7일
   civpro1-mid-0098-c1: 보정할 수 없는 / 변론 없이
@@ -693,8 +774,67 @@
   civpro1-final-1517-c1: 예비적 항변 / 사법상 효과
   civpro1-final-1613-c1: 비공개 / 변론기일의 일부
   civpro1-final-1628-c1: 과반수가 바뀐 / 종전 증인
+  civpro1-final-1660-c1: 사실자료 / 증거자료
+  civpro1-final-1667-c1: 요건사실 / 현출
+  civpro1-final-1671-c1: 변제충당 / 권리자백
+  civpro1-final-1672-c1: 이행불능 / 권리자백
+  civpro1-final-1673-c1: 계약 해제 / 권리자백
+  civpro1-final-1674-c1: 소송물 / 권리관계
+  civpro1-final-1675-c1: 법적 판단 / 자백의 대상
+  civpro1-final-1676-c1: 법률용어 / 사실상의 진술
+  civpro1-final-1677-c1: 매매 / 임대차 / 소비대차
+  civpro1-final-1679-c1: 직권탐지주의 / 비송사건절차
+  civpro1-final-1680-c1: 직권탐지주의 / 의견 진술
+  civpro1-final-1683-c1: 당사자적격 / 직권조사사항
+  civpro1-final-1684-c1: 직권조사사항 / 자백
+  civpro1-final-1685-c1: 주장책임 / 증명책임
+  civpro1-final-1686-c1: 직권조사사항 / 심리불비
+  civpro1-final-1688-c1: 당사자의 확정 / 직권조사사항
+  civpro1-final-1689-c1: 확정판결 / 직권조사사항
+  civpro1-final-1690-c1: 제척기간 / 직권조사사항
+  civpro1-final-1691-c1: 과실상계 / 직권조사사항
+  civpro1-final-1692-c1: 손익상계 / 직권조사사항
+  civpro1-final-1693-c1: 신의칙 / 직권조사사항
+  civpro1-final-1695-c1: 경위 / 내력
+  civpro1-final-1696-c1: 주요사실 / 간접사실
+  civpro1-final-1697-c1: 주요사실 / 간접사실 / 보조사실
+  civpro1-final-1698-c1: 간접사실 / 보조사실
+  civpro1-final-1699-c1: 간접사실 / 보조사실 / 자백
+  civpro1-final-1700-c1: 진정성립 / 보조사실 / 주요사실
+  civpro1-final-1705-c1: 소멸시효 / 기산점 / 주요사실
+  civpro1-final-1706-c1: 변제충당 / 주요사실
+  civpro1-final-1707-c1: 소멸시효기간 / 법률해석
+  civpro1-final-1712-c1: 취득시효 / 기산점 / 간접사실
+  civpro1-final-1752-c1: 변론주의 / 주요사실
+  civpro1-final-1753-c1: 소멸시효 / 변론주의
+  civpro1-final-1755-c1: 소멸시효 / 원용
+  civpro1-final-1756-c1: 대리인 / 구성요건
+  civpro1-final-1759-c1: 불의의 타격 / 대리행위
+  civpro1-final-1760-c1: 주요사실 / 변론주의
+  civpro1-final-1761-c1: 서증 / 입증취지
+  civpro1-final-1763-c1: 주장책임 / 요건사실
+  civpro1-final-1764-c1: 요건사실 / 의제
+  civpro1-final-1766-c1: 서증 / 입증취지 / 간접적으로
+  civpro1-final-1775-c1: 소송 외 / 자백
+  civpro1-final-1776-c1: 진술간주 / 재판상 자백
+  civpro1-final-1777-c1: 당사자신문 / 증거자료
+  civpro1-final-1780-c1: 법적 판단 / 자백의 대상
+  civpro1-final-1781-c1: 선행자백 / 원용
+  civpro1-final-1783-c1: 원용 / 철회
+  civpro1-final-1784-c1: 원용 / 철회
+  civpro1-final-1787-c1: 선행자백 / 철회
+  civpro1-final-1796-c1: 동의 / 취소
+  civpro1-final-1797-c1: 자백 / 취소
+  civpro1-final-1800-c1: 포기 / 인낙
+  civpro1-final-1816-c1: 항소심 / 자백간주
+  civpro1-final-1817-c1: 답변서 / 자백간주
+  civpro1-final-1820-c1: 공시송달 / 자백간주
+  civpro1-final-1832-c1: 기일지정신청 / 직권
+  civpro1-final-1834-c1: 심급 / 소취하간주
+  civpro1-final-1835-c1: 변론준비기일 / 소취하간주
+  civpro1-final-1837-c1: 공시송달 / 자백간주 / 소취하간주
 
-## 여러 번 등장(모두 빈칸) (161)
+## 여러 번 등장(모두 빈칸) (175)
   civpro1-mid-0003: "신청" ×4 (모두 빈칸)
   civpro1-mid-0021: "인지" ×3 (모두 빈칸)
   civpro1-mid-0025: "인지액" ×2 (모두 빈칸)
@@ -856,6 +996,20 @@
   civpro1-final-1537: "소송요건" ×2 (모두 빈칸)
   civpro1-final-1538: "사실심 변론종결시" ×2 (모두 빈칸)
   civpro1-final-1636: "공격방어방법" ×2 (모두 빈칸)
+  civpro1-final-1755: "소멸시효" ×2 (모두 빈칸)
+  civpro1-final-1761: "서증" ×2 (모두 빈칸)
+  civpro1-final-1763: "요건사실" ×2 (모두 빈칸)
+  civpro1-final-1764: "요건사실" ×2 (모두 빈칸)
+  civpro1-final-1766: "서증" ×2 (모두 빈칸)
+  civpro1-final-1796: "취소" ×2 (모두 빈칸)
+  civpro1-final-1797: "자백" ×4 (모두 빈칸)
+  civpro1-final-1800: "포기" ×2 (모두 빈칸)
+  civpro1-final-1800: "인낙" ×2 (모두 빈칸)
+  civpro1-final-1801: "화해" ×3 (모두 빈칸)
+  civpro1-final-1816: "자백간주" ×2 (모두 빈칸)
+  civpro1-final-1820: "자백간주" ×2 (모두 빈칸)
+  civpro1-final-1828: "상소" ×2 (모두 빈칸)
+  civpro1-final-1832: "기일지정신청" ×2 (모두 빈칸)
 
 ## 경계 사례 (검토 메모) (8)
   civpro1-mid-0149: 경계: 일반어 '계속'이지만 중복소제기금지 조문의 핵심어(소송계속)라 유지
