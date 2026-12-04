@@ -743,7 +743,7 @@
   civpro1-final-1277-c1: 등기말소청구 / 직접적인 수단
   civpro1-final-1279-c1: 소유권확인 / 부존재확인
   civpro1-final-1280-c1: 지적도 / 정정
-  civpro1-final-1283-c2: 과거의 법률관계 / 유효·적절한 수단
+  civpro1-final-1283-c2: 과거의 법률관계 / 유효적절한 수단
   civpro1-final-1284-c1: 과거의 법률행위 / 현재의 법률관계
   civpro1-final-1286-c1: 해고무효확인 / 유효적절한 수단
   civpro1-final-1287-c1: 회복이 불가능 / 사회적 명예
