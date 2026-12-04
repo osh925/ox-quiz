@@ -447,7 +447,8 @@ test('1281: 분쟁의 전제·유효·적절한 수단·확인의 이익이 각�
   assert.ok(by['civpro1-final-1281-c4']);
   assert.equal(by['civpro1-final-1281-c2'], undefined);
   assert.deepEqual(by['civpro1-final-1281-c1'].answers.map((a) => a.canonical), ['분쟁의 전제']);
-  assert.deepEqual(by['civpro1-final-1281-c3'].answers.map((a) => a.canonical), ['유효·적절한 수단']);
+  assert.deepEqual(by['civpro1-final-1281-c3'].answers.map((a) => a.canonical), ['유효적절한 수단']);
+  assert.equal(by['civpro1-final-1281-c3'].answers[0].len, 7);
   assert.deepEqual(by['civpro1-final-1281-c4'].answers.map((a) => a.canonical), ['확인의 이익']);
   const q = { answers: by['civpro1-final-1281-c3'].answers };
   for (const s of ['유효·적절한 수단', '유효적절한수단', '유효 적절한 수단', '유효·적절한수단']) {
